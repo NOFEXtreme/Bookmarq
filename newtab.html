@@ -8,59 +8,178 @@
     <title>Bookmarq</title>
     <script src="js/startup.js"></script>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/ui.js" defer blocking="render"></script>
+    <script src="js/notifications.js" defer blocking="render"></script>
+    <script src="js/search.js" defer blocking="render"></script>
+    <script src="js/search-ui.js" defer blocking="render"></script>
+    <script src="js/bookmark-sections.js" defer blocking="render"></script>
+    <script src="js/board.js" defer blocking="render"></script>
+    <script src="js/board-drag.js" defer blocking="render"></script>
+    <script src="js/link-actions.js" defer blocking="render"></script>
+    <script src="js/settings.js" defer blocking="render"></script>
     <script src="js/app.js" defer blocking="render"></script>
 </head>
 <body>
-    <header id="header-module">
+<main id="view-main">
+    <div id="floating-controls">
+        <div id="drop-roots" hidden></div>
         <search id="bookmark-search-module" hidden>
             <div class="bookmark-search-control">
-                <span class="bookmark-search-icon" aria-hidden="true"></span>
+                <label id="searchLabel" for="searchInput"
+                       data-i18n="bookmarkSearchPlaceholder">Search bookmarks</label>
+                <button class="search-toggle" type="button" aria-controls="searchInput" aria-expanded="false"
+                        aria-labelledby="searchLabel" data-i18n-tooltip="bookmarkSearchPlaceholder">
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                         stroke-width="1.5" stroke-linecap="round">
+                        <circle cx="6.8" cy="6.8" r="4.1"/>
+                        <path d="m9.9 9.9 3.6 3.6"/>
+                    </svg>
+                </button>
                 <input id="searchInput" type="text" autocomplete="off" spellcheck="false"
-                    role="combobox" aria-autocomplete="list" aria-controls="searchSuggestions" aria-expanded="false"
-                    data-i18n-aria="bookmarkSearchPlaceholder" data-i18n-placeholder="bookmarkSearchPlaceholder">
-                <button class="search-clear" type="button" data-i18n-aria="clearSearchLabel"></button>
+                       role="combobox" aria-autocomplete="list" aria-controls="searchSuggestions" aria-expanded="false"
+                       data-i18n-placeholder="bookmarkSearchPlaceholder">
+                <button class="search-clear" type="button" data-i18n-aria="clearSearchLabel"
+                        data-i18n-tooltip="clearSearchLabel"></button>
             </div>
-            <ul id="searchSuggestions" class="dropdown-panel dropdown-list search-suggestions" role="listbox"></ul>
+            <ul id="searchSuggestions" class="dropdown-panel" role="listbox" inert></ul>
         </search>
-        <button id="options_button" type="button" aria-controls="options-module" aria-expanded="false"
-            data-i18n-aria="settingsLabel">
-            <img src="img/gear.png" alt="">
+        <button id="options_button" type="button" popovertarget="options-module"
+                data-i18n-aria="settingsLabel" data-i18n-tooltip="settingsLabel">
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                 stroke-width="1.35" stroke-linejoin="round">
+                <path d="M6.8 2h2.4l.3 1.6 1 .4 1.4-.9 1.7 1.7-.9 1.4.4 1 1.6.3v2.4
+                l-1.6.3-.4 1 .9 1.4-1.7 1.7-1.4-.9-1 .4-.3 1.6H6.8l-.3-1.6-1-.4-1.4.9-1.7-1.7.9-1.4-.4-1-1.6-.3V7.5
+                l1.6-.3.4-1-.9-1.4 1.7-1.7 1.4.9 1-.4z"
+                      transform="translate(0 -0.65)"/>
+                <circle cx="8" cy="8" r="2"/>
+            </svg>
         </button>
-    </header>
-
-    <main id="view-main">
-        <div id="bookmarks-module"></div>
-    </main>
-
-    <div id="options-module" class="dropdown-panel">
-        <div class="options-scroll">
-            <div class="option">
-                <label class="dropdown-item check-row">
-                    <span data-i18n="bookmarksSearchEnabledLabel">Show bookmark search</span>
-                    <input id="allowBookmarksSearch" type="checkbox">
-                    <span class="check-box" aria-hidden="true"></span>
-                </label>
-            </div>
-            <div class="option">
-                <label class="dropdown-item check-row">
-                    <span data-i18n="faviconDisplayedLabel">Show website icons</span>
-                    <input id="faviconDisplayed" type="checkbox">
-                    <span class="check-box" aria-hidden="true"></span>
-                </label>
-            </div>
-            <div class="option">
-                <label class="dropdown-item radio-row">
-                    <span data-i18n="currentTabLabel">Open bookmarks in this tab</span>
-                    <input id="currentTab" name="tabOption" type="radio">
-                    <span class="radio-mark" aria-hidden="true"></span>
-                </label>
-                <label class="dropdown-item radio-row">
-                    <span data-i18n="newTabLabel">Open bookmarks in a new tab</span>
-                    <input id="newTab" name="tabOption" type="radio">
-                    <span class="radio-mark" aria-hidden="true"></span>
-                </label>
+        <div id="options-module" class="dropdown-panel" popover="auto">
+            <div class="options-scroll">
+                <section class="settings-group" aria-labelledby="appearance-title">
+                    <h2 id="appearance-title" class="settings-heading" data-i18n="appearanceLabel">Appearance</h2>
+                    <label class="dropdown-item select-row">
+                        <span data-i18n="themeLabel">Theme</span>
+                        <select id="theme">
+                            <option value="auto" data-i18n="themeAuto">Follow Chrome</option>
+                            <option value="light" data-i18n="themeLight">Light</option>
+                            <option value="dark" data-i18n="themeDark">Dark</option>
+                        </select>
+                    </label>
+                    <label class="dropdown-item">
+                        <input id="allowBookmarksSearch" type="checkbox">
+                        <span data-i18n="bookmarksSearchEnabledLabel">Show bookmark search</span>
+                    </label>
+                    <label class="dropdown-item">
+                        <input id="faviconDisplayed" type="checkbox">
+                        <span data-i18n="faviconDisplayedLabel">Show website icons</span>
+                    </label>
+                </section>
+                <section class="settings-group" aria-labelledby="card-actions-title">
+                    <h2 id="card-actions-title" class="settings-heading" data-i18n="cardActionsLabel">Card actions</h2>
+                    <label class="dropdown-item">
+                        <input id="showPinButton" type="checkbox" data-folder-action="pin">
+                        <span data-i18n="enablePinningLabel">Enable pinning</span>
+                    </label>
+                    <label class="dropdown-item">
+                        <input id="showSplitViewButton" type="checkbox" data-folder-action="split">
+                        <span data-i18n="showSplitViewButton">Show Split View button</span>
+                    </label>
+                    <label class="dropdown-item">
+                        <input id="showTabGroupButton" type="checkbox" data-folder-action="group">
+                        <span data-i18n="showTabGroupButton">Show tab group button</span>
+                    </label>
+                    <label class="dropdown-item">
+                        <input id="showOpenLinksButton" type="checkbox" data-folder-action="links">
+                        <span data-i18n="showOpenLinksButton">Show open links button</span>
+                    </label>
+                </section>
+                <section class="settings-group" aria-labelledby="open-links-title">
+                    <h2 id="open-links-title" class="settings-heading" data-i18n="openBookmarksLabel">Open
+                        Bookmarks</h2>
+                    <label class="dropdown-item">
+                        <input id="currentTab" name="tabOption" type="radio">
+                        <span data-i18n="currentTabLabel">Open links in this tab</span>
+                    </label>
+                    <label class="dropdown-item">
+                        <input id="newTab" name="tabOption" type="radio">
+                        <span data-i18n="newTabLabel">Open links in a new tab</span>
+                    </label>
+                </section>
+                <section class="settings-group" aria-labelledby="sections-title" hidden>
+                    <h2 id="sections-title" class="settings-heading" data-i18n="sectionsLabel">Bookmark sections</h2>
+                    <div id="section-options"></div>
+                </section>
             </div>
         </div>
     </div>
+    <div id="bookmarks-module"></div>
+</main>
+
+<div id="notifications">
+    <div id="bookmark-error" class="error-toast" role="status" aria-atomic="true" hidden>
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"
+             stroke-linecap="round">
+            <circle cx="8" cy="8" r="6.2"/>
+            <path d="M8 4.6v4.1m0 2.6v.1"/>
+        </svg>
+        <div><strong></strong><span></span></div>
+        <button type="button" data-i18n-aria="dismissNoticeLabel">×</button>
+    </div>
+    <div id="error-toast" class="error-toast" role="status" aria-atomic="true">
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"
+             stroke-linecap="round">
+            <circle cx="8" cy="8" r="6.2"/>
+            <path d="M8 4.6v4.1m0 2.6v.1"/>
+        </svg>
+        <div><strong></strong><span></span></div>
+    </div>
+</div>
+
+<div id="bookmarq-tooltip" popover="manual" role="tooltip"></div>
+
+<template id="section-template">
+    <div class="dropdown-item section-row">
+        <button class="section-handle" type="button" data-drag-handle>⠿</button>
+        <label class="select-row">
+            <span class="section-label"><span></span><small hidden></small></span>
+            <select>
+                <option value="single" data-i18n="modeSingle">Single card</option>
+                <option value="separate" data-i18n="modeSeparate">Separate folders</option>
+                <option value="hide" data-i18n="modeHide">Hide</option>
+            </select>
+        </label>
+    </div>
+</template>
+
+<template id="card-template">
+    <div class="group-header">
+        <button class="group-control group_back" type="button" data-i18n-aria="backLabel"
+                data-i18n-tooltip="backLabel" hidden></button>
+        <div class="group_title" tabindex="-1"><span></span></div>
+        <span class="card-grip" aria-hidden="true">⠿</span>
+    </div>
+    <div class="card-actions">
+        <div class="action-buttons">
+            <button class="group-control group-pin" type="button" data-i18n-aria="pinLabel">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" stroke="currentColor"
+                     stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5.4 2.7h5.2m-.8 0 .2 3.5 2 2.2v1.1H4V8.4l2-2.2.2-3.5zM8 9.5v4"/>
+                </svg>
+            </button>
+            <button class="group-control" type="button" data-action="split" aria-pressed="false"
+                    data-i18n-aria="openSplitLabel" data-i18n-tooltip="openSplitLabel" hidden></button>
+            <div class="link-actions">
+                <button class="group-control" type="button" data-action="group"
+                        data-i18n-aria="openGroupLabel" data-i18n-tooltip="openGroupLabel" hidden></button>
+                <button class="group-control" type="button" data-action="links"
+                        data-i18n-aria="openFolderLinksLabel" data-i18n-tooltip="openFolderLinksHelp" hidden></button>
+                <button class="group-control confirm-split" type="button" data-i18n-aria="confirmSplitLabel"
+                        data-i18n-tooltip="confirmSplitLabel" inert disabled></button>
+            </div>
+        </div>
+    </div>
+    <div class="card-rows"></div>
+</template>
 </body>
 </html>

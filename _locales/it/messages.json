@@ -1,53 +1,199 @@
 {
-    "appName": {
-        "message": "Bookmarq"
-    },
-    "appDescription": {
-        "message": "Accesso rapido ai tuoi preferiti in ogni nuova scheda."
-    },
-    "bmBarTitle": {
-        "message": "Barra dei preferiti"
-    },
-    "currentTabLabel": {
-        "message": "Apri i preferiti in questa scheda"
-    },
-    "faviconDisplayedLabel": {
-        "message": "Mostra le icone dei siti"
-    },
-    "newTabLabel": {
-        "message": "Apri i preferiti in una nuova scheda"
-    },
-    "obmTitle": {
-        "message": "Altri preferiti"
-    },
-    "openFolderLinksLabel": {
-        "message": "Apri tutti i link web"
-    },
-    "openFolderLinksHelp": {
-        "message": "Apre tutti i link web di questa cartella in nuove schede (esclusi quelli nelle sottocartelle)."
-    },
-    "settingsLabel": {
-        "message": "Impostazioni"
-    },
-    "backLabel": {
-        "message": "Indietro"
-    },
-    "bookmarkSearchPlaceholder": {
-        "message": "Cerca nei preferiti"
-    },
-    "bookmarksSearchEnabledLabel": {
-        "message": "Mostra la ricerca nei preferiti"
-    },
-    "search_suggestions_no_result": {
-        "message": "Nessun risultato"
-    },
-    "clearSearchLabel": {
-        "message": "Cancella ricerca"
-    },
-    "storageAccount": {
-        "message": "Account"
-    },
-    "storageLocal": {
-        "message": "Locale"
+  "appName": {
+    "message": "Bookmarq"
+  },
+  "documentLanguage": {
+    "message": "it"
+  },
+  "appDescription": {
+    "message": "Accesso rapido ai tuoi preferiti in ogni nuova scheda."
+  },
+  "bmBarTitle": {
+    "message": "Barra dei preferiti"
+  },
+  "currentTabLabel": {
+    "message": "Apri i link in questa scheda"
+  },
+  "faviconDisplayedLabel": {
+    "message": "Mostra le icone dei siti"
+  },
+  "enablePinningLabel": {
+    "message": "Consenti di fissare in alto"
+  },
+  "showSplitViewButton": {
+    "message": "Mostra il pulsante per la visualizzazione divisa"
+  },
+  "showTabGroupButton": {
+    "message": "Mostra il pulsante per i gruppi di schede"
+  },
+  "showOpenLinksButton": {
+    "message": "Mostra il pulsante per aprire i link"
+  },
+  "newTabLabel": {
+    "message": "Apri i link in una nuova scheda"
+  },
+  "obmTitle": {
+    "message": "Altri preferiti"
+  },
+  "openFolderLinksLabel": {
+    "message": "Apri tutti i link web"
+  },
+  "openFolderLinksHelp": {
+    "message": "Apre tutti i link web di questa cartella in nuove schede (esclusi quelli nelle sottocartelle)."
+  },
+  "settingsLabel": {
+    "message": "Impostazioni"
+  },
+  "appearanceLabel": {
+    "message": "Aspetto"
+  },
+  "cardActionsLabel": {
+    "message": "Azioni dei riquadri"
+  },
+  "sectionsLabel": {
+    "message": "Sezioni dei preferiti"
+  },
+  "openBookmarksLabel": {
+    "message": "Apertura dei preferiti"
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeAuto": {
+    "message": "Come in Chrome"
+  },
+  "themeLight": {
+    "message": "Chiaro"
+  },
+  "themeDark": {
+    "message": "Scuro"
+  },
+  "backLabel": {
+    "message": "Indietro"
+  },
+  "bookmarkLoadError": {
+    "message": "Impossibile caricare i preferiti"
+  },
+  "cachedBookmarksLabel": {
+    "message": "Sono visualizzati gli ultimi preferiti caricati."
+  },
+  "dismissNoticeLabel": {
+    "message": "Chiudi notifica"
+  },
+  "bookmarkSearchPlaceholder": {
+    "message": "Cerca nei preferiti"
+  },
+  "bookmarksSearchEnabledLabel": {
+    "message": "Mostra la ricerca nei preferiti"
+  },
+  "search_suggestions_no_result": {
+    "message": "Nessun risultato"
+  },
+  "clearSearchLabel": {
+    "message": "Cancella ricerca"
+  },
+  "storageLocal": {
+    "message": "Locale"
+  },
+  "openLinksConfirm": {
+    "message": "Aprire $COUNT$ link web in nuove schede?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
     }
+  },
+  "mobileBookmarksLabel": {
+    "message": "Preferiti da dispositivi mobili"
+  },
+  "moveSectionLabel": {
+    "message": "Sposta «$SECTION$» (trascina o usa ↑/↓)",
+    "placeholders": {
+      "section": {
+        "content": "$1"
+      }
+    }
+  },
+  "modeSingle": {
+    "message": "Riquadro unico"
+  },
+  "modeSeparate": {
+    "message": "Cartelle separate"
+  },
+  "modeHide": {
+    "message": "Nascondi"
+  },
+  "pinLabel": {
+    "message": "Fissa in alto"
+  },
+  "openGroupLabel": {
+    "message": "Apri in un gruppo di schede"
+  },
+  "openSplitLabel": {
+    "message": "Apri in visualizzazione divisa"
+  },
+  "cancelSplitLabel": {
+    "message": "Annulla selezione"
+  },
+  "splitLeft": {
+    "message": "Vista a sinistra"
+  },
+  "splitRight": {
+    "message": "Vista a destra"
+  },
+  "confirmSplitLabel": {
+    "message": "Apri i link selezionati in visualizzazione divisa"
+  },
+  "moveFolderFailed": {
+    "message": "Impossibile spostare la cartella"
+  },
+  "openLinkFailed": {
+    "message": "Impossibile aprire il link"
+  },
+  "searchFailed": {
+    "message": "Impossibile completare la ricerca"
+  },
+  "folderLinksFailed": {
+    "message": "Impossibile aprire i link della cartella"
+  },
+  "folderLinksPartial": {
+    "message": "Alcuni link non si sono aperti"
+  },
+  "tabGroupFailed": {
+    "message": "Impossibile creare il gruppo di schede"
+  },
+  "tabGroupNameFailed": {
+    "message": "Impossibile assegnare un nome al gruppo di schede"
+  },
+  "splitViewFailed": {
+    "message": "Impossibile aprire la visualizzazione divisa"
+  },
+  "activateTabFailed": {
+    "message": "Impossibile passare alla nuova scheda"
+  },
+  "settingsReadFailed": {
+    "message": "Impossibile leggere alcune impostazioni"
+  },
+  "settingsSaveFailed": {
+    "message": "Impossibile salvare l’impostazione"
+  },
+  "unpinLabel": {
+    "message": "Sblocca"
+  },
+  "moveToAccountConfirm": {
+    "message": "Spostare la cartella «$FOLDER$» da questo dispositivo al tuo Account Google?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "moveToLocalConfirm": {
+    "message": "Spostare la cartella «$FOLDER$» dal tuo Account Google a questo dispositivo?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  }
 }

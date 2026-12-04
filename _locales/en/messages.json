@@ -1,53 +1,199 @@
 {
-    "appName": {
-        "message": "Bookmarq"
-    },
-    "appDescription": {
-        "message": "Quick access to your bookmarks on every new tab."
-    },
-    "bmBarTitle": {
-        "message": "Bookmarks bar"
-    },
-    "currentTabLabel": {
-        "message": "Open bookmarks in this tab"
-    },
-    "faviconDisplayedLabel": {
-        "message": "Show website icons"
-    },
-    "newTabLabel": {
-        "message": "Open bookmarks in a new tab"
-    },
-    "obmTitle": {
-        "message": "Other bookmarks"
-    },
-    "openFolderLinksLabel": {
-        "message": "Open all web links"
-    },
-    "openFolderLinksHelp": {
-        "message": "Opens all web links in this folder in new tabs (not links in subfolders)."
-    },
-    "settingsLabel": {
-        "message": "Settings"
-    },
-    "backLabel": {
-        "message": "Back"
-    },
-    "bookmarkSearchPlaceholder": {
-        "message": "Search bookmarks"
-    },
-    "bookmarksSearchEnabledLabel": {
-        "message": "Show bookmark search"
-    },
-    "search_suggestions_no_result": {
-        "message": "No results"
-    },
-    "clearSearchLabel": {
-        "message": "Clear search"
-    },
-    "storageAccount": {
-        "message": "Account"
-    },
-    "storageLocal": {
-        "message": "Local"
+  "appName": {
+    "message": "Bookmarq"
+  },
+  "documentLanguage": {
+    "message": "en"
+  },
+  "appDescription": {
+    "message": "Quick access to your bookmarks on every new tab."
+  },
+  "bmBarTitle": {
+    "message": "Bookmarks bar"
+  },
+  "currentTabLabel": {
+    "message": "Open links in this tab"
+  },
+  "faviconDisplayedLabel": {
+    "message": "Show website icons"
+  },
+  "enablePinningLabel": {
+    "message": "Enable pinning"
+  },
+  "showSplitViewButton": {
+    "message": "Show Split View button"
+  },
+  "showTabGroupButton": {
+    "message": "Show tab group button"
+  },
+  "showOpenLinksButton": {
+    "message": "Show open links button"
+  },
+  "newTabLabel": {
+    "message": "Open links in a new tab"
+  },
+  "obmTitle": {
+    "message": "Other bookmarks"
+  },
+  "openFolderLinksLabel": {
+    "message": "Open all web links"
+  },
+  "openFolderLinksHelp": {
+    "message": "Opens all web links in this folder in new tabs (not links in subfolders)."
+  },
+  "settingsLabel": {
+    "message": "Settings"
+  },
+  "appearanceLabel": {
+    "message": "Appearance"
+  },
+  "cardActionsLabel": {
+    "message": "Card actions"
+  },
+  "sectionsLabel": {
+    "message": "Bookmark sections"
+  },
+  "openBookmarksLabel": {
+    "message": "Open Bookmarks"
+  },
+  "themeLabel": {
+    "message": "Theme"
+  },
+  "themeAuto": {
+    "message": "Follow Chrome"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "backLabel": {
+    "message": "Back"
+  },
+  "bookmarkLoadError": {
+    "message": "Couldn't load bookmarks"
+  },
+  "cachedBookmarksLabel": {
+    "message": "Showing the last loaded bookmarks."
+  },
+  "dismissNoticeLabel": {
+    "message": "Close notification"
+  },
+  "bookmarkSearchPlaceholder": {
+    "message": "Search bookmarks"
+  },
+  "bookmarksSearchEnabledLabel": {
+    "message": "Show bookmark search"
+  },
+  "search_suggestions_no_result": {
+    "message": "No results"
+  },
+  "clearSearchLabel": {
+    "message": "Clear search"
+  },
+  "storageLocal": {
+    "message": "Local"
+  },
+  "openLinksConfirm": {
+    "message": "Open $COUNT$ web links in new tabs?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
     }
+  },
+  "mobileBookmarksLabel": {
+    "message": "Mobile bookmarks"
+  },
+  "moveSectionLabel": {
+    "message": "Move $SECTION$ (drag or use ↑/↓)",
+    "placeholders": {
+      "section": {
+        "content": "$1"
+      }
+    }
+  },
+  "modeSingle": {
+    "message": "Single card"
+  },
+  "modeSeparate": {
+    "message": "Separate folders"
+  },
+  "modeHide": {
+    "message": "Hide"
+  },
+  "pinLabel": {
+    "message": "Keep at top"
+  },
+  "openGroupLabel": {
+    "message": "Open in tab group"
+  },
+  "openSplitLabel": {
+    "message": "Open in Split View"
+  },
+  "cancelSplitLabel": {
+    "message": "Cancel selection"
+  },
+  "splitLeft": {
+    "message": "Left side"
+  },
+  "splitRight": {
+    "message": "Right side"
+  },
+  "confirmSplitLabel": {
+    "message": "Open selected links in Split View"
+  },
+  "moveFolderFailed": {
+    "message": "Couldn't move the folder"
+  },
+  "openLinkFailed": {
+    "message": "Couldn't open the link"
+  },
+  "searchFailed": {
+    "message": "Couldn't complete the search"
+  },
+  "folderLinksFailed": {
+    "message": "Couldn't open the folder's links"
+  },
+  "folderLinksPartial": {
+    "message": "Some links didn't open"
+  },
+  "tabGroupFailed": {
+    "message": "Couldn't create the tab group"
+  },
+  "tabGroupNameFailed": {
+    "message": "Couldn't name the tab group"
+  },
+  "splitViewFailed": {
+    "message": "Couldn't open Split View"
+  },
+  "activateTabFailed": {
+    "message": "Couldn't switch to the new tab"
+  },
+  "settingsReadFailed": {
+    "message": "Couldn't read some settings"
+  },
+  "settingsSaveFailed": {
+    "message": "Couldn't save the setting"
+  },
+  "unpinLabel": {
+    "message": "Unpin"
+  },
+  "moveToAccountConfirm": {
+    "message": "Move the folder “$FOLDER$” from this device to your Google Account?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "moveToLocalConfirm": {
+    "message": "Move the folder “$FOLDER$” from your Google Account to this device?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  }
 }

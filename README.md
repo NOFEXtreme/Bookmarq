@@ -1,22 +1,34 @@
-# Bookmarq
+# <img src="img/icon128.png" width="32" height="32" alt=""> Bookmarq
 
-Bookmarq replaces Chrome's new tab page with compact columns of your existing bookmarks.
+Bookmarq brings your bookmarks to Chrome's new tab page.
 
+[![Available in the Chrome Web Store](https://developer.chrome.com/static/docs/webstore/branding/image/UV4C4ybeBTsZt43U4xis.png)](https://chromewebstore.google.com/detail/bookmarq/jkkbbfkflmfkfilalhlblmdnlgllmfai)
+
+- Light and dark themes.
 - Folder and subfolder navigation.
-- Search by bookmark title.
-- Open all web links in a folder at once, excluding links in subfolders.
-- Show or hide search and website icons, and choose where links open.
-- Automatic light and dark themes matching your browser's color scheme.
+- Bookmark search.
+- Open all web links in a folder, optionally in a tab group (excluding links in subfolders).
+- Drag and drop cards and pin them to the top.
+- Support for Chrome's Split View.
 
 Runs locally in Chrome without ads, analytics or external services.
 
-Requires Chrome 134 or later.
+Requires Google Chrome 134 or later (155 or later for Split View support).
 
-## Installation
+## Manual installation
 
-To install from source, download this repository, extract it and open `chrome://extensions`.
-Enable **Developer mode**, choose **Load unpacked**, and select the folder containing `manifest.json`.
-No build step is required.
+1. Download this repository as a ZIP and extract it.
+2. Open `chrome://extensions`.
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and select the folder containing `manifest.json`.
+
+No build step is required. Chrome loads the extension directly from the extracted folder, so choose a permanent location for it.
+
+## Permissions
+
+**`bookmarks`** - Read, display, search and organize your bookmarks.  
+**`favicon`** - Display website icons provided by Chrome.  
+**`tabGroups`** - Name newly created tab groups after their bookmark folders.
 
 ## Privacy
 

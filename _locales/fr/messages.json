@@ -1,53 +1,199 @@
 {
-    "appName": {
-        "message": "Bookmarq"
-    },
-    "appDescription": {
-        "message": "Accès rapide à vos favoris dans chaque nouvel onglet."
-    },
-    "bmBarTitle": {
-        "message": "Barre de favoris"
-    },
-    "currentTabLabel": {
-        "message": "Ouvrir les favoris dans cet onglet"
-    },
-    "faviconDisplayedLabel": {
-        "message": "Afficher les icônes des sites"
-    },
-    "newTabLabel": {
-        "message": "Ouvrir les favoris dans un nouvel onglet"
-    },
-    "obmTitle": {
-        "message": "Autres favoris"
-    },
-    "openFolderLinksLabel": {
-        "message": "Ouvrir tous les liens web"
-    },
-    "openFolderLinksHelp": {
-        "message": "Ouvre tous les liens web de ce dossier dans de nouveaux onglets (sans ceux des sous-dossiers)."
-    },
-    "settingsLabel": {
-        "message": "Paramètres"
-    },
-    "backLabel": {
-        "message": "Retour"
-    },
-    "bookmarkSearchPlaceholder": {
-        "message": "Rechercher dans les favoris"
-    },
-    "bookmarksSearchEnabledLabel": {
-        "message": "Afficher la recherche dans les favoris"
-    },
-    "search_suggestions_no_result": {
-        "message": "Aucun résultat"
-    },
-    "clearSearchLabel": {
-        "message": "Effacer la recherche"
-    },
-    "storageAccount": {
-        "message": "Compte"
-    },
-    "storageLocal": {
-        "message": "Local"
+  "appName": {
+    "message": "Bookmarq"
+  },
+  "documentLanguage": {
+    "message": "fr"
+  },
+  "appDescription": {
+    "message": "Accès rapide à vos favoris dans chaque nouvel onglet."
+  },
+  "bmBarTitle": {
+    "message": "Barre de favoris"
+  },
+  "currentTabLabel": {
+    "message": "Ouvrir les liens dans cet onglet"
+  },
+  "faviconDisplayedLabel": {
+    "message": "Afficher les icônes des sites"
+  },
+  "enablePinningLabel": {
+    "message": "Activer l’épinglage"
+  },
+  "showSplitViewButton": {
+    "message": "Afficher le bouton de vue fractionnée"
+  },
+  "showTabGroupButton": {
+    "message": "Afficher le bouton de groupe d’onglets"
+  },
+  "showOpenLinksButton": {
+    "message": "Afficher le bouton d’ouverture des liens"
+  },
+  "newTabLabel": {
+    "message": "Ouvrir les liens dans un nouvel onglet"
+  },
+  "obmTitle": {
+    "message": "Autres favoris"
+  },
+  "openFolderLinksLabel": {
+    "message": "Ouvrir tous les liens web"
+  },
+  "openFolderLinksHelp": {
+    "message": "Ouvre tous les liens web de ce dossier dans de nouveaux onglets (sans ceux des sous-dossiers)."
+  },
+  "settingsLabel": {
+    "message": "Paramètres"
+  },
+  "appearanceLabel": {
+    "message": "Apparence"
+  },
+  "cardActionsLabel": {
+    "message": "Actions sur les cartes"
+  },
+  "sectionsLabel": {
+    "message": "Sections de favoris"
+  },
+  "openBookmarksLabel": {
+    "message": "Ouvrir les favoris"
+  },
+  "themeLabel": {
+    "message": "Thème"
+  },
+  "themeAuto": {
+    "message": "Comme dans Chrome"
+  },
+  "themeLight": {
+    "message": "Clair"
+  },
+  "themeDark": {
+    "message": "Sombre"
+  },
+  "backLabel": {
+    "message": "Retour"
+  },
+  "bookmarkLoadError": {
+    "message": "Impossible de charger les favoris"
+  },
+  "cachedBookmarksLabel": {
+    "message": "Les derniers favoris chargés restent affichés."
+  },
+  "dismissNoticeLabel": {
+    "message": "Fermer la notification"
+  },
+  "bookmarkSearchPlaceholder": {
+    "message": "Rechercher dans les favoris"
+  },
+  "bookmarksSearchEnabledLabel": {
+    "message": "Afficher la recherche dans les favoris"
+  },
+  "search_suggestions_no_result": {
+    "message": "Aucun résultat"
+  },
+  "clearSearchLabel": {
+    "message": "Effacer la recherche"
+  },
+  "storageLocal": {
+    "message": "Local"
+  },
+  "openLinksConfirm": {
+    "message": "Ouvrir $COUNT$ liens web dans de nouveaux onglets ?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
     }
+  },
+  "mobileBookmarksLabel": {
+    "message": "Favoris mobiles"
+  },
+  "moveSectionLabel": {
+    "message": "Déplacer « $SECTION$ » (faire glisser ou utiliser ↑/↓)",
+    "placeholders": {
+      "section": {
+        "content": "$1"
+      }
+    }
+  },
+  "modeSingle": {
+    "message": "Une seule carte"
+  },
+  "modeSeparate": {
+    "message": "Dossiers séparés"
+  },
+  "modeHide": {
+    "message": "Masquer"
+  },
+  "pinLabel": {
+    "message": "Épingler en haut"
+  },
+  "openGroupLabel": {
+    "message": "Ouvrir dans un groupe d’onglets"
+  },
+  "openSplitLabel": {
+    "message": "Ouvrir en vue fractionnée"
+  },
+  "cancelSplitLabel": {
+    "message": "Annuler la sélection"
+  },
+  "splitLeft": {
+    "message": "Vue de gauche"
+  },
+  "splitRight": {
+    "message": "Vue de droite"
+  },
+  "confirmSplitLabel": {
+    "message": "Ouvrir les liens sélectionnés en vue fractionnée"
+  },
+  "moveFolderFailed": {
+    "message": "Impossible de déplacer le dossier"
+  },
+  "openLinkFailed": {
+    "message": "Impossible d’ouvrir le lien"
+  },
+  "searchFailed": {
+    "message": "Impossible de terminer la recherche"
+  },
+  "folderLinksFailed": {
+    "message": "Impossible d’ouvrir les liens du dossier"
+  },
+  "folderLinksPartial": {
+    "message": "Certains liens n’ont pas pu être ouverts"
+  },
+  "tabGroupFailed": {
+    "message": "Impossible de créer le groupe d’onglets"
+  },
+  "tabGroupNameFailed": {
+    "message": "Impossible de nommer le groupe d’onglets"
+  },
+  "splitViewFailed": {
+    "message": "Impossible d’ouvrir la vue fractionnée"
+  },
+  "activateTabFailed": {
+    "message": "Impossible de passer au nouvel onglet"
+  },
+  "settingsReadFailed": {
+    "message": "Impossible de lire certains paramètres"
+  },
+  "settingsSaveFailed": {
+    "message": "Impossible d’enregistrer le paramètre"
+  },
+  "unpinLabel": {
+    "message": "Désépingler"
+  },
+  "moveToAccountConfirm": {
+    "message": "Déplacer le dossier « $FOLDER$ » de cet appareil vers votre compte Google ?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "moveToLocalConfirm": {
+    "message": "Déplacer le dossier « $FOLDER$ » de votre compte Google vers cet appareil ?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  }
 }

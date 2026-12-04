@@ -1,53 +1,199 @@
 {
-    "appName": {
-        "message": "Bookmarq"
-    },
-    "appDescription": {
-        "message": "Быстрый доступ к закладкам на новой вкладке."
-    },
-    "bmBarTitle": {
-        "message": "Панель закладок"
-    },
-    "currentTabLabel": {
-        "message": "Открывать закладки в этой вкладке"
-    },
-    "faviconDisplayedLabel": {
-        "message": "Показывать значки сайтов"
-    },
-    "newTabLabel": {
-        "message": "Открывать закладки в новой вкладке"
-    },
-    "obmTitle": {
-        "message": "Другие закладки"
-    },
-    "openFolderLinksLabel": {
-        "message": "Открыть все веб-ссылки"
-    },
-    "openFolderLinksHelp": {
-        "message": "Открывает все веб-ссылки из этой папки в новых вкладках (без ссылок из подпапок)."
-    },
-    "settingsLabel": {
-        "message": "Настройки"
-    },
-    "backLabel": {
-        "message": "Назад"
-    },
-    "bookmarkSearchPlaceholder": {
-        "message": "Поиск по закладкам"
-    },
-    "bookmarksSearchEnabledLabel": {
-        "message": "Показывать поиск по закладкам"
-    },
-    "search_suggestions_no_result": {
-        "message": "Ничего не найдено"
-    },
-    "clearSearchLabel": {
-        "message": "Очистить поиск"
-    },
-    "storageAccount": {
-        "message": "Аккаунт"
-    },
-    "storageLocal": {
-        "message": "Локально"
+  "appName": {
+    "message": "Bookmarq"
+  },
+  "documentLanguage": {
+    "message": "ru"
+  },
+  "appDescription": {
+    "message": "Быстрый доступ к закладкам на новой вкладке."
+  },
+  "bmBarTitle": {
+    "message": "Панель закладок"
+  },
+  "currentTabLabel": {
+    "message": "Открывать ссылки в этой вкладке"
+  },
+  "faviconDisplayedLabel": {
+    "message": "Показывать значки сайтов"
+  },
+  "enablePinningLabel": {
+    "message": "Включить закрепление"
+  },
+  "showSplitViewButton": {
+    "message": "Показывать кнопку параллельного просмотра"
+  },
+  "showTabGroupButton": {
+    "message": "Показывать кнопку группы вкладок"
+  },
+  "showOpenLinksButton": {
+    "message": "Показывать кнопку открытия ссылок"
+  },
+  "newTabLabel": {
+    "message": "Открывать ссылки в новой вкладке"
+  },
+  "obmTitle": {
+    "message": "Другие закладки"
+  },
+  "openFolderLinksLabel": {
+    "message": "Открыть все веб-ссылки"
+  },
+  "openFolderLinksHelp": {
+    "message": "Открывает все веб-ссылки из этой папки в новых вкладках (без ссылок из подпапок)."
+  },
+  "settingsLabel": {
+    "message": "Настройки"
+  },
+  "appearanceLabel": {
+    "message": "Внешний вид"
+  },
+  "cardActionsLabel": {
+    "message": "Действия с карточками"
+  },
+  "sectionsLabel": {
+    "message": "Разделы закладок"
+  },
+  "openBookmarksLabel": {
+    "message": "Открытие закладок"
+  },
+  "themeLabel": {
+    "message": "Тема"
+  },
+  "themeAuto": {
+    "message": "Как в Chrome"
+  },
+  "themeLight": {
+    "message": "Светлая"
+  },
+  "themeDark": {
+    "message": "Тёмная"
+  },
+  "backLabel": {
+    "message": "Назад"
+  },
+  "bookmarkLoadError": {
+    "message": "Не удалось загрузить закладки"
+  },
+  "cachedBookmarksLabel": {
+    "message": "Показаны закладки, загруженные в последний раз."
+  },
+  "dismissNoticeLabel": {
+    "message": "Закрыть уведомление"
+  },
+  "bookmarkSearchPlaceholder": {
+    "message": "Поиск по закладкам"
+  },
+  "bookmarksSearchEnabledLabel": {
+    "message": "Показывать поиск по закладкам"
+  },
+  "search_suggestions_no_result": {
+    "message": "Ничего не найдено"
+  },
+  "clearSearchLabel": {
+    "message": "Очистить поиск"
+  },
+  "storageLocal": {
+    "message": "Локально"
+  },
+  "openLinksConfirm": {
+    "message": "Открыть веб-ссылки в новых вкладках ($COUNT$)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
     }
+  },
+  "mobileBookmarksLabel": {
+    "message": "Мобильные закладки"
+  },
+  "moveSectionLabel": {
+    "message": "Переместить раздел «$SECTION$» (перетащить или нажать ↑/↓)",
+    "placeholders": {
+      "section": {
+        "content": "$1"
+      }
+    }
+  },
+  "modeSingle": {
+    "message": "Одна карточка"
+  },
+  "modeSeparate": {
+    "message": "Отдельные папки"
+  },
+  "modeHide": {
+    "message": "Скрыть"
+  },
+  "pinLabel": {
+    "message": "Закрепить вверху"
+  },
+  "openGroupLabel": {
+    "message": "Открыть в группе вкладок"
+  },
+  "openSplitLabel": {
+    "message": "Открыть в параллельном просмотре"
+  },
+  "cancelSplitLabel": {
+    "message": "Отменить выбор"
+  },
+  "splitLeft": {
+    "message": "Слева"
+  },
+  "splitRight": {
+    "message": "Справа"
+  },
+  "confirmSplitLabel": {
+    "message": "Открыть выбранные ссылки в параллельном просмотре"
+  },
+  "moveFolderFailed": {
+    "message": "Не удалось переместить папку"
+  },
+  "openLinkFailed": {
+    "message": "Не удалось открыть ссылку"
+  },
+  "searchFailed": {
+    "message": "Не удалось выполнить поиск"
+  },
+  "folderLinksFailed": {
+    "message": "Не удалось открыть ссылки из папки"
+  },
+  "folderLinksPartial": {
+    "message": "Часть ссылок не открылась"
+  },
+  "tabGroupFailed": {
+    "message": "Не удалось создать группу вкладок"
+  },
+  "tabGroupNameFailed": {
+    "message": "Не удалось задать имя группы вкладок"
+  },
+  "splitViewFailed": {
+    "message": "Не удалось открыть параллельный просмотр"
+  },
+  "activateTabFailed": {
+    "message": "Не удалось переключиться на новую вкладку"
+  },
+  "settingsReadFailed": {
+    "message": "Не удалось прочитать некоторые настройки"
+  },
+  "settingsSaveFailed": {
+    "message": "Не удалось сохранить настройку"
+  },
+  "unpinLabel": {
+    "message": "Открепить"
+  },
+  "moveToAccountConfirm": {
+    "message": "Переместить папку «$FOLDER$» с этого устройства в аккаунт Google?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "moveToLocalConfirm": {
+    "message": "Переместить папку «$FOLDER$» из аккаунта Google на это устройство?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  }
 }

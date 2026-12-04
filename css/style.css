@@ -1,25 +1,28 @@
 :root {
-    --header-height: 38px;
-    --header-inset: 18px;
+    --header-inset: 8px;
     --settings-button-width: 30px;
-    --accent: #707070;
-    --accent-hover: #4a4a4a;
+    --header-top: 5px;
+    --header-button-height: 28px;
     --motion-fast: 120ms;
     --motion-normal: 160ms;
     --motion-slow: 220ms;
+
     color-scheme: light;
+    --accent: #707070;
+    --accent-hover: #4a4a4a;
     --page-bg: #eeeeee;
     --text: #151515;
     --text-muted: #666;
-    --folder-title-text: #333;
-    --bookmark-text: #080808;
+    --folder-title-text: #303030;
+    --bookmark-text: #222222;
+    --bookmark-hover-text: #484848;
     --link-icon: #a3a3a3;
-    --panel: linear-gradient(to bottom, rgb(255 255 255 / 90%), rgb(248 248 248 / 70%));
-    --panel-solid: rgb(255 255 255 / 10%);
-    --panel-border: #dedede;
-    --panel-shadow: 0 8px 24px rgb(0 0 0 / 10%);
-    --panel-shadow-hover: 0 10px 26px rgb(0 0 0 / 14%);
-    --header-bg: #f7f7f7;
+    --panel: linear-gradient(to bottom, #ffffff, #f8f8f8);
+    --panel-heading-shade: rgb(70 70 70 / 1%);
+    --split-header-bg: #fff;
+    --panel-border: transparent;
+    --panel-shadow: 0 3px 10px -2px rgb(0 0 0 / 10%);
+    --panel-shadow-hover: 0 4px 14px -2px rgb(0 0 0 / 14%);
     --header-control-bg: #fff;
     --header-control-border: #d4d4d4;
     --header-control-text: #333;
@@ -29,25 +32,68 @@
     --header-control-hover-text: #151515;
     --header-control-hover-shadow: 0 2px 7px rgb(0 0 0 / 13%);
     --header-control-active-bg: #e8e8e8;
-    --header-control-focus-ring: rgb(0 0 0 / 12%);
+    --focus-ring: var(--accent-hover);
     --field-bg: #fff;
     --field-border: #d4d4d4;
     --dropdown-bg: #fff;
     --dropdown-border: #dedede;
     --dropdown-shadow: 0 10px 24px rgb(0 0 0 / 14%);
+    --tooltip-bg: #fff;
+    --tooltip-text: #3c3c3c;
     --scroll-track: #e5e5e5;
     --scroll-thumb: #a5a5a5;
-    --scroll-thumb-hover: #888;
+    --error-bg: #f1dada;
+    --error-text: #6d2d32;
+}
+
+:root[data-dark] {
+    color-scheme: dark;
+    --accent: #666;
+    --accent-hover: #d0d0d0;
+    --page-bg: #161616;
+    --text: #f3f3f3;
+    --text-muted: #b7b7b7;
+    --folder-title-text: #f3f3f3;
+    --bookmark-text: #e7e7e7;
+    --bookmark-hover-text: #ffffff;
+    --link-icon: #858585;
+    --panel: linear-gradient(to bottom, #121212, #141414);
+    --panel-heading-shade: rgb(0 0 0 / 10%);
+    --split-header-bg: #121212;
+    --panel-shadow: 0 1px 5px -2px rgb(0 0 0 / 12%);
+    --panel-shadow-hover: 0 2px 8px -3px rgb(0 0 0 / 20%);
+    --header-control-bg: #222;
+    --header-control-border: #323232;
+    --header-control-text: #d7d7d7;
+    --header-control-shadow: 0 1px 2px rgb(0 0 0 / 24%);
+    --header-control-hover-bg: #2d2d2d;
+    --header-control-hover-border: #484848;
+    --header-control-hover-text: #fff;
+    --header-control-hover-shadow: 0 2px 8px rgb(0 0 0 / 34%);
+    --header-control-active-bg: #191919;
+    --field-bg: #212121;
+    --field-border: #2b2b2b;
+    --dropdown-bg: #141414;
+    --dropdown-border: #0f0f0f;
+    --dropdown-shadow: 0 10px 22px rgb(0 0 0 / 28%);
+    --tooltip-bg: #1f1f1f;
+    --tooltip-text: #cacaca;
+    --scroll-track: #111;
+    --scroll-thumb: #3a3a3a;
+    --error-bg: #462e32;
+    --error-text: #f2c9ca;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --motion-fast: 0ms;
+        --motion-normal: 0ms;
+        --motion-slow: 0ms;
+    }
 }
 
 * {
     box-sizing: border-box;
-}
-
-:is(#bookmark-search-module, .dropdown-panel) {
-    --dropdown-padding-block: 6px;
-    --dropdown-item-font-size: 12.5px;
-    --dropdown-item-font-weight: 500;
 }
 
 body {
@@ -60,7 +106,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
     font: inherit;
 }
 
@@ -68,50 +115,171 @@ input {
     user-select: text;
 }
 
+input:is([type="checkbox"], [type="radio"]) {
+    accent-color: var(--accent);
+}
+
+:where(button, a, input, select, [tabindex]):focus-visible:not(:where(.bookmark-entry)),
+.bookmark-entry:focus-visible::before,
+.card-rows li:has(.split-choice:focus-visible),
+#options-module .dropdown-item:has(> input:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+}
+
+.bookmark-search-control:has(#searchInput:focus-visible) {
+    outline: 1px solid var(--tooltip-text);
+    outline-offset: -1px;
+}
+
+.split-choice:focus-visible,
+#options-module .dropdown-item > input:focus-visible {
+    outline: 0;
+}
+
 #view-main {
+    --controls-clearance: calc(var(--header-top) + var(--header-button-height) + 7px);
     position: absolute;
-    inset: var(--header-height) 0 0;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
     overflow: hidden auto;
     background-color: var(--page-bg);
-    scrollbar-gutter: stable both-edges;
+    container-type: inline-size;
 }
 
 #view-main,
-.search-suggestions,
+#searchSuggestions,
 #options-module .options-scroll {
     scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
 
-:is(#view-main, .search-suggestions, #options-module .options-scroll)::-webkit-scrollbar {
-    width: 10px;
+.search-address-label,
+.search-address-label small,
+.marquee {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-:is(#view-main, .search-suggestions, #options-module .options-scroll)::-webkit-scrollbar-track {
-    background: var(--scroll-track);
+@media (prefers-reduced-motion: no-preference) {
+    .marquee.scrolling-text {
+        text-overflow: clip;
+    }
+
+    .scrolling-text > span {
+        display: inline-block;
+    }
 }
 
-:is(#view-main, .search-suggestions, #options-module .options-scroll)::-webkit-scrollbar-thumb {
-    border: 2px solid var(--scroll-track);
-    border-radius: 999px;
-    background: var(--scroll-thumb);
+.favicon {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
 }
 
-:is(#view-main, .search-suggestions, #options-module .options-scroll)::-webkit-scrollbar-thumb:hover {
-    background: var(--scroll-thumb-hover);
+.link-icon {
+    border: 1px solid var(--link-icon);
+    border-radius: 50%;
+    background: radial-gradient(circle at center, var(--link-icon) 0%, var(--link-icon) 42%, transparent 45%);
 }
 
-#header-module {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 10;
+:is(#bookmark-search-module, .dropdown-panel) {
+    --dropdown-padding-block: 6px;
+    --dropdown-item-font-size: 12.5px;
+    --dropdown-item-font-weight: 500;
+}
+
+.dropdown-panel {
+    display: none;
+    top: var(--dropdown-top);
+    border-radius: 8px;
+    opacity: 0;
+    translate: 0 calc(-1 * var(--dropdown-slide));
+    background: var(--dropdown-bg);
+    box-shadow: 0 0 0 1px var(--dropdown-border), var(--dropdown-shadow);
+    overflow-wrap: anywhere;
+}
+
+.dropdown-panel:is(:popover-open, :not([popover], [inert])) {
+    display: block;
+    opacity: 1;
+    translate: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dropdown-panel {
+        --dropdown-duration: 110ms;
+        --dropdown-easing: cubic-bezier(.36, 0, .64, 1);
+        transition: opacity var(--dropdown-duration) var(--dropdown-easing),
+        translate var(--dropdown-duration) var(--dropdown-easing), display var(--dropdown-duration) allow-discrete,
+        overlay var(--dropdown-duration) allow-discrete;
+    }
+
+    .dropdown-panel:is(:popover-open, :not([popover], [inert])) {
+        --dropdown-duration: 140ms;
+    }
+
+    @starting-style {
+        .dropdown-panel:is(:popover-open, :not([popover], [inert])) {
+            opacity: 0;
+            translate: 0 calc(-1 * var(--dropdown-slide));
+        }
+    }
+}
+
+.dropdown-item,
+.dropdown-empty {
     display: flex;
     align-items: center;
+    min-height: 34px;
+    padding: 7px 13px;
+    color: var(--text);
+    font-size: var(--dropdown-item-font-size);
+    font-weight: var(--dropdown-item-font-weight);
+    line-height: 1.3;
+}
+
+#searchSuggestions .dropdown-item {
+    gap: 7px;
+}
+
+a.dropdown-item {
+    text-decoration: none;
+}
+
+#searchSuggestions [aria-selected="true"],
+.dropdown-item:is(:hover, :focus-visible),
+#options-module .dropdown-item:focus-within {
+    background: color-mix(in srgb, var(--text) 10%, var(--dropdown-bg));
+}
+
+.dropdown-empty {
+    justify-content: center;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+#floating-controls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex: none;
+    align-items: flex-start;
     justify-content: flex-end;
     gap: 5px;
-    height: var(--header-height);
-    padding: 4px var(--header-inset) 4px 8px;
-    background: var(--header-bg);
-    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+    height: var(--controls-clearance);
+    margin-inline: var(--header-inset);
+    padding-top: var(--header-top);
+    container-type: inline-size;
+    pointer-events: none;
+}
+
+#floating-controls > * {
+    pointer-events: auto;
 }
 
 #options_button,
@@ -124,32 +292,20 @@ input {
 }
 
 #options_button {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    anchor-name: --settings-button;
+    flex: none;
     width: var(--settings-button-width);
-    height: 28px;
+    height: var(--header-button-height);
     padding: 0;
     cursor: pointer;
-    transition:
-        color var(--motion-fast) ease-out,
-        background-color var(--motion-fast) ease-out,
-        border-color var(--motion-fast) ease-out,
-        box-shadow var(--motion-fast) ease-out,
-        transform var(--motion-fast) ease-out;
+    transition: transform var(--motion-fast) ease-out;
 }
 
-#options_button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+#options_button:is(:hover, :focus-visible, :has(+ #options-module:popover-open)) {
     color: var(--header-control-hover-text);
     border-color: var(--header-control-hover-border);
     background-color: var(--header-control-hover-bg);
     box-shadow: var(--header-control-hover-shadow);
-}
-
-#options_button:focus-visible {
-    outline: 0;
-    box-shadow: 0 0 0 3px var(--header-control-focus-ring), var(--header-control-hover-shadow);
 }
 
 #options_button:active {
@@ -158,31 +314,44 @@ input {
     transform: translateY(1px);
 }
 
-#options_button img {
-    flex: 0 0 auto;
-    object-fit: contain;
-    opacity: .92;
-    width: 18px;
-    height: 18px;
-    filter: brightness(0) opacity(.72);
+#options_button,
+.search-toggle {
+    display: grid;
+    place-items: center;
+}
+
+#options_button svg,
+.search-toggle svg {
+    width: 15px;
+    height: 15px;
 }
 
 #bookmark-search-module {
     position: relative;
-    flex: 0 1 340px;
     min-width: 0;
-    height: 28px;
+    width: var(--settings-button-width);
+    max-width: 100%;
+    height: var(--header-button-height);
+    transition: width var(--motion-slow) ease-out;
+}
+
+#bookmark-search-module[data-open] {
+    width: 340px;
+}
+
+@container (width < 135px) {
+    #bookmark-search-module[data-open] {
+        --search-row-offset: calc(var(--header-button-height) + 5px);
+        position: absolute;
+        inset: calc(var(--header-top) + var(--search-row-offset)) 0 auto;
+        width: auto;
+    }
 }
 
 .bookmark-search-control {
     position: relative;
     height: 100%;
-    overflow: hidden;
-    transition:
-        color var(--motion-fast) ease-out,
-        background-color var(--motion-fast) ease-out,
-        border-color var(--motion-fast) ease-out,
-        box-shadow var(--motion-fast) ease-out;
+    overflow: clip;
 }
 
 #bookmark-search-module .bookmark-search-control:hover,
@@ -193,42 +362,28 @@ input {
     box-shadow: var(--header-control-hover-shadow);
 }
 
-#bookmark-search-module:focus-within .bookmark-search-control {
+#bookmark-search-module[data-open]:focus-within .bookmark-search-control {
     border-color: var(--text-muted);
+    background-color: var(--header-control-bg);
 }
 
-.bookmark-search-icon {
+.search-toggle {
     position: absolute;
-    top: 50%;
-    left: 9px;
-    width: 12px;
-    height: 12px;
-    border: 2px solid currentColor;
-    border-radius: 50%;
-    color: var(--text-muted);
-    opacity: .78;
-    pointer-events: none;
-    transform: translateY(-58%);
-    transition: color var(--motion-normal) ease, opacity var(--motion-normal) ease;
+    inset: 0 auto 0 0;
+    width: calc(var(--settings-button-width) - 2px);
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
 }
 
-.bookmark-search-icon::after {
-    content: "";
+#searchLabel {
     position: absolute;
-    top: 7px;
-    left: 7px;
-    width: 6px;
-    height: 2px;
-    border-radius: 999px;
-    background: currentColor;
-    transform: rotate(45deg);
-    transform-origin: left center;
-}
-
-#bookmark-search-module .bookmark-search-control:hover .bookmark-search-icon,
-#bookmark-search-module:focus-within .bookmark-search-icon {
-    color: var(--header-control-hover-text);
-    opacity: 1;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
 #searchInput {
@@ -240,6 +395,11 @@ input {
     padding: 0 30px 0 32px;
     border: 0;
     background: transparent;
+}
+
+#bookmark-search-module:not([data-open]) #searchInput,
+#bookmark-search-module:not([data-open]) .search-clear {
+    visibility: hidden;
 }
 
 #searchInput::placeholder {
@@ -290,78 +450,71 @@ input {
     color: var(--accent-hover);
 }
 
-.dropdown-panel {
-    display: none;
-    border-radius: 8px;
-    background: var(--dropdown-bg);
-    box-shadow: 0 0 0 1px var(--dropdown-border), var(--dropdown-shadow);
-}
-
-.dropdown-list {
-    margin: 0;
-    padding: var(--dropdown-padding-block) 0;
-    list-style: none;
-}
-
-.dropdown-item,
-.dropdown-empty {
-    display: flex;
-    align-items: center;
-    min-height: 34px;
-    padding: 7px 13px;
-    color: var(--text);
-    font-size: var(--dropdown-item-font-size);
-    font-weight: var(--dropdown-item-font-weight);
-    line-height: 1.3;
-}
-
-.dropdown-item {
-    transition: background var(--motion-fast) ease;
-}
-
-.dropdown-list .dropdown-item {
-    gap: 7px;
-}
-
-a.dropdown-item {
-    text-decoration: none;
-}
-
-.search-suggestions li.active > .dropdown-item,
-.dropdown-item:is(:hover, :focus-visible),
-#options-module .dropdown-item:focus-within {
-    background: color-mix(in srgb, var(--text) 10%, var(--dropdown-bg));
-    outline: 0;
-}
-
-.dropdown-empty {
-    justify-content: center;
-    color: var(--text-muted);
-    text-align: center;
-}
-
-.search-suggestions {
+#searchSuggestions {
+    --dropdown-top: 33px;
+    --dropdown-slide: 4px;
     position: absolute;
-    top: 33px;
     right: 0;
     z-index: 20;
     width: 100%;
-    max-height: min(360px, calc(100vh - 47px));
+    max-height: min(360px, calc(100dvh - 47px - var(--search-row-offset, 0px)));
+    margin: 0;
+    padding: var(--dropdown-padding-block) 0;
     overflow: hidden auto;
+    list-style: none;
+}
+
+.search-address-label {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.search-address-label small {
+    flex-shrink: 0;
+    max-width: 62%;
+    color: var(--text-muted);
+    font-size: .9em;
+}
+
+.search-address-label strong {
+    color: var(--text);
 }
 
 #bookmarks-module {
+    --board-inset: 36px;
+    --card-width: 190px;
+    --card-max-gutter: 30px;
+    --card-gap: 20px;
     --group-header-height: 30px;
+    --group-control-size: 24px;
+    --card-actions-width: 26px;
+    --card-actions-space: var(--card-actions-width);
+    --bookmark-row-height: 25px;
+    --bookmark-row-inset: 16px;
+
+    --board-bottom: 0px;
     position: relative;
-    margin-inline: auto;
-    padding: 36px 1px 42px;
+    flex: 1 0 auto;
+    height: calc(var(--board-bottom) + clamp(0px, var(--board-bottom) + var(--controls-clearance) - 100dvh, 16px));
+    overflow: clip;
+    overflow-clip-margin: 16px;
+    /* Animated cards must not extend the scrollable area through the shadow margin. */
+    contain: layout;
+}
+
+#bookmarks-module.actions-hidden {
+    --card-actions-space: 0px;
+}
+
+#bookmarks-module:empty {
+    display: none;
 }
 
 #bookmarks-module .cont {
     position: absolute;
-    width: 200px;
-    margin-bottom: 20px;
-    overflow: hidden;
+    width: var(--laid-out-card-width, var(--card-width));
     border: 1px solid var(--panel-border);
     border-radius: 4px;
     background-image: var(--panel);
@@ -369,92 +522,85 @@ a.dropdown-item {
     transition: box-shadow var(--motion-normal) ease-out;
 }
 
+#bookmarks-module .cont:not(.choosing-split) {
+    background-image: linear-gradient(to bottom, var(--panel-heading-shade),
+    transparent calc(var(--group-header-height) + var(--bookmark-row-height) / 2)), var(--panel);
+}
+
 #bookmarks-module .cont:hover {
     box-shadow: var(--panel-shadow-hover);
+}
+
+#bookmarks-module .cont[data-move-layer] {
+    z-index: 2;
+    background-color: var(--page-bg);
+}
+
+#bookmarks-module .cont[data-move-layer="front"] {
+    z-index: 3;
 }
 
 #bookmarks-module .group-header {
     position: relative;
     height: var(--group-header-height);
-    padding: 5px 32px;
-    overflow: hidden;
-    background-color: var(--panel-solid);
+    padding: 6px;
+    border-radius: 3px 3px 0 0;
     text-align: center;
 }
 
 #bookmarks-module .group_title {
-    margin-left: 5px;
-    overflow: hidden;
+    display: grid;
+    min-height: 18px;
     color: var(--folder-title-text);
     font-size: 13px;
     font-weight: 700;
     line-height: 18px;
+}
+
+#bookmarks-module .group_title span {
+    grid-area: 1 / 1;
+    justify-self: center;
+    width: fit-content;
+    max-width: 100%;
+    overflow: hidden;
+    text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-#bookmarks-module :is(.group_back, .group-actions) {
-    position: absolute;
-    top: 3px;
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border: 0;
-    border-radius: 5px;
-    color: var(--text-muted);
-    background: transparent;
-    cursor: pointer;
+#bookmarks-module .group_title .with-back {
+    max-width: calc(100% - (var(--group-control-size) - 3px) * 2);
 }
 
-#bookmarks-module :is(.group_back, .group-actions):focus-visible {
-    outline: 1px solid var(--text-muted);
-    outline-offset: -1px;
+#bookmarks-module .group_title[data-drag-handle] {
+    cursor: grab;
 }
 
-#bookmarks-module .group-actions {
-    right: 4px;
-    opacity: 0;
-    pointer-events: none;
-    transition:
-        opacity var(--motion-normal) ease-out,
-        color var(--motion-fast) ease-out,
-        background-color var(--motion-fast) ease-out;
+.card-grip {
+    display: none;
 }
 
-#bookmarks-module .group-header:hover .group-actions,
-#bookmarks-module .group-actions:focus-visible {
-    opacity: 1;
-    pointer-events: auto;
+@media (any-pointer: coarse) {
+    #bookmarks-module .group_title[data-drag-handle] + .card-grip {
+        position: absolute;
+        inset: 1px 2px 1px auto;
+        display: grid;
+        place-items: center;
+        width: 28px;
+        color: var(--text-muted);
+        font-size: 15px;
+    }
+
+    #bookmarks-module .group_title[data-drag-handle] > span {
+        max-width: calc(100% - 48px);
+    }
 }
 
-#bookmarks-module .group-actions:is(:hover, :focus-visible) {
-    color: var(--text);
-    background-color: color-mix(in srgb, var(--text) 8%, transparent);
-}
-
-#bookmarks-module .group-actions::before {
-    content: "";
-    width: 14px;
-    height: 14px;
-    background: currentColor;
-    mask: url(../img/open-links.svg) center / contain no-repeat;
-}
-
-#bookmarks-module .group_back {
-    left: 4px;
-}
-
-#bookmarks-module .group_back::before {
-    content: "";
-    width: 16px;
-    height: 16px;
-    background: url(../img/back.png) top / 16px 32px no-repeat;
-}
-
-#bookmarks-module .group_back:is(:hover, :focus-visible)::before {
-    background-position: bottom;
+#bookmarks-module .card-rows {
+    position: relative;
+    height: calc(100% - var(--group-header-height));
+    overflow: clip;
+    border-radius: 0 0 3px 3px;
 }
 
 #bookmarks-module ul {
@@ -470,30 +616,36 @@ a.dropdown-item {
 
 #bookmarks-module .indicator {
     position: absolute;
+    /* Paint the fading bar after the rows to keep their subpixel text rendering. */
+    z-index: 1;
     top: calc(var(--group-header-height) + 16px);
     left: 0;
     width: 2px;
-    height: 25px;
+    height: var(--bookmark-row-height);
     opacity: 0;
     background-color: var(--accent);
     pointer-events: none;
     transition: opacity var(--motion-normal) linear;
 }
 
-#bookmarks-module ul:hover .indicator {
+#bookmarks-module .cont:not(.choosing-split) ul:hover .indicator {
     opacity: 1;
+}
+
+#bookmarks-module :is(.bookmark-entry, .split-choice) {
+    scroll-margin-top: var(--controls-clearance);
 }
 
 #bookmarks-module .bookmark-entry {
     position: relative;
-    left: 0;
     display: flex;
     align-items: center;
     width: 100%;
-    height: 25px;
-    padding: 0 18px;
+    height: var(--bookmark-row-height);
+    padding: 0 var(--bookmark-row-inset);
     overflow: hidden;
     border: 0;
+    outline: none;
     appearance: none;
     color: var(--bookmark-text);
     background: transparent;
@@ -502,31 +654,28 @@ a.dropdown-item {
     text-align: left;
     text-decoration: none;
     cursor: pointer;
-    transition: left var(--motion-slow) ease-out, color var(--motion-normal) ease;
+    transition: padding-left var(--motion-slow) ease-out;
 }
 
-#bookmarks-module .bookmark-entry[data-link-type="folder"] {
+#bookmarks-module .bookmark-entry:focus-visible::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+}
+
+#bookmarks-module button.bookmark-entry {
+    --folder-arrow-width: 12px;
+    /* The arrow image has 4 px of transparency at its right edge. */
+    --folder-arrow-inset: calc(var(--bookmark-row-inset) - 4px);
+    padding-right: calc(var(--folder-arrow-inset) + var(--folder-arrow-width) + 4px);
     font-weight: 700;
 }
 
-#bookmarks-module .bookmark-entry:hover {
-    left: 12px;
-    color: var(--accent-hover);
-}
-
-.search-suggestions .dropdown-item > span,
-#bookmarks-module .bookmark-title {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.favicon {
-    flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
-    object-fit: contain;
+#bookmarks-module .bookmark-entry:not([inert]):hover {
+    padding-left: calc(var(--bookmark-row-inset) + 12px);
+    color: var(--bookmark-hover-text);
 }
 
 #bookmarks-module .favicon {
@@ -534,199 +683,604 @@ a.dropdown-item {
 }
 
 .folder-icon {
-    background: url(../img/folder.png) center / 16px 16px no-repeat;
+    background: url(../img/folder.png) center / contain no-repeat;
 }
 
-.link-icon {
-    border: 1px solid var(--link-icon);
-    border-radius: 50%;
-    background: radial-gradient(circle at center, var(--link-icon) 0%, var(--link-icon) 42%, transparent 45%);
-}
-
-#bookmarks-module .bookmark-entry[data-link-type="folder"]::after {
+#bookmarks-module button.bookmark-entry::after {
     content: "";
     position: absolute;
     top: 4px;
-    right: 18px;
-    width: 12px;
+    right: var(--folder-arrow-inset);
+    width: var(--folder-arrow-width);
     height: 13px;
-    background: url(../img/bm_arrow_r.png) center / 12px 13px no-repeat;
+    background: url(../img/bm_arrow_r.png) center / contain no-repeat;
     transition: right var(--motion-slow) ease-out;
 }
 
-#bookmarks-module .bookmark-entry[data-link-type="folder"]:hover::after {
-    right: 19px;
+#bookmarks-module button.bookmark-entry:not([inert]):hover::after {
+    right: 7px;
+}
+
+.group-control {
+    display: grid;
+    place-items: center;
+    width: var(--group-control-size);
+    height: var(--group-control-size);
+    padding: 0;
+    border: 1px solid var(--header-control-border);
+    border-radius: 5px;
+    color: var(--header-control-text);
+    background-color: var(--header-control-bg);
+    cursor: pointer;
+    scroll-margin-top: 4px;
+    transition: opacity var(--motion-normal) ease-out;
+}
+
+.group-control[hidden] {
+    display: none;
+}
+
+.group-control:not(:disabled):is(:hover, :focus-visible) {
+    color: var(--text);
+    border-color: var(--header-control-hover-border);
+    background-color: var(--header-control-hover-bg);
+}
+
+.group-control:not(:disabled):active {
+    background-color: var(--header-control-active-bg);
+}
+
+.group-control:disabled {
+    color: color-mix(in srgb, var(--header-control-text) 46%, transparent);
+    background-color: color-mix(in srgb, var(--header-control-bg) 60%, var(--header-control-hover-bg));
+    cursor: default;
+}
+
+.group-control:not(.group-pin)::before {
+    content: "";
+    background: currentColor;
+    mask: var(--control-icon) center / contain no-repeat;
+}
+
+.group-control:not(.group-pin)::before,
+.group-pin svg {
+    width: 16px;
+    height: 16px;
+}
+
+.group_back {
+    --control-icon: url(../img/back.svg);
+    position: absolute;
+    top: calc((var(--group-header-height) - var(--group-control-size)) / 2);
+    left: 1px;
+    transition: none;
+}
+
+.card-actions {
+    position: absolute;
+    inset: -1px auto -1px calc(100% + 1px);
+    width: var(--card-actions-width);
+    pointer-events: none;
+}
+
+.card-actions:not(:has(.group-control:not([hidden], .confirm-split))) {
+    display: none;
+}
+
+.action-buttons,
+.link-actions {
+    display: grid;
+    gap: 2px;
+}
+
+.action-buttons {
+    position: sticky;
+    /* Paint the controls after card text so scrolling keeps the text in its opaque layer. */
+    z-index: 1;
+    top: var(--controls-clearance);
+    bottom: 0;
+    grid-auto-rows: max-content;
+    max-height: max(var(--group-control-size), calc(100dvh - var(--controls-clearance)));
+    padding-top: calc((var(--group-header-height) - var(--group-control-size)) / 2 + 1px);
+    padding-inline-start: calc(var(--card-actions-width) - var(--group-control-size));
+    overflow: hidden auto;
+    scrollbar-width: none;
+}
+
+.link-actions {
+    position: relative;
+}
+
+.cont:not(.choosing-split) .link-actions:not(:has([data-action]:not([hidden]))) {
+    display: none;
+}
+
+.choosing-split .link-actions {
+    min-height: var(--group-control-size);
+}
+
+.card-actions .group-control {
+    opacity: 0;
+}
+
+.cont:hover .card-actions,
+.cont:is(:has(:focus-visible), .choosing-split) .action-buttons {
+    pointer-events: auto;
+}
+
+.cont:is(:hover, :has(:focus-visible), .choosing-split) .card-actions .group-control:not([inert]) {
+    opacity: 1;
+}
+
+@starting-style {
+    .cont.choosing-split .card-actions .confirm-split:not([inert]) {
+        opacity: 0;
+    }
+}
+
+#bookmarks-module:has(.drag-source) .card-actions {
+    visibility: hidden;
+}
+
+.group-pin svg {
+    fill-opacity: 0;
+    transform: rotate(40deg);
+    transition: transform var(--motion-normal) ease-out, fill-opacity var(--motion-normal) ease-out;
+}
+
+.group-pin[aria-pressed="true"] svg {
+    fill-opacity: 1;
+    transform: rotate(0);
+}
+
+[data-action="split"] {
+    --control-icon: url(../img/open-split.svg);
+}
+
+.card-actions [data-action="split"][aria-pressed="true"] {
+    color: var(--text);
+    border-color: var(--accent);
+    background-color: color-mix(in srgb, var(--text) 17%, var(--header-control-bg));
+}
+
+[data-action="group"] {
+    --control-icon: url(../img/open-group.svg);
+}
+
+.confirm-split {
+    --control-icon: url(../img/confirm.svg);
+    position: absolute;
+    inset: 0 auto auto 0;
+}
+
+[data-action="links"] {
+    --control-icon: url(../img/open-links.svg);
+}
+
+#bookmarks-module .choosing-split {
+    --split-choice-size: 15px;
+    --split-choice-inset: 8px;
+}
+
+#bookmarks-module .choosing-split .group-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--split-header-bg);
+}
+
+#bookmarks-module .choosing-split li:not(.indicator) {
+    position: relative;
+}
+
+#bookmarks-module .choosing-split .bookmark-entry {
+    padding-right: calc(var(--split-choice-inset) + var(--split-choice-size) + 8px);
+}
+
+#bookmarks-module .choosing-split li:has(.split-choice:checked) {
+    background-color: color-mix(in srgb, var(--text) 9%, transparent);
+}
+
+#bookmarks-module .split-unavailable {
+    opacity: .45;
+}
+
+#bookmarks-module .split-choice {
+    position: absolute;
+    top: calc((var(--bookmark-row-height) - var(--split-choice-size)) / 2);
+    right: var(--split-choice-inset);
+    width: var(--split-choice-size);
+    height: var(--split-choice-size);
+    margin: 0;
+    cursor: pointer;
+}
+
+#bookmarks-module .split-choice:disabled {
+    cursor: default;
+}
+
+.card-grip,
+.section-handle {
+    touch-action: none;
+}
+
+.drag-cursor-move {
+    cursor: grabbing !important;
+}
+
+.drag-cursor-invalid {
+    cursor: not-allowed !important;
+}
+
+.drag-preview {
+    position: fixed;
+    inset: 0 auto auto 0;
+    visibility: hidden;
+    max-width: min(212px, 100%);
+    margin: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 3px;
+    color: var(--folder-title-text);
+    background: var(--dropdown-bg);
+    box-shadow: 0 0 0 1px var(--header-control-border), var(--header-control-shadow);
+    padding: 0 5px;
+    pointer-events: none;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.drag-source {
+    filter: opacity(.48);
+}
+
+#drop-roots {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+#drop-roots[hidden] {
+    display: none;
+}
+
+@container (width <= 464px) {
+    #drop-roots {
+        position: absolute;
+        inset: var(--controls-clearance) 0 auto;
+    }
+}
+
+#drop-roots span {
+    max-width: 100%;
+    padding: 4px 8px;
+    border: 1px solid var(--dropdown-border);
+    border-radius: 5px;
+    color: var(--text);
+    background: var(--dropdown-bg);
+    overflow-wrap: anywhere;
+    box-shadow: var(--header-control-shadow);
+}
+
+#drop-roots .drop-target {
+    outline: 1px solid var(--accent);
+}
+
+.cont.drop-target,
+.section-row.drop-target {
+    outline: 2px dashed var(--accent-hover);
+    outline-offset: -2px;
 }
 
 #options-module {
+    --dropdown-top: calc(var(--header-top) + var(--header-button-height) + 15px);
+    --dropdown-slide: 8px;
     position: fixed;
-    right: var(--header-inset);
-    z-index: 30;
-    width: min(290px, calc(100vw - 2 * var(--header-inset)));
+    position-anchor: --settings-button;
+    inset-inline: var(--header-inset) anchor(right);
+    bottom: auto;
+    width: max-content;
+    min-width: min(290px, 100cqw);
+    max-width: min(340px, 100cqw);
+    margin: 0 0 0 auto;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    color: inherit;
+}
+
+#options-module:not(:popover-open) {
+    pointer-events: none;
 }
 
 #options-module::before {
     content: "";
     position: absolute;
-    top: -5px;
-    left: calc(100% - var(--settings-button-width) / 2);
-    width: 10px;
-    height: 10px;
+    top: -4px;
+    right: calc(var(--settings-button-width) / 2 - 4px);
+    width: 8px;
+    height: 8px;
     background: var(--dropdown-bg);
     box-shadow: -1px -1px 0 var(--dropdown-border);
-    transform: translateX(-50%) rotate(45deg);
+    transform: rotate(45deg);
 }
 
 #options-module .options-scroll {
-    max-height: calc(100vh - 58px);
+    --section-grip-space: 35px;
+    --field-limit: calc(61% + 13px);
+    display: grid;
+    grid-template-columns: var(--section-grip-space) minmax(0, 1fr) fit-content(var(--field-limit));
+    max-height: calc(100dvh - var(--dropdown-top) - 10px);
     padding: var(--dropdown-padding-block) 0;
     overflow: hidden auto;
     border-radius: inherit;
 }
 
-#options-module .option {
-    padding: 6px 13px;
-    border-bottom: 1px solid color-mix(in srgb, var(--dropdown-border), transparent 45%);
+#options-module :where(.settings-group:not([hidden]), #section-options, .section-row, .select-row) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
 }
 
-#options-module .option:last-child {
-    border-bottom: 0;
+.settings-group {
+    padding-block: 2px;
 }
 
-#options-module :is(.radio-row, .check-row) {
-    position: relative;
-    justify-content: space-between;
-    gap: 12px;
-    margin-inline: -13px;
+.settings-group > * {
+    grid-column: 1 / -1;
+}
+
+.settings-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 13px 2px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+}
+
+.settings-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: color-mix(in srgb, var(--text-muted) 28%, var(--dropdown-bg));
+}
+
+#options-module .dropdown-item {
+    min-height: 31px;
+    padding-block: 4px;
+}
+
+#options-module .section-handle {
+    grid-area: 1 / 1;
+    width: 18px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    color: var(--text-muted);
+    background: none;
+    font-size: 15px;
+    line-height: 24px;
+    cursor: grab;
+}
+
+#options-module .section-handle:is(:hover, :focus-visible) {
+    color: var(--text);
+}
+
+#options-module .select-row {
+    align-items: center;
+}
+
+#options-module .section-row > .select-row {
+    grid-area: 1 / 2 / auto / -1;
+}
+
+#options-module .select-row > span {
+    grid-column: 1 / -2;
+    padding-inline-end: 6px;
+}
+
+#options-module .section-label {
+    min-width: 0;
+    line-height: 16px;
+    overflow-wrap: anywhere;
+}
+
+#options-module .section-label small:not([hidden]) {
+    display: block;
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 14px;
+}
+
+#options-module select {
+    grid-column: -2;
+    width: 100%;
+    min-width: 132px;
+    padding: 3px 2px 3px 4px;
+    border: 1px solid var(--field-border);
+    border-radius: 4px;
+    color: var(--text);
+    background: var(--field-bg);
+    font-size: 12px;
+}
+
+@container (width < 256px) {
+    #options-module .options-scroll {
+        --field-limit: calc(100% - var(--section-grip-space));
+    }
+
+    #options-module .select-row {
+        row-gap: 3px;
+    }
+
+    #options-module .select-row > span {
+        grid-column: 1 / -1;
+        padding-inline-end: 0;
+    }
+
+    #options-module select {
+        min-width: 0;
+    }
+}
+
+#options-module .dropdown-item:has(> input) {
+    gap: 8px;
     cursor: pointer;
 }
 
-#options-module :is(.radio-row, .check-row) > input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    opacity: 0;
-}
-
-#options-module :is(.radio-mark, .check-box) {
-    position: relative;
+#options-module .dropdown-item > input {
     flex: 0 0 auto;
-    border: 1px solid var(--field-border);
-    background: var(--field-bg);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
-    transition:
-        background var(--motion-normal) ease,
-        border-color var(--motion-normal) ease,
-        box-shadow var(--motion-normal) ease;
-}
-
-#options-module .radio-mark {
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-}
-
-#options-module .radio-mark::after {
-    content: "";
-    position: absolute;
-    inset: 4px;
-    border-radius: 50%;
-    opacity: 0;
-    background: #fff;
-    transform: scale(.7);
-    transition: opacity var(--motion-fast) ease, transform var(--motion-fast) ease;
-}
-
-#options-module .radio-row > input:checked + .radio-mark::after,
-#options-module .check-row > input:checked + .check-box::after {
-    opacity: 1;
-    transform: scale(1);
-}
-
-#options-module .check-box {
     width: 18px;
     height: 18px;
-    border-radius: 5px;
+    margin: 0;
+    cursor: pointer;
 }
 
-#options-module .check-box::after {
-    content: "";
-    position: absolute;
-    top: 2px;
-    left: 5px;
-    width: 5px;
-    height: 9px;
-    border: solid #fff;
-    border-width: 0 2px 2px 0;
+#options-module .dropdown-item > input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    margin-inline: .5px;
+}
+
+#notifications {
+    position: fixed;
+    z-index: 45;
+    inset: auto 12px 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(0, auto);
+    justify-items: center;
+    gap: 8px;
+    max-height: calc(100dvh - 28px);
+    pointer-events: none;
+}
+
+.error-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: max-content;
+    max-width: min(360px, 100%);
+    max-height: calc(100dvh - 28px);
+    padding: 9px 12px;
+    overflow: clip;
+    border-radius: 6px;
+    color: var(--error-text);
+    background: var(--error-bg);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#bookmark-error[hidden],
+#error-toast:not([data-visible]) {
+    display: none;
     opacity: 0;
-    transform: rotate(45deg) scale(.85);
-    transition: opacity var(--motion-fast) ease, transform var(--motion-fast) ease;
 }
 
-#options-module .check-row > input:checked + .check-box::after {
-    transform: rotate(45deg) scale(1);
+#error-toast {
+    transition: opacity var(--motion-normal) ease, display var(--motion-normal) allow-discrete;
 }
 
-#options-module :is(.radio-row:hover .radio-mark, .check-row:hover .check-box) {
-    border-color: var(--accent);
+#error-toast[data-visible] {
+    opacity: 1;
 }
 
-#options-module :is(.radio-row > input:checked + .radio-mark, .check-row > input:checked + .check-box) {
-    border-color: var(--accent);
-    background: var(--accent);
-}
-
-#options-module :is(.radio-row > input:focus-visible + .radio-mark, .check-row > input:focus-visible + .check-box) {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    :root {
-        --motion-fast: 0ms;
-        --motion-normal: 0ms;
-        --motion-slow: 0ms;
+@starting-style {
+    #error-toast[data-visible] {
+        opacity: 0;
     }
 }
 
-@media (prefers-color-scheme: dark) {
+.error-toast svg {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    margin-top: 1px;
+}
+
+.error-toast span:not(:empty) {
+    display: block;
+    margin-top: 2px;
+}
+
+#bookmark-error button {
+    flex: 0 0 22px;
+    min-height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    color: inherit;
+    background: transparent;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+#bookmark-error button:hover {
+    background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+#bookmarq-tooltip {
+    position: fixed;
+    inset: auto;
+    width: max-content;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 3px 7px 4px;
+    overflow: clip;
+    border: 1px solid currentColor;
+    color: var(--tooltip-text);
+    background: var(--tooltip-bg);
+    font: 12px/16px "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 1;
+    pointer-events: none;
+}
+
+@media (forced-colors: active) {
     :root {
-        color-scheme: dark;
-        --accent: #666;
-        --accent-hover: #d0d0d0;
-        --page-bg: #161616;
-        --text: #f3f3f3;
-        --text-muted: #b7b7b7;
-        --folder-title-text: #f3f3f3;
-        --bookmark-text: #f7f7f7;
-        --link-icon: #858585;
-        --panel: linear-gradient(to bottom, rgb(18 18 18 / 90%), rgb(20 20 20 / 70%));
-        --panel-solid: rgb(18 18 18 / 10%);
-        --panel-border: #141414;
-        --panel-shadow: -2px 1px 10px rgb(0 0 0 / 10%);
-        --panel-shadow-hover: 0 0 15px rgb(0 0 0 / 20%);
-        --header-bg: rgb(18 18 18 / 96%);
-        --header-control-bg: #222;
-        --header-control-border: #323232;
-        --header-control-text: #d7d7d7;
-        --header-control-shadow: 0 1px 2px rgb(0 0 0 / 24%);
-        --header-control-hover-bg: #2d2d2d;
-        --header-control-hover-border: #484848;
-        --header-control-hover-text: #fff;
-        --header-control-hover-shadow: 0 2px 8px rgb(0 0 0 / 34%);
-        --header-control-active-bg: #191919;
-        --header-control-focus-ring: rgb(255 255 255 / 14%);
-        --field-bg: #212121;
-        --field-border: #2b2b2b;
-        --dropdown-bg: #141414;
-        --dropdown-border: #0f0f0f;
-        --dropdown-shadow: 0 10px 22px rgb(0 0 0 / 28%);
-        --scroll-track: #111;
-        --scroll-thumb: #3a3a3a;
-        --scroll-thumb-hover: #575757;
+        --focus-ring: Highlight;
     }
 
-    #options_button img {
-        filter: none;
+    .group-control:not(.group-pin)::before,
+    .search-clear::before,
+    .search-clear::after {
+        forced-color-adjust: none;
+        background-color: ButtonText;
+    }
+
+    .group-control:disabled::before {
+        background-color: GrayText;
+    }
+
+    .search-clear:hover:not(:focus-visible) {
+        outline: 1px solid Highlight;
+        outline-offset: -1px;
+    }
+
+    :is(.group-control, .search-clear):active:not(:disabled) {
+        outline: 2px solid Highlight;
+        outline-offset: -3px;
+    }
+
+    #searchSuggestions [aria-selected="true"] {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+
+    .error-toast {
+        border: 1px solid CanvasText;
     }
 }

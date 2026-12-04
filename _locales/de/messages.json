@@ -1,53 +1,199 @@
 {
-    "appName": {
-        "message": "Bookmarq"
-    },
-    "appDescription": {
-        "message": "Schneller Zugriff auf Ihre Lesezeichen in jedem neuen Tab."
-    },
-    "bmBarTitle": {
-        "message": "Lesezeichenleiste"
-    },
-    "currentTabLabel": {
-        "message": "Lesezeichen in diesem Tab öffnen"
-    },
-    "faviconDisplayedLabel": {
-        "message": "Website-Symbole anzeigen"
-    },
-    "newTabLabel": {
-        "message": "Lesezeichen in neuem Tab öffnen"
-    },
-    "obmTitle": {
-        "message": "Weitere Lesezeichen"
-    },
-    "openFolderLinksLabel": {
-        "message": "Alle Weblinks öffnen"
-    },
-    "openFolderLinksHelp": {
-        "message": "Öffnet alle Weblinks in diesem Ordner in neuen Tabs (ohne Links in Unterordnern)."
-    },
-    "settingsLabel": {
-        "message": "Einstellungen"
-    },
-    "backLabel": {
-        "message": "Zurück"
-    },
-    "bookmarkSearchPlaceholder": {
-        "message": "Lesezeichen suchen"
-    },
-    "bookmarksSearchEnabledLabel": {
-        "message": "Lesezeichensuche anzeigen"
-    },
-    "search_suggestions_no_result": {
-        "message": "Keine Ergebnisse"
-    },
-    "clearSearchLabel": {
-        "message": "Suche löschen"
-    },
-    "storageAccount": {
-        "message": "Konto"
-    },
-    "storageLocal": {
-        "message": "Lokal"
+  "appName": {
+    "message": "Bookmarq"
+  },
+  "documentLanguage": {
+    "message": "de"
+  },
+  "appDescription": {
+    "message": "Schneller Zugriff auf deine Lesezeichen in jedem neuen Tab."
+  },
+  "bmBarTitle": {
+    "message": "Lesezeichenleiste"
+  },
+  "currentTabLabel": {
+    "message": "Links in diesem Tab öffnen"
+  },
+  "faviconDisplayedLabel": {
+    "message": "Website-Symbole anzeigen"
+  },
+  "enablePinningLabel": {
+    "message": "Anpinnen aktivieren"
+  },
+  "showSplitViewButton": {
+    "message": "Schaltfläche für geteilte Ansicht anzeigen"
+  },
+  "showTabGroupButton": {
+    "message": "Schaltfläche für Tabgruppen anzeigen"
+  },
+  "showOpenLinksButton": {
+    "message": "Schaltfläche zum Öffnen von Links anzeigen"
+  },
+  "newTabLabel": {
+    "message": "Links in einem neuen Tab öffnen"
+  },
+  "obmTitle": {
+    "message": "Weitere Lesezeichen"
+  },
+  "openFolderLinksLabel": {
+    "message": "Alle Weblinks öffnen"
+  },
+  "openFolderLinksHelp": {
+    "message": "Öffnet alle Weblinks in diesem Ordner in neuen Tabs (ohne Links in Unterordnern)."
+  },
+  "settingsLabel": {
+    "message": "Einstellungen"
+  },
+  "appearanceLabel": {
+    "message": "Darstellung"
+  },
+  "cardActionsLabel": {
+    "message": "Kartenaktionen"
+  },
+  "sectionsLabel": {
+    "message": "Lesezeichenbereiche"
+  },
+  "openBookmarksLabel": {
+    "message": "Lesezeichen öffnen"
+  },
+  "themeLabel": {
+    "message": "Design"
+  },
+  "themeAuto": {
+    "message": "Wie in Chrome"
+  },
+  "themeLight": {
+    "message": "Hell"
+  },
+  "themeDark": {
+    "message": "Dunkel"
+  },
+  "backLabel": {
+    "message": "Zurück"
+  },
+  "bookmarkLoadError": {
+    "message": "Lesezeichen konnten nicht geladen werden"
+  },
+  "cachedBookmarksLabel": {
+    "message": "Die zuletzt geladenen Lesezeichen werden angezeigt."
+  },
+  "dismissNoticeLabel": {
+    "message": "Benachrichtigung schließen"
+  },
+  "bookmarkSearchPlaceholder": {
+    "message": "Lesezeichen suchen"
+  },
+  "bookmarksSearchEnabledLabel": {
+    "message": "Lesezeichensuche anzeigen"
+  },
+  "search_suggestions_no_result": {
+    "message": "Keine Ergebnisse"
+  },
+  "clearSearchLabel": {
+    "message": "Suche löschen"
+  },
+  "storageLocal": {
+    "message": "Lokal"
+  },
+  "openLinksConfirm": {
+    "message": "$COUNT$ Weblinks in neuen Tabs öffnen?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
     }
+  },
+  "mobileBookmarksLabel": {
+    "message": "Mobile Lesezeichen"
+  },
+  "moveSectionLabel": {
+    "message": "„$SECTION$“ verschieben (ziehen oder ↑/↓ drücken)",
+    "placeholders": {
+      "section": {
+        "content": "$1"
+      }
+    }
+  },
+  "modeSingle": {
+    "message": "Eine Karte"
+  },
+  "modeSeparate": {
+    "message": "Einzelne Ordner"
+  },
+  "modeHide": {
+    "message": "Ausblenden"
+  },
+  "pinLabel": {
+    "message": "Oben anpinnen"
+  },
+  "openGroupLabel": {
+    "message": "In Tabgruppe öffnen"
+  },
+  "openSplitLabel": {
+    "message": "In geteilter Ansicht öffnen"
+  },
+  "cancelSplitLabel": {
+    "message": "Auswahl abbrechen"
+  },
+  "splitLeft": {
+    "message": "Linke Ansicht"
+  },
+  "splitRight": {
+    "message": "Rechte Ansicht"
+  },
+  "confirmSplitLabel": {
+    "message": "Ausgewählte Links in der geteilten Ansicht öffnen"
+  },
+  "moveFolderFailed": {
+    "message": "Ordner konnte nicht verschoben werden"
+  },
+  "openLinkFailed": {
+    "message": "Link konnte nicht geöffnet werden"
+  },
+  "searchFailed": {
+    "message": "Suche konnte nicht abgeschlossen werden"
+  },
+  "folderLinksFailed": {
+    "message": "Links im Ordner konnten nicht geöffnet werden"
+  },
+  "folderLinksPartial": {
+    "message": "Einige Links konnten nicht geöffnet werden"
+  },
+  "tabGroupFailed": {
+    "message": "Tabgruppe konnte nicht erstellt werden"
+  },
+  "tabGroupNameFailed": {
+    "message": "Der Name der Tabgruppe konnte nicht festgelegt werden"
+  },
+  "splitViewFailed": {
+    "message": "Geteilte Ansicht konnte nicht geöffnet werden"
+  },
+  "activateTabFailed": {
+    "message": "Zum neuen Tab konnte nicht gewechselt werden"
+  },
+  "settingsReadFailed": {
+    "message": "Einige Einstellungen konnten nicht gelesen werden"
+  },
+  "settingsSaveFailed": {
+    "message": "Einstellung konnte nicht gespeichert werden"
+  },
+  "unpinLabel": {
+    "message": "Loslösen"
+  },
+  "moveToAccountConfirm": {
+    "message": "Ordner „$FOLDER$“ von diesem Gerät in dein Google-Konto verschieben?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "moveToLocalConfirm": {
+    "message": "Ordner „$FOLDER$“ aus deinem Google-Konto auf dieses Gerät verschieben?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  }
 }

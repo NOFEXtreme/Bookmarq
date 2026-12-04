@@ -1,53 +1,199 @@
 {
-    "appName": {
-        "message": "Bookmarq"
-    },
-    "appDescription": {
-        "message": "Швидкий доступ до закладок на новій вкладці."
-    },
-    "bmBarTitle": {
-        "message": "Панель закладок"
-    },
-    "currentTabLabel": {
-        "message": "Відкривати закладки в цій вкладці"
-    },
-    "faviconDisplayedLabel": {
-        "message": "Показувати значки сайтів"
-    },
-    "newTabLabel": {
-        "message": "Відкривати закладки у новій вкладці"
-    },
-    "obmTitle": {
-        "message": "Інші закладки"
-    },
-    "openFolderLinksLabel": {
-        "message": "Відкрити всі вебпосилання"
-    },
-    "openFolderLinksHelp": {
-        "message": "Відкриває всі вебпосилання з цієї папки в нових вкладках (без посилань із підпапок)."
-    },
-    "settingsLabel": {
-        "message": "Налаштування"
-    },
-    "backLabel": {
-        "message": "Назад"
-    },
-    "bookmarkSearchPlaceholder": {
-        "message": "Пошук у закладках"
-    },
-    "bookmarksSearchEnabledLabel": {
-        "message": "Показувати пошук у закладках"
-    },
-    "search_suggestions_no_result": {
-        "message": "Нічого не знайдено"
-    },
-    "clearSearchLabel": {
-        "message": "Очистити пошук"
-    },
-    "storageAccount": {
-        "message": "Акаунт"
-    },
-    "storageLocal": {
-        "message": "Локально"
+  "appName": {
+    "message": "Bookmarq"
+  },
+  "documentLanguage": {
+    "message": "uk"
+  },
+  "appDescription": {
+    "message": "Швидкий доступ до закладок на новій вкладці."
+  },
+  "bmBarTitle": {
+    "message": "Панель закладок"
+  },
+  "currentTabLabel": {
+    "message": "Відкривати посилання в цій вкладці"
+  },
+  "faviconDisplayedLabel": {
+    "message": "Показувати значки сайтів"
+  },
+  "enablePinningLabel": {
+    "message": "Увімкнути закріплення"
+  },
+  "showSplitViewButton": {
+    "message": "Показувати кнопку паралельного перегляду"
+  },
+  "showTabGroupButton": {
+    "message": "Показувати кнопку групи вкладок"
+  },
+  "showOpenLinksButton": {
+    "message": "Показувати кнопку відкриття посилань"
+  },
+  "newTabLabel": {
+    "message": "Відкривати посилання в новій вкладці"
+  },
+  "obmTitle": {
+    "message": "Інші закладки"
+  },
+  "openFolderLinksLabel": {
+    "message": "Відкрити всі вебпосилання"
+  },
+  "openFolderLinksHelp": {
+    "message": "Відкриває всі вебпосилання з цієї папки в нових вкладках (без посилань із підпапок)."
+  },
+  "settingsLabel": {
+    "message": "Налаштування"
+  },
+  "appearanceLabel": {
+    "message": "Вигляд"
+  },
+  "cardActionsLabel": {
+    "message": "Дії з картками"
+  },
+  "sectionsLabel": {
+    "message": "Розділи закладок"
+  },
+  "openBookmarksLabel": {
+    "message": "Відкриття закладок"
+  },
+  "themeLabel": {
+    "message": "Тема"
+  },
+  "themeAuto": {
+    "message": "Як у Chrome"
+  },
+  "themeLight": {
+    "message": "Світла"
+  },
+  "themeDark": {
+    "message": "Темна"
+  },
+  "backLabel": {
+    "message": "Назад"
+  },
+  "bookmarkLoadError": {
+    "message": "Не вдалося завантажити закладки"
+  },
+  "cachedBookmarksLabel": {
+    "message": "Показано закладки, завантажені минулого разу."
+  },
+  "dismissNoticeLabel": {
+    "message": "Закрити сповіщення"
+  },
+  "bookmarkSearchPlaceholder": {
+    "message": "Пошук у закладках"
+  },
+  "bookmarksSearchEnabledLabel": {
+    "message": "Показувати пошук у закладках"
+  },
+  "search_suggestions_no_result": {
+    "message": "Нічого не знайдено"
+  },
+  "clearSearchLabel": {
+    "message": "Очистити пошук"
+  },
+  "storageLocal": {
+    "message": "Локально"
+  },
+  "openLinksConfirm": {
+    "message": "Відкрити вебпосилання в нових вкладках ($COUNT$)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
     }
+  },
+  "mobileBookmarksLabel": {
+    "message": "Мобільні закладки"
+  },
+  "moveSectionLabel": {
+    "message": "Перемістити розділ «$SECTION$» (перетягнути або натиснути ↑/↓)",
+    "placeholders": {
+      "section": {
+        "content": "$1"
+      }
+    }
+  },
+  "modeSingle": {
+    "message": "Одна картка"
+  },
+  "modeSeparate": {
+    "message": "Окремі папки"
+  },
+  "modeHide": {
+    "message": "Сховати"
+  },
+  "pinLabel": {
+    "message": "Закріпити вгорі"
+  },
+  "openGroupLabel": {
+    "message": "Відкрити в групі вкладок"
+  },
+  "openSplitLabel": {
+    "message": "Відкрити в паралельному перегляді"
+  },
+  "cancelSplitLabel": {
+    "message": "Скасувати вибір"
+  },
+  "splitLeft": {
+    "message": "Ліворуч"
+  },
+  "splitRight": {
+    "message": "Праворуч"
+  },
+  "confirmSplitLabel": {
+    "message": "Відкрити вибрані посилання в паралельному перегляді"
+  },
+  "moveFolderFailed": {
+    "message": "Не вдалося перемістити папку"
+  },
+  "openLinkFailed": {
+    "message": "Не вдалося відкрити посилання"
+  },
+  "searchFailed": {
+    "message": "Не вдалося виконати пошук"
+  },
+  "folderLinksFailed": {
+    "message": "Не вдалося відкрити посилання з папки"
+  },
+  "folderLinksPartial": {
+    "message": "Деякі посилання не відкрилися"
+  },
+  "tabGroupFailed": {
+    "message": "Не вдалося створити групу вкладок"
+  },
+  "tabGroupNameFailed": {
+    "message": "Не вдалося задати назву групи вкладок"
+  },
+  "splitViewFailed": {
+    "message": "Не вдалося відкрити паралельний перегляд"
+  },
+  "activateTabFailed": {
+    "message": "Не вдалося перейти до нової вкладки"
+  },
+  "settingsReadFailed": {
+    "message": "Не вдалося прочитати деякі налаштування"
+  },
+  "settingsSaveFailed": {
+    "message": "Не вдалося зберегти налаштування"
+  },
+  "unpinLabel": {
+    "message": "Відкріпити"
+  },
+  "moveToAccountConfirm": {
+    "message": "Перемістити папку «$FOLDER$» із цього пристрою в обліковий запис Google?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "moveToLocalConfirm": {
+    "message": "Перемістити папку «$FOLDER$» з облікового запису Google на цей пристрій?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  }
 }
