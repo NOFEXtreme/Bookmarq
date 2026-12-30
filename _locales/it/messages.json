@@ -2,59 +2,20 @@
   "appName": {
     "message": "Bookmarq"
   },
-  "documentLanguage": {
-    "message": "it"
-  },
   "appDescription": {
     "message": "Accesso rapido ai tuoi preferiti in ogni nuova scheda."
   },
-  "bmBarTitle": {
-    "message": "Barra dei preferiti"
-  },
-  "currentTabLabel": {
-    "message": "Apri i link in questa scheda"
-  },
-  "faviconDisplayedLabel": {
-    "message": "Mostra le icone dei siti"
-  },
-  "enablePinningLabel": {
-    "message": "Consenti di fissare in alto"
-  },
-  "showSplitViewButton": {
-    "message": "Mostra il pulsante per la visualizzazione divisa"
-  },
-  "showTabGroupButton": {
-    "message": "Mostra il pulsante per i gruppi di schede"
-  },
-  "showOpenLinksButton": {
-    "message": "Mostra il pulsante per aprire i link"
-  },
-  "newTabLabel": {
-    "message": "Apri i link in una nuova scheda"
-  },
-  "obmTitle": {
-    "message": "Altri preferiti"
-  },
-  "openFolderLinksLabel": {
-    "message": "Apri tutti i link web"
-  },
-  "openFolderLinksHelp": {
-    "message": "Apre tutti i link web di questa cartella in nuove schede (esclusi quelli nelle sottocartelle)."
+  "documentLanguage": {
+    "message": "it"
   },
   "settingsLabel": {
     "message": "Impostazioni"
   },
+  "allowBookmarkEditing": {
+    "message": "Modifica dei preferiti"
+  },
   "appearanceLabel": {
     "message": "Aspetto"
-  },
-  "cardActionsLabel": {
-    "message": "Azioni dei riquadri"
-  },
-  "sectionsLabel": {
-    "message": "Sezioni dei preferiti"
-  },
-  "openBookmarksLabel": {
-    "message": "Apertura dei preferiti"
   },
   "themeLabel": {
     "message": "Tema"
@@ -68,43 +29,104 @@
   "themeDark": {
     "message": "Scuro"
   },
-  "backLabel": {
-    "message": "Indietro"
+  "paletteLabel": {
+    "message": "Colori"
   },
-  "bookmarkLoadError": {
-    "message": "Impossibile caricare i preferiti"
+  "bookmarqPalette": {
+    "message": "Colori originali di Bookmarq"
   },
-  "cachedBookmarksLabel": {
-    "message": "Sono visualizzati gli ultimi preferiti caricati."
+  "paletteChromeDefault": {
+    "message": "Colore predefinito"
   },
-  "dismissNoticeLabel": {
-    "message": "Chiudi notifica"
+  "paletteChromeGreyDefault": {
+    "message": "Colore predefinito grigio"
   },
-  "bookmarkSearchPlaceholder": {
-    "message": "Cerca nei preferiti"
+  "paletteBlue": {
+    "message": "Blu"
+  },
+  "paletteCoolGrey": {
+    "message": "Grigio chiaro"
+  },
+  "paletteGrey": {
+    "message": "Grigio"
+  },
+  "paletteAqua": {
+    "message": "Acquamarina"
+  },
+  "paletteGreen": {
+    "message": "Verde"
+  },
+  "paletteViridian": {
+    "message": "Verde veronese"
+  },
+  "paletteCitron": {
+    "message": "Cedro"
+  },
+  "paletteOrange": {
+    "message": "Arancione"
+  },
+  "paletteApricot": {
+    "message": "Albicocca"
+  },
+  "paletteRose": {
+    "message": "Rosa"
+  },
+  "palettePink": {
+    "message": "Rosa"
+  },
+  "paletteFuchsia": {
+    "message": "Fucsia"
+  },
+  "paletteViolet": {
+    "message": "Lilla"
+  },
+  "customColor": {
+    "message": "Colore personalizzato"
+  },
+  "customHue": {
+    "message": "Tonalità personalizzata"
   },
   "bookmarksSearchEnabledLabel": {
-    "message": "Mostra la ricerca nei preferiti"
+    "message": "Ricerca nei preferiti"
   },
-  "search_suggestions_no_result": {
-    "message": "Nessun risultato"
+  "faviconDisplayedLabel": {
+    "message": "Icone dei siti"
   },
-  "clearSearchLabel": {
-    "message": "Cancella ricerca"
+  "openBookmarksLabel": {
+    "message": "Apertura dei preferiti"
+  },
+  "currentTabLabel": {
+    "message": "In questa scheda"
+  },
+  "newTabLabel": {
+    "message": "In una nuova scheda"
+  },
+  "cardActionsLabel": {
+    "message": "Azioni dei riquadri"
+  },
+  "enablePinningLabel": {
+    "message": "Fissa i riquadri"
+  },
+  "showTabGroupButton": {
+    "message": "Apri in un gruppo di schede"
+  },
+  "showOpenLinksButton": {
+    "message": "Apri tutti i link"
+  },
+  "sectionsLabel": {
+    "message": "Sezioni dei preferiti"
+  },
+  "bmBarTitle": {
+    "message": "Barra dei preferiti"
+  },
+  "obmTitle": {
+    "message": "Altri preferiti"
+  },
+  "mobileBookmarksLabel": {
+    "message": "Preferiti mobile"
   },
   "storageLocal": {
     "message": "Locale"
-  },
-  "openLinksConfirm": {
-    "message": "Aprire $COUNT$ link web in nuove schede?",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "mobileBookmarksLabel": {
-    "message": "Preferiti da dispositivi mobili"
   },
   "moveSectionLabel": {
     "message": "Sposta «$SECTION$» (trascina o usa ↑/↓)",
@@ -123,35 +145,64 @@
   "modeHide": {
     "message": "Nascondi"
   },
-  "pinLabel": {
-    "message": "Fissa in alto"
+  "settingsReadFailed": {
+    "message": "Impossibile leggere alcune impostazioni"
   },
-  "openGroupLabel": {
-    "message": "Apri in un gruppo di schede"
+  "settingsSaveFailed": {
+    "message": "Impossibile salvare l’impostazione"
   },
-  "openSplitLabel": {
-    "message": "Apri in visualizzazione divisa"
+  "bookmarkSearchPlaceholder": {
+    "message": "Cerca tra i preferiti"
   },
-  "cancelSplitLabel": {
-    "message": "Annulla selezione"
+  "clearSearchLabel": {
+    "message": "Cancella ricerca"
   },
-  "splitLeft": {
-    "message": "Vista a sinistra"
+  "search_suggestions_no_result": {
+    "message": "Nessun risultato"
   },
-  "splitRight": {
-    "message": "Vista a destra"
-  },
-  "confirmSplitLabel": {
-    "message": "Apri i link selezionati in visualizzazione divisa"
-  },
-  "moveFolderFailed": {
-    "message": "Impossibile spostare la cartella"
-  },
-  "openLinkFailed": {
-    "message": "Impossibile aprire il link"
+  "showInFolder": {
+    "message": "Mostra nella cartella"
   },
   "searchFailed": {
     "message": "Impossibile completare la ricerca"
+  },
+  "bookmarkLoadError": {
+    "message": "Impossibile caricare i preferiti"
+  },
+  "cachedBookmarksLabel": {
+    "message": "Sono visualizzati gli ultimi preferiti caricati."
+  },
+  "dismissNoticeLabel": {
+    "message": "Chiudi notifica"
+  },
+  "backLabel": {
+    "message": "Indietro"
+  },
+  "pinLabel": {
+    "message": "Fissa in alto"
+  },
+  "unpinLabel": {
+    "message": "Stacca"
+  },
+  "openGroupLabel": {
+    "message": "Apri in un nuovo gruppo di schede"
+  },
+  "openFolderLinksLabel": {
+    "message": "Apri tutti i link web"
+  },
+  "openFolderLinksHelp": {
+    "message": "Apre tutti i link web di questa cartella in nuove schede (esclusi quelli nelle sottocartelle)."
+  },
+  "openLinksConfirm": {
+    "message": "Aprire $COUNT$ link web in nuove schede?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "openLinkFailed": {
+    "message": "Impossibile aprire il link"
   },
   "folderLinksFailed": {
     "message": "Impossibile aprire i link della cartella"
@@ -165,23 +216,160 @@
   "tabGroupNameFailed": {
     "message": "Impossibile assegnare un nome al gruppo di schede"
   },
-  "splitViewFailed": {
-    "message": "Impossibile aprire la visualizzazione divisa"
-  },
   "activateTabFailed": {
     "message": "Impossibile passare alla nuova scheda"
   },
-  "settingsReadFailed": {
-    "message": "Impossibile leggere alcune impostazioni"
+  "folderMenu": {
+    "message": "Aggiungi preferito o cartella"
   },
-  "settingsSaveFailed": {
-    "message": "Impossibile salvare l’impostazione"
+  "addNewFolder": {
+    "message": "Aggiungi nuova cartella"
   },
-  "unpinLabel": {
-    "message": "Sblocca"
+  "addNewBookmark": {
+    "message": "Aggiungi nuovo preferito"
+  },
+  "newFolder": {
+    "message": "Nuova cartella"
+  },
+  "addFolder": {
+    "message": "Aggiungi cartella"
+  },
+  "addBookmark": {
+    "message": "Aggiungi preferito"
+  },
+  "renameFolder": {
+    "message": "Rinomina cartella"
+  },
+  "renameFolderTitle": {
+    "message": "Rinomina cartella"
+  },
+  "editBookmark": {
+    "message": "Modifica preferito"
+  },
+  "editNamedEntry": {
+    "message": "$ACTION$ — $NAME$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarkLocation": {
+    "message": "Cartella"
+  },
+  "boardFolders": {
+    "message": "Cartelle sulla bacheca"
+  },
+  "chooseSection": {
+    "message": "Scegli una sezione"
+  },
+  "bookmarkName": {
+    "message": "Nome"
+  },
+  "bookmarkAddress": {
+    "message": "URL"
+  },
+  "invalidBookmarkUrl": {
+    "message": "URL non valido"
+  },
+  "cancelEdit": {
+    "message": "Annulla"
+  },
+  "saveEdit": {
+    "message": "Salva"
+  },
+  "bookmarkChanged": {
+    "message": "I preferiti sono cambiati. Riprova."
+  },
+  "bookmarkEditConflict": {
+    "message": "Il preferito è stato modificato. Riapri l’editor."
+  },
+  "folderEditConflict": {
+    "message": "La cartella è stata modificata. Riapri l’editor."
+  },
+  "editUnavailable": {
+    "message": "Non puoi più modificare questo elemento."
+  },
+  "folderUnavailable": {
+    "message": "Questa cartella non è più disponibile. Scegline un’altra."
+  },
+  "bookmarkSaveFailed": {
+    "message": "Impossibile salvare le modifiche"
+  },
+  "deleteBookmark": {
+    "message": "Elimina"
+  },
+  "deleteFolder": {
+    "message": "Elimina cartella"
+  },
+  "deleteBookmarkTitle": {
+    "message": "Eliminare il preferito “$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderTitle": {
+    "message": "Eliminare la cartella “$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderContents": {
+    "message": "Eliminerai anche"
+  },
+  "deleteBookmarks_one": {
+    "message": "$COUNT$ preferito",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteBookmarks_other": {
+    "message": "$COUNT$ preferiti",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_one": {
+    "message": "$COUNT$ sottocartella",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_other": {
+    "message": "$COUNT$ sottocartelle",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteTargetChanged": {
+    "message": "I preferiti sono cambiati. Controlla cosa verrà eliminato."
+  },
+  "bookmarkDeleteFailed": {
+    "message": "Impossibile eliminare il preferito o la cartella."
+  },
+  "dropIntoFolder": {
+    "message": "Nella cartella"
+  },
+  "hiddenSection": {
+    "message": "nascosta"
   },
   "moveToAccountConfirm": {
-    "message": "Spostare la cartella «$FOLDER$» da questo dispositivo al tuo Account Google?",
+    "message": "Spostare «$FOLDER$» da questo dispositivo al tuo Account Google?",
     "placeholders": {
       "folder": {
         "content": "$1"
@@ -189,11 +377,65 @@
     }
   },
   "moveToLocalConfirm": {
-    "message": "Spostare la cartella «$FOLDER$» dal tuo Account Google a questo dispositivo?",
+    "message": "Spostare «$FOLDER$» dal tuo Account Google a questo dispositivo?",
     "placeholders": {
       "folder": {
         "content": "$1"
       }
     }
+  },
+  "bookmarkMoved": {
+    "message": "Spostamento completato"
+  },
+  "moveHidden": {
+    "message": "La sezione di destinazione è nascosta."
+  },
+  "moveFolderFailed": {
+    "message": "Impossibile spostare l’elemento"
+  },
+  "folderRestored": {
+    "message": "Cartella ripristinata"
+  },
+  "bookmarkRestored": {
+    "message": "Preferito ripristinato"
+  },
+  "bookmarkSaved": {
+    "message": "Preferito salvato"
+  },
+  "addressChanged": {
+    "message": "Chrome ha modificato l’indirizzo di questo preferito."
+  },
+  "addressesChanged": {
+    "message": "Chrome ha modificato gli indirizzi di questi preferiti."
+  },
+  "previousAddress": {
+    "message": "Prima"
+  },
+  "savedAddress": {
+    "message": "Dopo"
+  },
+  "showBookmark": {
+    "message": "Mostra preferito"
+  },
+  "addressOK": {
+    "message": "Ok"
+  },
+  "bookmarkHistoryChanged": {
+    "message": "Impossibile annullare o ripetere l’azione perché i preferiti sono cambiati."
+  },
+  "bookmarkHistoryFailed": {
+    "message": "Impossibile annullare o ripetere l’azione."
+  },
+  "bookmarkHistoryStoreFailed": {
+    "message": "La modifica è stata salvata. Impossibile salvare la cronologia delle modifiche."
+  },
+  "bookmarkHistoryTooLarge": {
+    "message": "Non è possibile salvare questa modifica nella cronologia perché è troppo grande."
+  },
+  "bookmarkHistoryEditing": {
+    "message": "Per annullare o ripetere l’azione, attiva la modifica dei preferiti."
+  },
+  "bookmarkHistoryPartial": {
+    "message": "I preferiti sono stati ripristinati solo in parte. Controlla la cartella."
   }
 }

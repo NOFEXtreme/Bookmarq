@@ -2,59 +2,20 @@
   "appName": {
     "message": "Bookmarq"
   },
-  "documentLanguage": {
-    "message": "de"
-  },
   "appDescription": {
     "message": "Schneller Zugriff auf deine Lesezeichen in jedem neuen Tab."
   },
-  "bmBarTitle": {
-    "message": "Lesezeichenleiste"
-  },
-  "currentTabLabel": {
-    "message": "Links in diesem Tab öffnen"
-  },
-  "faviconDisplayedLabel": {
-    "message": "Website-Symbole anzeigen"
-  },
-  "enablePinningLabel": {
-    "message": "Anpinnen aktivieren"
-  },
-  "showSplitViewButton": {
-    "message": "Schaltfläche für geteilte Ansicht anzeigen"
-  },
-  "showTabGroupButton": {
-    "message": "Schaltfläche für Tabgruppen anzeigen"
-  },
-  "showOpenLinksButton": {
-    "message": "Schaltfläche zum Öffnen von Links anzeigen"
-  },
-  "newTabLabel": {
-    "message": "Links in einem neuen Tab öffnen"
-  },
-  "obmTitle": {
-    "message": "Weitere Lesezeichen"
-  },
-  "openFolderLinksLabel": {
-    "message": "Alle Weblinks öffnen"
-  },
-  "openFolderLinksHelp": {
-    "message": "Öffnet alle Weblinks in diesem Ordner in neuen Tabs (ohne Links in Unterordnern)."
+  "documentLanguage": {
+    "message": "de"
   },
   "settingsLabel": {
     "message": "Einstellungen"
   },
+  "allowBookmarkEditing": {
+    "message": "Lesezeichen bearbeiten"
+  },
   "appearanceLabel": {
     "message": "Darstellung"
-  },
-  "cardActionsLabel": {
-    "message": "Kartenaktionen"
-  },
-  "sectionsLabel": {
-    "message": "Lesezeichenbereiche"
-  },
-  "openBookmarksLabel": {
-    "message": "Lesezeichen öffnen"
   },
   "themeLabel": {
     "message": "Design"
@@ -68,43 +29,104 @@
   "themeDark": {
     "message": "Dunkel"
   },
-  "backLabel": {
-    "message": "Zurück"
+  "paletteLabel": {
+    "message": "Farben"
   },
-  "bookmarkLoadError": {
-    "message": "Lesezeichen konnten nicht geladen werden"
+  "bookmarqPalette": {
+    "message": "Originalfarben von Bookmarq"
   },
-  "cachedBookmarksLabel": {
-    "message": "Die zuletzt geladenen Lesezeichen werden angezeigt."
+  "paletteChromeDefault": {
+    "message": "Standardfarbe"
   },
-  "dismissNoticeLabel": {
-    "message": "Benachrichtigung schließen"
+  "paletteChromeGreyDefault": {
+    "message": "Grau (Standard)"
   },
-  "bookmarkSearchPlaceholder": {
-    "message": "Lesezeichen suchen"
+  "paletteBlue": {
+    "message": "Blau"
+  },
+  "paletteCoolGrey": {
+    "message": "Kühles Grau"
+  },
+  "paletteGrey": {
+    "message": "Grau"
+  },
+  "paletteAqua": {
+    "message": "Aqua"
+  },
+  "paletteGreen": {
+    "message": "Grün"
+  },
+  "paletteViridian": {
+    "message": "Blaugrün"
+  },
+  "paletteCitron": {
+    "message": "Zitronengelb"
+  },
+  "paletteOrange": {
+    "message": "Orange"
+  },
+  "paletteApricot": {
+    "message": "Apricot"
+  },
+  "paletteRose": {
+    "message": "Rosé"
+  },
+  "palettePink": {
+    "message": "Rosa"
+  },
+  "paletteFuchsia": {
+    "message": "Fuchsia"
+  },
+  "paletteViolet": {
+    "message": "Violett"
+  },
+  "customColor": {
+    "message": "Personalisierte Farbe"
+  },
+  "customHue": {
+    "message": "Eigener Farbton"
   },
   "bookmarksSearchEnabledLabel": {
-    "message": "Lesezeichensuche anzeigen"
+    "message": "Lesezeichensuche"
   },
-  "search_suggestions_no_result": {
-    "message": "Keine Ergebnisse"
+  "faviconDisplayedLabel": {
+    "message": "Website-Symbole"
   },
-  "clearSearchLabel": {
-    "message": "Suche löschen"
+  "openBookmarksLabel": {
+    "message": "Lesezeichen öffnen"
   },
-  "storageLocal": {
-    "message": "Lokal"
+  "currentTabLabel": {
+    "message": "In diesem Tab"
   },
-  "openLinksConfirm": {
-    "message": "$COUNT$ Weblinks in neuen Tabs öffnen?",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "newTabLabel": {
+    "message": "In einem neuen Tab"
+  },
+  "cardActionsLabel": {
+    "message": "Kartenaktionen"
+  },
+  "enablePinningLabel": {
+    "message": "Karten anpinnen"
+  },
+  "showTabGroupButton": {
+    "message": "In einer Tabgruppe öffnen"
+  },
+  "showOpenLinksButton": {
+    "message": "Alle Links öffnen"
+  },
+  "sectionsLabel": {
+    "message": "Lesezeichenbereiche"
+  },
+  "bmBarTitle": {
+    "message": "Lesezeichenleiste"
+  },
+  "obmTitle": {
+    "message": "Weitere Lesezeichen"
   },
   "mobileBookmarksLabel": {
     "message": "Mobile Lesezeichen"
+  },
+  "storageLocal": {
+    "message": "Lokal"
   },
   "moveSectionLabel": {
     "message": "„$SECTION$“ verschieben (ziehen oder ↑/↓ drücken)",
@@ -123,35 +145,64 @@
   "modeHide": {
     "message": "Ausblenden"
   },
-  "pinLabel": {
-    "message": "Oben anpinnen"
+  "settingsReadFailed": {
+    "message": "Einige Einstellungen konnten nicht gelesen werden"
   },
-  "openGroupLabel": {
-    "message": "In Tabgruppe öffnen"
+  "settingsSaveFailed": {
+    "message": "Einstellung konnte nicht gespeichert werden"
   },
-  "openSplitLabel": {
-    "message": "In geteilter Ansicht öffnen"
+  "bookmarkSearchPlaceholder": {
+    "message": "In Lesezeichen suchen"
   },
-  "cancelSplitLabel": {
-    "message": "Auswahl abbrechen"
+  "clearSearchLabel": {
+    "message": "Suche löschen"
   },
-  "splitLeft": {
-    "message": "Linke Ansicht"
+  "search_suggestions_no_result": {
+    "message": "Keine Ergebnisse"
   },
-  "splitRight": {
-    "message": "Rechte Ansicht"
-  },
-  "confirmSplitLabel": {
-    "message": "Ausgewählte Links in der geteilten Ansicht öffnen"
-  },
-  "moveFolderFailed": {
-    "message": "Ordner konnte nicht verschoben werden"
-  },
-  "openLinkFailed": {
-    "message": "Link konnte nicht geöffnet werden"
+  "showInFolder": {
+    "message": "In Ordner zeigen"
   },
   "searchFailed": {
     "message": "Suche konnte nicht abgeschlossen werden"
+  },
+  "bookmarkLoadError": {
+    "message": "Lesezeichen konnten nicht geladen werden"
+  },
+  "cachedBookmarksLabel": {
+    "message": "Die zuletzt geladenen Lesezeichen werden angezeigt."
+  },
+  "dismissNoticeLabel": {
+    "message": "Benachrichtigung schließen"
+  },
+  "backLabel": {
+    "message": "Zurück"
+  },
+  "pinLabel": {
+    "message": "Oben anpinnen"
+  },
+  "unpinLabel": {
+    "message": "Loslösen"
+  },
+  "openGroupLabel": {
+    "message": "In neuer Tabgruppe öffnen"
+  },
+  "openFolderLinksLabel": {
+    "message": "Alle Weblinks öffnen"
+  },
+  "openFolderLinksHelp": {
+    "message": "Öffnet alle Weblinks in diesem Ordner in neuen Tabs (ohne Links in Unterordnern)."
+  },
+  "openLinksConfirm": {
+    "message": "$COUNT$ Weblinks in neuen Tabs öffnen?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "openLinkFailed": {
+    "message": "Link konnte nicht geöffnet werden"
   },
   "folderLinksFailed": {
     "message": "Links im Ordner konnten nicht geöffnet werden"
@@ -165,23 +216,160 @@
   "tabGroupNameFailed": {
     "message": "Der Name der Tabgruppe konnte nicht festgelegt werden"
   },
-  "splitViewFailed": {
-    "message": "Geteilte Ansicht konnte nicht geöffnet werden"
-  },
   "activateTabFailed": {
     "message": "Zum neuen Tab konnte nicht gewechselt werden"
   },
-  "settingsReadFailed": {
-    "message": "Einige Einstellungen konnten nicht gelesen werden"
+  "folderMenu": {
+    "message": "Lesezeichen oder Ordner hinzufügen"
   },
-  "settingsSaveFailed": {
-    "message": "Einstellung konnte nicht gespeichert werden"
+  "addNewFolder": {
+    "message": "Neuen Ordner hinzufügen"
   },
-  "unpinLabel": {
-    "message": "Loslösen"
+  "addNewBookmark": {
+    "message": "Neues Lesezeichen hinzufügen"
+  },
+  "newFolder": {
+    "message": "Neuer Ordner"
+  },
+  "addFolder": {
+    "message": "Ordner hinzufügen"
+  },
+  "addBookmark": {
+    "message": "Lesezeichen hinzufügen"
+  },
+  "renameFolder": {
+    "message": "Ordner umbenennen"
+  },
+  "renameFolderTitle": {
+    "message": "Ordner umbenennen"
+  },
+  "editBookmark": {
+    "message": "Lesezeichen bearbeiten"
+  },
+  "editNamedEntry": {
+    "message": "$ACTION$ — $NAME$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarkLocation": {
+    "message": "Ordner"
+  },
+  "boardFolders": {
+    "message": "Ordner auf dem Board"
+  },
+  "chooseSection": {
+    "message": "Bereich auswählen"
+  },
+  "bookmarkName": {
+    "message": "Name"
+  },
+  "bookmarkAddress": {
+    "message": "URL"
+  },
+  "invalidBookmarkUrl": {
+    "message": "Ungültige URL"
+  },
+  "cancelEdit": {
+    "message": "Abbrechen"
+  },
+  "saveEdit": {
+    "message": "Speichern"
+  },
+  "bookmarkChanged": {
+    "message": "Die Lesezeichen wurden geändert. Versuche es erneut."
+  },
+  "bookmarkEditConflict": {
+    "message": "Dieses Lesezeichen wurde geändert. Öffne den Editor erneut."
+  },
+  "folderEditConflict": {
+    "message": "Dieser Ordner wurde geändert. Öffne den Editor erneut."
+  },
+  "editUnavailable": {
+    "message": "Dieser Eintrag kann nicht mehr bearbeitet werden."
+  },
+  "folderUnavailable": {
+    "message": "Dieser Ordner ist nicht mehr verfügbar. Wähle einen anderen aus."
+  },
+  "bookmarkSaveFailed": {
+    "message": "Änderungen konnten nicht gespeichert werden"
+  },
+  "deleteBookmark": {
+    "message": "Löschen"
+  },
+  "deleteFolder": {
+    "message": "Ordner löschen"
+  },
+  "deleteBookmarkTitle": {
+    "message": "Lesezeichen „$NAME$“ löschen?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderTitle": {
+    "message": "Ordner „$NAME$“ löschen?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderContents": {
+    "message": "Du löschst damit auch"
+  },
+  "deleteBookmarks_one": {
+    "message": "$COUNT$ Lesezeichen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteBookmarks_other": {
+    "message": "$COUNT$ Lesezeichen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_one": {
+    "message": "$COUNT$ Unterordner",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_other": {
+    "message": "$COUNT$ Unterordner",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteTargetChanged": {
+    "message": "Die Lesezeichen haben sich geändert. Prüfe, was gelöscht wird."
+  },
+  "bookmarkDeleteFailed": {
+    "message": "Das Lesezeichen oder der Ordner konnte nicht gelöscht werden."
+  },
+  "dropIntoFolder": {
+    "message": "In Ordner"
+  },
+  "hiddenSection": {
+    "message": "ausgeblendet"
   },
   "moveToAccountConfirm": {
-    "message": "Ordner „$FOLDER$“ von diesem Gerät in dein Google-Konto verschieben?",
+    "message": "„$FOLDER$“ von diesem Gerät in dein Google-Konto verschieben?",
     "placeholders": {
       "folder": {
         "content": "$1"
@@ -189,11 +377,65 @@
     }
   },
   "moveToLocalConfirm": {
-    "message": "Ordner „$FOLDER$“ aus deinem Google-Konto auf dieses Gerät verschieben?",
+    "message": "„$FOLDER$“ aus deinem Google-Konto auf dieses Gerät verschieben?",
     "placeholders": {
       "folder": {
         "content": "$1"
       }
     }
+  },
+  "bookmarkMoved": {
+    "message": "Verschoben"
+  },
+  "moveHidden": {
+    "message": "Der Zielbereich ist ausgeblendet."
+  },
+  "moveFolderFailed": {
+    "message": "Element konnte nicht verschoben werden"
+  },
+  "folderRestored": {
+    "message": "Ordner wiederhergestellt"
+  },
+  "bookmarkRestored": {
+    "message": "Lesezeichen wiederhergestellt"
+  },
+  "bookmarkSaved": {
+    "message": "Lesezeichen gespeichert"
+  },
+  "addressChanged": {
+    "message": "Chrome hat die Adresse dieses Lesezeichens geändert."
+  },
+  "addressesChanged": {
+    "message": "Chrome hat die Adressen dieser Lesezeichen geändert."
+  },
+  "previousAddress": {
+    "message": "Vorher"
+  },
+  "savedAddress": {
+    "message": "Nachher"
+  },
+  "showBookmark": {
+    "message": "Lesezeichen anzeigen"
+  },
+  "addressOK": {
+    "message": "OK"
+  },
+  "bookmarkHistoryChanged": {
+    "message": "Rückgängig machen oder Wiederholen nicht möglich, da sich die Lesezeichen geändert haben."
+  },
+  "bookmarkHistoryFailed": {
+    "message": "Die Änderung konnte nicht rückgängig gemacht oder wiederholt werden."
+  },
+  "bookmarkHistoryStoreFailed": {
+    "message": "Die Änderung wurde gespeichert. Der Änderungsverlauf konnte nicht gespeichert werden."
+  },
+  "bookmarkHistoryTooLarge": {
+    "message": "Diese Änderung ist zu groß für den Änderungsverlauf."
+  },
+  "bookmarkHistoryEditing": {
+    "message": "Aktiviere die Lesezeichenbearbeitung, um diese Änderung rückgängig zu machen oder zu wiederholen."
+  },
+  "bookmarkHistoryPartial": {
+    "message": "Die Lesezeichen wurden nur teilweise wiederhergestellt. Prüfe den Ordner."
   }
 }

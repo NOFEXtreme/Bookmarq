@@ -2,59 +2,20 @@
   "appName": {
     "message": "Bookmarq"
   },
-  "documentLanguage": {
-    "message": "en"
-  },
   "appDescription": {
     "message": "Quick access to your bookmarks on every new tab."
   },
-  "bmBarTitle": {
-    "message": "Bookmarks bar"
-  },
-  "currentTabLabel": {
-    "message": "Open links in this tab"
-  },
-  "faviconDisplayedLabel": {
-    "message": "Show website icons"
-  },
-  "enablePinningLabel": {
-    "message": "Enable pinning"
-  },
-  "showSplitViewButton": {
-    "message": "Show Split View button"
-  },
-  "showTabGroupButton": {
-    "message": "Show tab group button"
-  },
-  "showOpenLinksButton": {
-    "message": "Show open links button"
-  },
-  "newTabLabel": {
-    "message": "Open links in a new tab"
-  },
-  "obmTitle": {
-    "message": "Other bookmarks"
-  },
-  "openFolderLinksLabel": {
-    "message": "Open all web links"
-  },
-  "openFolderLinksHelp": {
-    "message": "Opens all web links in this folder in new tabs (not links in subfolders)."
+  "documentLanguage": {
+    "message": "en"
   },
   "settingsLabel": {
     "message": "Settings"
   },
+  "allowBookmarkEditing": {
+    "message": "Bookmark editing"
+  },
   "appearanceLabel": {
     "message": "Appearance"
-  },
-  "cardActionsLabel": {
-    "message": "Card actions"
-  },
-  "sectionsLabel": {
-    "message": "Bookmark sections"
-  },
-  "openBookmarksLabel": {
-    "message": "Open Bookmarks"
   },
   "themeLabel": {
     "message": "Theme"
@@ -68,43 +29,104 @@
   "themeDark": {
     "message": "Dark"
   },
-  "backLabel": {
-    "message": "Back"
+  "paletteLabel": {
+    "message": "Colors"
   },
-  "bookmarkLoadError": {
-    "message": "Couldn't load bookmarks"
+  "bookmarqPalette": {
+    "message": "Original Bookmarq colors"
   },
-  "cachedBookmarksLabel": {
-    "message": "Showing the last loaded bookmarks."
+  "paletteChromeDefault": {
+    "message": "Default color"
   },
-  "dismissNoticeLabel": {
-    "message": "Close notification"
+  "paletteChromeGreyDefault": {
+    "message": "Grey default color"
   },
-  "bookmarkSearchPlaceholder": {
-    "message": "Search bookmarks"
+  "paletteBlue": {
+    "message": "Blue"
+  },
+  "paletteCoolGrey": {
+    "message": "Cool grey"
+  },
+  "paletteGrey": {
+    "message": "Grey"
+  },
+  "paletteAqua": {
+    "message": "Aqua"
+  },
+  "paletteGreen": {
+    "message": "Green"
+  },
+  "paletteViridian": {
+    "message": "Viridian"
+  },
+  "paletteCitron": {
+    "message": "Citron"
+  },
+  "paletteOrange": {
+    "message": "Orange"
+  },
+  "paletteApricot": {
+    "message": "Apricot"
+  },
+  "paletteRose": {
+    "message": "Rose"
+  },
+  "palettePink": {
+    "message": "Pink"
+  },
+  "paletteFuchsia": {
+    "message": "Fuchsia"
+  },
+  "paletteViolet": {
+    "message": "Violet"
+  },
+  "customColor": {
+    "message": "Custom color"
+  },
+  "customHue": {
+    "message": "Custom hue"
   },
   "bookmarksSearchEnabledLabel": {
-    "message": "Show bookmark search"
+    "message": "Bookmark search"
   },
-  "search_suggestions_no_result": {
-    "message": "No results"
+  "faviconDisplayedLabel": {
+    "message": "Website icons"
   },
-  "clearSearchLabel": {
-    "message": "Clear search"
+  "openBookmarksLabel": {
+    "message": "Open bookmarks"
   },
-  "storageLocal": {
-    "message": "Local"
+  "currentTabLabel": {
+    "message": "In this tab"
   },
-  "openLinksConfirm": {
-    "message": "Open $COUNT$ web links in new tabs?",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "newTabLabel": {
+    "message": "In a new tab"
+  },
+  "cardActionsLabel": {
+    "message": "Card actions"
+  },
+  "enablePinningLabel": {
+    "message": "Pin cards"
+  },
+  "showTabGroupButton": {
+    "message": "Open in a tab group"
+  },
+  "showOpenLinksButton": {
+    "message": "Open all links"
+  },
+  "sectionsLabel": {
+    "message": "Bookmark sections"
+  },
+  "bmBarTitle": {
+    "message": "Bookmarks bar"
+  },
+  "obmTitle": {
+    "message": "Other bookmarks"
   },
   "mobileBookmarksLabel": {
     "message": "Mobile bookmarks"
+  },
+  "storageLocal": {
+    "message": "Local"
   },
   "moveSectionLabel": {
     "message": "Move $SECTION$ (drag or use ↑/↓)",
@@ -123,35 +145,64 @@
   "modeHide": {
     "message": "Hide"
   },
-  "pinLabel": {
-    "message": "Keep at top"
+  "settingsReadFailed": {
+    "message": "Couldn't read some settings"
   },
-  "openGroupLabel": {
-    "message": "Open in tab group"
+  "settingsSaveFailed": {
+    "message": "Couldn't save the setting"
   },
-  "openSplitLabel": {
-    "message": "Open in Split View"
+  "bookmarkSearchPlaceholder": {
+    "message": "Search bookmarks"
   },
-  "cancelSplitLabel": {
-    "message": "Cancel selection"
+  "clearSearchLabel": {
+    "message": "Clear search"
   },
-  "splitLeft": {
-    "message": "Left side"
+  "search_suggestions_no_result": {
+    "message": "No results"
   },
-  "splitRight": {
-    "message": "Right side"
-  },
-  "confirmSplitLabel": {
-    "message": "Open selected links in Split View"
-  },
-  "moveFolderFailed": {
-    "message": "Couldn't move the folder"
-  },
-  "openLinkFailed": {
-    "message": "Couldn't open the link"
+  "showInFolder": {
+    "message": "Show in folder"
   },
   "searchFailed": {
     "message": "Couldn't complete the search"
+  },
+  "bookmarkLoadError": {
+    "message": "Couldn't load bookmarks"
+  },
+  "cachedBookmarksLabel": {
+    "message": "Showing the last loaded bookmarks."
+  },
+  "dismissNoticeLabel": {
+    "message": "Close notification"
+  },
+  "backLabel": {
+    "message": "Back"
+  },
+  "pinLabel": {
+    "message": "Keep at top"
+  },
+  "unpinLabel": {
+    "message": "Unpin"
+  },
+  "openGroupLabel": {
+    "message": "Open in new tab group"
+  },
+  "openFolderLinksLabel": {
+    "message": "Open all web links"
+  },
+  "openFolderLinksHelp": {
+    "message": "Opens all web links in this folder in new tabs (not links in subfolders)."
+  },
+  "openLinksConfirm": {
+    "message": "Open $COUNT$ web links in new tabs?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "openLinkFailed": {
+    "message": "Couldn't open the link"
   },
   "folderLinksFailed": {
     "message": "Couldn't open the folder's links"
@@ -165,23 +216,160 @@
   "tabGroupNameFailed": {
     "message": "Couldn't name the tab group"
   },
-  "splitViewFailed": {
-    "message": "Couldn't open Split View"
-  },
   "activateTabFailed": {
     "message": "Couldn't switch to the new tab"
   },
-  "settingsReadFailed": {
-    "message": "Couldn't read some settings"
+  "folderMenu": {
+    "message": "Add bookmark or folder"
   },
-  "settingsSaveFailed": {
-    "message": "Couldn't save the setting"
+  "addNewFolder": {
+    "message": "Add new folder"
   },
-  "unpinLabel": {
-    "message": "Unpin"
+  "addNewBookmark": {
+    "message": "Add new bookmark"
+  },
+  "newFolder": {
+    "message": "New folder"
+  },
+  "addFolder": {
+    "message": "Add folder"
+  },
+  "addBookmark": {
+    "message": "Add bookmark"
+  },
+  "renameFolder": {
+    "message": "Rename folder"
+  },
+  "renameFolderTitle": {
+    "message": "Rename folder"
+  },
+  "editBookmark": {
+    "message": "Edit bookmark"
+  },
+  "editNamedEntry": {
+    "message": "$ACTION$ — $NAME$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarkLocation": {
+    "message": "Folder"
+  },
+  "boardFolders": {
+    "message": "Folders on the board"
+  },
+  "chooseSection": {
+    "message": "Choose a section"
+  },
+  "bookmarkName": {
+    "message": "Name"
+  },
+  "bookmarkAddress": {
+    "message": "URL"
+  },
+  "invalidBookmarkUrl": {
+    "message": "Invalid URL"
+  },
+  "cancelEdit": {
+    "message": "Cancel"
+  },
+  "saveEdit": {
+    "message": "Save"
+  },
+  "bookmarkChanged": {
+    "message": "Bookmarks changed. Try again."
+  },
+  "bookmarkEditConflict": {
+    "message": "This bookmark has changed. Reopen the editor."
+  },
+  "folderEditConflict": {
+    "message": "This folder has changed. Reopen the editor."
+  },
+  "editUnavailable": {
+    "message": "This item can no longer be edited."
+  },
+  "folderUnavailable": {
+    "message": "This folder is no longer available. Choose another folder."
+  },
+  "bookmarkSaveFailed": {
+    "message": "Couldn't save the changes"
+  },
+  "deleteBookmark": {
+    "message": "Delete"
+  },
+  "deleteFolder": {
+    "message": "Delete folder"
+  },
+  "deleteBookmarkTitle": {
+    "message": "Delete bookmark “$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderTitle": {
+    "message": "Delete folder “$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderContents": {
+    "message": "This will also delete"
+  },
+  "deleteBookmarks_one": {
+    "message": "$COUNT$ bookmark",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteBookmarks_other": {
+    "message": "$COUNT$ bookmarks",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_one": {
+    "message": "$COUNT$ subfolder",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_other": {
+    "message": "$COUNT$ subfolders",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteTargetChanged": {
+    "message": "Bookmarks changed. Check what will be deleted."
+  },
+  "bookmarkDeleteFailed": {
+    "message": "Couldn't delete the bookmark or folder."
+  },
+  "dropIntoFolder": {
+    "message": "Into folder"
+  },
+  "hiddenSection": {
+    "message": "hidden"
   },
   "moveToAccountConfirm": {
-    "message": "Move the folder “$FOLDER$” from this device to your Google Account?",
+    "message": "Move “$FOLDER$” from this device to your Google Account?",
     "placeholders": {
       "folder": {
         "content": "$1"
@@ -189,11 +377,65 @@
     }
   },
   "moveToLocalConfirm": {
-    "message": "Move the folder “$FOLDER$” from your Google Account to this device?",
+    "message": "Move “$FOLDER$” from your Google Account to this device?",
     "placeholders": {
       "folder": {
         "content": "$1"
       }
     }
+  },
+  "bookmarkMoved": {
+    "message": "Moved"
+  },
+  "moveHidden": {
+    "message": "The destination section is hidden."
+  },
+  "moveFolderFailed": {
+    "message": "Couldn't move the item"
+  },
+  "folderRestored": {
+    "message": "Folder restored"
+  },
+  "bookmarkRestored": {
+    "message": "Bookmark restored"
+  },
+  "bookmarkSaved": {
+    "message": "Bookmark saved"
+  },
+  "addressChanged": {
+    "message": "Chrome changed the address of this bookmark."
+  },
+  "addressesChanged": {
+    "message": "Chrome changed the addresses of these bookmarks."
+  },
+  "previousAddress": {
+    "message": "Before"
+  },
+  "savedAddress": {
+    "message": "After"
+  },
+  "showBookmark": {
+    "message": "Show bookmark"
+  },
+  "addressOK": {
+    "message": "OK"
+  },
+  "bookmarkHistoryChanged": {
+    "message": "Couldn't undo or redo because the bookmarks changed."
+  },
+  "bookmarkHistoryFailed": {
+    "message": "Couldn't undo or redo the change."
+  },
+  "bookmarkHistoryStoreFailed": {
+    "message": "The change was saved. Couldn't save the undo history."
+  },
+  "bookmarkHistoryTooLarge": {
+    "message": "This change is too large for the undo history."
+  },
+  "bookmarkHistoryEditing": {
+    "message": "Enable bookmark editing to undo or redo this change."
+  },
+  "bookmarkHistoryPartial": {
+    "message": "The bookmarks weren't fully restored. Check the folder."
   }
 }

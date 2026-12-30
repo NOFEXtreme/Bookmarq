@@ -1,8 +1,10 @@
 :root {
+    --favicon-size: 16px;
     --header-inset: 8px;
-    --settings-button-width: 30px;
     --header-top: 5px;
     --header-button-height: 28px;
+    --settings-button-width: 30px;
+    --switch-transition: 80ms linear;
     --motion-fast: 120ms;
     --motion-normal: 160ms;
     --motion-slow: 220ms;
@@ -10,6 +12,8 @@
     color-scheme: light;
     --accent: #707070;
     --accent-hover: #4a4a4a;
+    --on-accent: light-dark(white, #202124);
+    --drag-opacity: .9;
     --page-bg: #eeeeee;
     --text: #151515;
     --text-muted: #666;
@@ -17,10 +21,8 @@
     --bookmark-text: #222222;
     --bookmark-hover-text: #484848;
     --link-icon: #a3a3a3;
-    --panel: linear-gradient(to bottom, #ffffff, #f8f8f8);
-    --panel-heading-shade: rgb(70 70 70 / 1%);
-    --split-header-bg: #fff;
-    --panel-border: transparent;
+    --panel-base: #fbfbfb;
+    --panel-shade: 3%;
     --panel-shadow: 0 3px 10px -2px rgb(0 0 0 / 10%);
     --panel-shadow-hover: 0 4px 14px -2px rgb(0 0 0 / 14%);
     --header-control-bg: #fff;
@@ -33,6 +35,7 @@
     --header-control-hover-shadow: 0 2px 7px rgb(0 0 0 / 13%);
     --header-control-active-bg: #e8e8e8;
     --focus-ring: var(--accent-hover);
+    --edit-outline: #767676;
     --field-bg: #fff;
     --field-border: #d4d4d4;
     --dropdown-bg: #fff;
@@ -50,18 +53,16 @@
     color-scheme: dark;
     --accent: #666;
     --accent-hover: #d0d0d0;
-    --page-bg: #161616;
+    --drag-opacity: .8;
+    --page-bg: #171717;
     --text: #f3f3f3;
     --text-muted: #b7b7b7;
     --folder-title-text: #f3f3f3;
     --bookmark-text: #e7e7e7;
     --bookmark-hover-text: #ffffff;
     --link-icon: #858585;
-    --panel: linear-gradient(to bottom, #121212, #141414);
-    --panel-heading-shade: rgb(0 0 0 / 10%);
-    --split-header-bg: #121212;
-    --panel-shadow: 0 1px 5px -2px rgb(0 0 0 / 12%);
-    --panel-shadow-hover: 0 2px 8px -3px rgb(0 0 0 / 20%);
+    --panel-base: #1c1c1c;
+    --panel-shade: 10%;
     --header-control-bg: #222;
     --header-control-border: #323232;
     --header-control-text: #d7d7d7;
@@ -71,6 +72,7 @@
     --header-control-hover-text: #fff;
     --header-control-hover-shadow: 0 2px 8px rgb(0 0 0 / 34%);
     --header-control-active-bg: #191919;
+    --edit-outline: #858585;
     --field-bg: #212121;
     --field-border: #2b2b2b;
     --dropdown-bg: #141414;
@@ -84,8 +86,46 @@
     --error-text: #f2c9ca;
 }
 
+@media (forced-colors: none) {
+    :root[data-palette] {
+        --accent: var(--palette-accent);
+        --accent-hover: var(--palette-accent);
+        --page-bg: var(--palette-board);
+        --text: var(--palette-ink);
+        --text-muted: var(--palette-muted);
+        --folder-title-text: var(--palette-ink);
+        --bookmark-text: var(--palette-ink);
+        --bookmark-hover-text: var(--palette-ink);
+        --link-icon: var(--header-control-text);
+        --panel-base: var(--palette-card);
+        --header-control-bg: var(--palette-page);
+        --control-accent: var(--palette-accent);
+        --header-control-text: var(--control-accent);
+        --header-control-border: color-mix(in srgb, var(--header-control-text) 28%, var(--header-control-bg));
+        --header-control-hover-bg: color-mix(in srgb, var(--header-control-text) 8%, var(--header-control-bg));
+        --header-control-hover-border: var(--header-control-text);
+        --header-control-hover-text: var(--header-control-text);
+        --header-control-active-bg: color-mix(in srgb, var(--header-control-text) 15%, var(--header-control-bg));
+        --edit-outline: var(--palette-accent);
+        --field-bg: var(--palette-surface);
+        --dropdown-bg: var(--palette-surface);
+        --dropdown-border: color-mix(in srgb, var(--palette-ink) 24%, var(--palette-surface));
+        --tooltip-bg: var(--palette-tooltip-background);
+        --tooltip-text: var(--palette-tooltip-text);
+        --scroll-track: color-mix(in srgb, var(--page-bg), black 4%);
+        --scroll-thumb: color-mix(in srgb, var(--scroll-track), var(--text-muted) 41%);
+    }
+
+    :root[data-palette][data-dark] {
+        --dialog-raised-surface: var(--palette-board);
+        --scroll-track: color-mix(in srgb, var(--page-bg), black 25%);
+        --scroll-thumb: color-mix(in srgb, var(--scroll-track), var(--text-muted) 22%);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     :root {
+        --switch-transition: 0ms;
         --motion-fast: 0ms;
         --motion-normal: 0ms;
         --motion-slow: 0ms;
@@ -115,25 +155,21 @@ input {
     user-select: text;
 }
 
-input:is([type="checkbox"], [type="radio"]) {
-    accent-color: var(--accent);
-}
-
 :where(button, a, input, select, [tabindex]):focus-visible:not(:where(.bookmark-entry)),
 .bookmark-entry:focus-visible::before,
-.card-rows li:has(.split-choice:focus-visible),
-#options-module .dropdown-item:has(> input:focus-visible) {
+.search-folder:focus-visible svg,
+#options-module .dropdown-item:has(> input[role="switch"]:focus-visible) {
     outline: 2px solid var(--focus-ring);
     outline-offset: -2px;
 }
 
 .bookmark-search-control:has(#searchInput:focus-visible) {
-    outline: 1px solid var(--tooltip-text);
+    outline: 1px solid var(--palette-ink, var(--tooltip-text));
     outline-offset: -1px;
 }
 
-.split-choice:focus-visible,
-#options-module .dropdown-item > input:focus-visible {
+.search-folder:focus-visible,
+#options-module .dropdown-item > input[role="switch"]:focus-visible {
     outline: 0;
 }
 
@@ -148,6 +184,10 @@ input:is([type="checkbox"], [type="radio"]) {
     container-type: inline-size;
 }
 
+#view-main:has(> #bookmarks-module:focus-within) {
+    scroll-padding-block-start: var(--controls-clearance);
+}
+
 #view-main,
 #searchSuggestions,
 #options-module .options-scroll {
@@ -156,6 +196,7 @@ input:is([type="checkbox"], [type="radio"]) {
 
 .search-address-label,
 .search-address-label small,
+.search-path,
 .marquee {
     min-width: 0;
     overflow: hidden;
@@ -175,8 +216,8 @@ input:is([type="checkbox"], [type="radio"]) {
 
 .favicon {
     flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
+    width: var(--favicon-size);
+    height: var(--favicon-size);
     object-fit: contain;
 }
 
@@ -188,6 +229,7 @@ input:is([type="checkbox"], [type="radio"]) {
 
 :is(#bookmark-search-module, .dropdown-panel) {
     --dropdown-padding-block: 6px;
+    --dropdown-hover: color-mix(in srgb, var(--text) 10%, var(--dropdown-bg));
     --dropdown-item-font-size: 12.5px;
     --dropdown-item-font-weight: 500;
 }
@@ -211,8 +253,8 @@ input:is([type="checkbox"], [type="radio"]) {
 
 @media (prefers-reduced-motion: no-preference) {
     .dropdown-panel {
-        --dropdown-duration: 110ms;
         --dropdown-easing: cubic-bezier(.36, 0, .64, 1);
+        --dropdown-duration: 110ms;
         transition: opacity var(--dropdown-duration) var(--dropdown-easing),
         translate var(--dropdown-duration) var(--dropdown-easing), display var(--dropdown-duration) allow-discrete,
         overlay var(--dropdown-duration) allow-discrete;
@@ -235,25 +277,21 @@ input:is([type="checkbox"], [type="radio"]) {
     display: flex;
     align-items: center;
     min-height: 34px;
-    padding: 7px 13px;
+    padding: 7px var(--dropdown-inset, 13px);
     color: var(--text);
     font-size: var(--dropdown-item-font-size);
     font-weight: var(--dropdown-item-font-weight);
     line-height: 1.3;
 }
 
-#searchSuggestions .dropdown-item {
-    gap: 7px;
-}
-
 a.dropdown-item {
     text-decoration: none;
 }
 
-#searchSuggestions [aria-selected="true"],
-.dropdown-item:is(:hover, :focus-visible),
+#searchSuggestions [role="option"][aria-selected="true"],
+.dropdown-item:not([role="gridcell"]):is(:hover, :focus-visible),
 #options-module .dropdown-item:focus-within {
-    background: color-mix(in srgb, var(--text) 10%, var(--dropdown-bg));
+    background: var(--dropdown-hover);
 }
 
 .dropdown-empty {
@@ -263,6 +301,7 @@ a.dropdown-item {
 }
 
 #floating-controls {
+    --controls-gap: 5px;
     position: sticky;
     top: 0;
     z-index: 10;
@@ -270,15 +309,16 @@ a.dropdown-item {
     flex: none;
     align-items: flex-start;
     justify-content: flex-end;
-    gap: 5px;
-    height: var(--controls-clearance);
+    gap: var(--controls-gap);
+    min-height: var(--controls-clearance);
     margin-inline: var(--header-inset);
-    padding-top: var(--header-top);
+    padding-block: var(--header-top);
     container-type: inline-size;
     pointer-events: none;
 }
 
-#floating-controls > * {
+#floating-controls > :not(#drop-roots),
+#drop-roots span {
     pointer-events: auto;
 }
 
@@ -301,7 +341,7 @@ a.dropdown-item {
     transition: transform var(--motion-fast) ease-out;
 }
 
-#options_button:is(:hover, :focus-visible, :has(+ #options-module:popover-open)) {
+#options_button:where(:hover, :focus-visible, :has(+ #options-module:popover-open)) {
     color: var(--header-control-hover-text);
     border-color: var(--header-control-hover-border);
     background-color: var(--header-control-hover-bg);
@@ -322,12 +362,20 @@ a.dropdown-item {
 
 #options_button svg,
 .search-toggle svg {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
+}
+
+/* Resolve the open width against the toolbar before the field becomes the rows' size container. */
+@property --search-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
 }
 
 #bookmark-search-module {
-    position: relative;
+    --search-width: min(340px, 100cqi - var(--settings-button-width) - var(--controls-gap));
+    container-type: inline-size;
     min-width: 0;
     width: var(--settings-button-width);
     max-width: 100%;
@@ -336,12 +384,30 @@ a.dropdown-item {
 }
 
 #bookmark-search-module[data-open] {
-    width: 340px;
+    width: var(--search-width);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #bookmark-search-module[data-open="filled"] #searchInput {
+        transition: opacity 95ms ease-out 100ms;
+    }
+
+    #bookmark-search-module[data-open="filled"] .search-clear {
+        transition: opacity 90ms ease-out 44ms;
+    }
+
+    #bookmark-search-module[data-open="filled"] #searchSuggestions:not([inert]) {
+        --dropdown-slide: 0px;
+        --dropdown-easing: ease-out;
+        --dropdown-duration: var(--motion-slow);
+    }
 }
 
 @container (width < 135px) {
     #bookmark-search-module[data-open] {
-        --search-row-offset: calc(var(--header-button-height) + 5px);
+        --search-width: 100cqi;
+        transition: none;
+        --search-row-offset: calc(var(--header-button-height) + var(--controls-gap));
         position: absolute;
         inset: calc(var(--header-top) + var(--search-row-offset)) 0 auto;
         width: auto;
@@ -349,6 +415,8 @@ a.dropdown-item {
 }
 
 .bookmark-search-control {
+    display: flex;
+    align-items: center;
     position: relative;
     height: 100%;
     overflow: clip;
@@ -368,14 +436,20 @@ a.dropdown-item {
 }
 
 .search-toggle {
-    position: absolute;
-    inset: 0 auto 0 0;
+    flex: none;
+    height: 100%;
     width: calc(var(--settings-button-width) - 2px);
+    transition: width var(--motion-slow) ease-out, padding-inline-start var(--motion-slow) ease-out;
     padding: 0;
     border: 0;
     color: inherit;
     background: transparent;
     cursor: pointer;
+}
+
+#bookmark-search-module[data-open] .search-toggle {
+    width: 33px;
+    padding-inline-start: 5px;
 }
 
 #searchLabel {
@@ -387,49 +461,58 @@ a.dropdown-item {
 }
 
 #searchInput {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     color: var(--text);
     font-size: var(--dropdown-item-font-size);
     outline: 0;
     height: 100%;
-    padding: 0 30px 0 32px;
+    padding: 0 2px;
     border: 0;
     background: transparent;
 }
 
-#bookmark-search-module:not([data-open]) #searchInput,
-#bookmark-search-module:not([data-open]) .search-clear {
+#bookmark-search-module:not([data-open]) :is(#searchInput, .search-clear) {
     visibility: hidden;
+    opacity: 0;
+}
+
+#searchInput:not(:placeholder-shown),
+.search-clear {
+    transition: opacity var(--motion-normal) ease-out;
 }
 
 #searchInput::placeholder {
     color: var(--text-muted);
 }
 
-.search-clear {
-    position: absolute;
-    top: 50%;
+.close-icon {
+    position: relative;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
     padding: 0;
     border: 0;
-    border-radius: 50%;
-    cursor: pointer;
-    transform: translateY(-50%);
-    right: 7px;
-    display: none;
-    color: var(--text-muted);
+    color: inherit;
     background: transparent;
+    cursor: pointer;
+}
+
+.search-clear {
+    display: none;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-inline-end: 9px;
+    border-radius: 50%;
+    color: var(--text-muted);
 }
 
 #searchInput:not(:placeholder-shown) + .search-clear {
     display: inline-flex;
 }
 
-.search-clear::before,
-.search-clear::after {
+.close-icon::before,
+.close-icon::after {
     content: "";
     position: absolute;
     width: 10px;
@@ -438,11 +521,11 @@ a.dropdown-item {
     background: currentColor;
 }
 
-.search-clear::before {
+.close-icon::before {
     transform: rotate(45deg);
 }
 
-.search-clear::after {
+.close-icon::after {
     transform: rotate(-45deg);
 }
 
@@ -451,17 +534,144 @@ a.dropdown-item {
 }
 
 #searchSuggestions {
-    --dropdown-top: 33px;
+    --dropdown-top: auto;
     --dropdown-slide: 4px;
-    position: absolute;
-    right: 0;
+    position: fixed;
     z-index: 20;
-    width: 100%;
+    width: 100cqi;
     max-height: min(360px, calc(100dvh - 47px - var(--search-row-offset, 0px)));
-    margin: 0;
+    margin: var(--controls-gap) 0 0;
     padding: var(--dropdown-padding-block) 0;
     overflow: hidden auto;
     list-style: none;
+}
+
+/* The panel follows the field. Its rows keep their final width and text alignment. */
+#searchSuggestions > li {
+    margin-inline-start: calc(100cqi - var(--search-width));
+}
+
+#searchSuggestions[role="grid"] {
+    --dropdown-padding-block: 5px;
+    --dropdown-inset: 12px;
+}
+
+#searchSuggestions .dropdown-item {
+    gap: 7px;
+}
+
+#searchSuggestions [role="row"] {
+    position: relative;
+    display: flex;
+}
+
+#searchSuggestions [role="row"] > a {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    line-height: 16px;
+    padding-block: 5px;
+    gap: 8px;
+}
+
+/* Keep the keyboard choice distinct when another result is hovered. */
+#searchSuggestions:not(:focus-within):has(li:hover > [aria-selected="false"]) {
+    & [role="option"][aria-selected="true"],
+    & [role="row"]:has([aria-selected="true"])::before {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: -2px;
+    }
+}
+
+#searchSuggestions [role="row"]:is(:hover, :focus-within, :has([aria-selected="true"])) {
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 1px 4px;
+        border-radius: 6px;
+        background: var(--dropdown-hover);
+        z-index: -1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        & .search-folder {
+            visibility: visible;
+        }
+
+        & a:has(+ .search-folder) .search-label {
+            mask-image: linear-gradient(
+                    to var(--folder-edge, right), black calc(100% - 36px), transparent calc(100% - 22px)
+            );
+        }
+    }
+}
+
+.search-label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.search-label > .marquee {
+    justify-self: start;
+    max-width: 100%;
+}
+
+.search-path {
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 15px;
+    text-align: end;
+}
+
+.search-folder {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    padding: 0;
+    border: 0;
+    color: var(--focus-ring);
+    background: transparent;
+    cursor: pointer;
+}
+
+.search-folder svg {
+    box-sizing: content-box;
+    padding: 5px;
+    border-radius: 6px;
+}
+
+.search-folder:is(:hover, :focus-visible) svg {
+    color: var(--text);
+    background: var(--dropdown-bg);
+    box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .search-folder {
+        visibility: hidden;
+    }
+
+    #searchSuggestions:dir(rtl) {
+        --folder-edge: left;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    #searchSuggestions [role="row"] > a:has(+ .search-folder) {
+        padding-inline-end: 0;
+    }
+
+    .search-folder {
+        position: static;
+        flex: none;
+        width: 44px;
+    }
 }
 
 .search-address-label {
@@ -472,8 +682,8 @@ a.dropdown-item {
 }
 
 .search-address-label small {
-    flex-shrink: 0;
-    max-width: 62%;
+    flex: 1 0 62%;
+    max-width: max-content;
     color: var(--text-muted);
     font-size: .9em;
 }
@@ -484,15 +694,17 @@ a.dropdown-item {
 
 #bookmarks-module {
     --board-inset: 36px;
-    --card-width: 190px;
+    --card-width: 194px;
     --card-max-gutter: 30px;
     --card-gap: 20px;
-    --group-header-height: 30px;
+    --group-header-height: 32px;
     --group-control-size: 24px;
     --card-actions-width: 26px;
     --card-actions-space: var(--card-actions-width);
-    --bookmark-row-height: 25px;
-    --bookmark-row-inset: 16px;
+    --bookmark-row-height: 24px;
+    --bookmark-row-inset: 11px;
+    --favicon-gap: 3px;
+    --actions-hold: 250ms;
 
     --board-bottom: 0px;
     position: relative;
@@ -514,17 +726,20 @@ a.dropdown-item {
 
 #bookmarks-module .cont {
     position: absolute;
+    /* Keep the last laid-out height when an offscreen card skips its contents during a drag. */
+    contain-intrinsic-block-size: auto 0;
     width: var(--laid-out-card-width, var(--card-width));
-    border: 1px solid var(--panel-border);
+    border: 1px solid transparent;
     border-radius: 4px;
-    background-image: var(--panel);
+    background: linear-gradient(
+            color-mix(in srgb, black var(--panel-shade), var(--panel-base)), var(--panel-base) 64px
+    ) border-box;
     box-shadow: var(--panel-shadow);
     transition: box-shadow var(--motion-normal) ease-out;
 }
 
-#bookmarks-module .cont:not(.choosing-split) {
-    background-image: linear-gradient(to bottom, var(--panel-heading-shade),
-    transparent calc(var(--group-header-height) + var(--bookmark-row-height) / 2)), var(--panel);
+.board-dragging #bookmarks-module .cont {
+    content-visibility: auto;
 }
 
 #bookmarks-module .cont:hover {
@@ -541,9 +756,12 @@ a.dropdown-item {
 }
 
 #bookmarks-module .group-header {
+    --header-button-size: 20px;
+    --header-target-width: 36px;
+    --header-button-inset: calc((var(--group-header-height) - var(--header-button-size)) / 2);
     position: relative;
     height: var(--group-header-height);
-    padding: 6px;
+    padding: 7px 6px;
     border-radius: 3px 3px 0 0;
     text-align: center;
 }
@@ -569,10 +787,10 @@ a.dropdown-item {
 }
 
 #bookmarks-module .group_title .with-back {
-    max-width: calc(100% - (var(--group-control-size) - 3px) * 2);
+    max-width: calc(100% - 60px);
 }
 
-#bookmarks-module .group_title[data-drag-handle] {
+:root[data-editing] #bookmarks-module .group_title[data-drag-handle] {
     cursor: grab;
 }
 
@@ -581,9 +799,10 @@ a.dropdown-item {
 }
 
 @media (any-pointer: coarse) {
-    #bookmarks-module .group_title[data-drag-handle] + .card-grip {
+    :root[data-editing] #bookmarks-module .group_title[data-drag-handle] + .card-grip {
         position: absolute;
-        inset: 1px 2px 1px auto;
+        inset-block: 1px;
+        inset-inline-end: 2px;
         display: grid;
         place-items: center;
         width: 28px;
@@ -591,7 +810,7 @@ a.dropdown-item {
         font-size: 15px;
     }
 
-    #bookmarks-module .group_title[data-drag-handle] > span {
+    :root[data-editing] #bookmarks-module .group_title[data-drag-handle] > span:not(.with-back) {
         max-width: calc(100% - 48px);
     }
 }
@@ -609,8 +828,15 @@ a.dropdown-item {
     padding: 0 0 4px;
 }
 
+#bookmarks-module ul:only-child {
+    /* During a folder transition each list needs its own height until the outgoing list is removed. */
+    content-visibility: auto;
+    box-sizing: content-box;
+    height: calc(var(--row-count) * var(--bookmark-row-height));
+}
+
 #bookmarks-module li {
-    overflow: hidden;
+    overflow: clip;
     list-style: none;
 }
 
@@ -619,21 +845,17 @@ a.dropdown-item {
     /* Paint the fading bar after the rows to keep their subpixel text rendering. */
     z-index: 1;
     top: calc(var(--group-header-height) + 16px);
-    left: 0;
+    inset-inline-start: 0;
     width: 2px;
     height: var(--bookmark-row-height);
     opacity: 0;
-    background-color: var(--accent);
+    background-color: var(--control-accent, light-dark(var(--accent), #7a7a7a));
     pointer-events: none;
     transition: opacity var(--motion-normal) linear;
 }
 
-#bookmarks-module .cont:not(.choosing-split) ul:hover .indicator {
+:root:not(.board-dragging) #bookmarks-module ul:hover .indicator {
     opacity: 1;
-}
-
-#bookmarks-module :is(.bookmark-entry, .split-choice) {
-    scroll-margin-top: var(--controls-clearance);
 }
 
 #bookmarks-module .bookmark-entry {
@@ -642,7 +864,8 @@ a.dropdown-item {
     align-items: center;
     width: 100%;
     height: var(--bookmark-row-height);
-    padding: 0 var(--bookmark-row-inset);
+    padding-block: 0;
+    padding-inline: var(--bookmark-row-inset);
     overflow: hidden;
     border: 0;
     outline: none;
@@ -651,13 +874,14 @@ a.dropdown-item {
     background: transparent;
     font-size: 11px;
     font-weight: 500;
-    text-align: left;
+    text-align: start;
     text-decoration: none;
     cursor: pointer;
-    transition: padding-left var(--motion-slow) ease-out;
+    transition: padding-inline-start var(--motion-slow) ease-out;
 }
 
-#bookmarks-module .bookmark-entry:focus-visible::before {
+#bookmarks-module .bookmark-entry:focus-visible::before,
+#bookmarks-module .bookmark-entry.search-match:focus::before {
     content: "";
     position: absolute;
     z-index: 1;
@@ -665,21 +889,41 @@ a.dropdown-item {
     pointer-events: none;
 }
 
+#bookmarks-module .bookmark-entry.search-match:focus {
+    background: color-mix(in srgb, var(--focus-ring) 15%, var(--panel-base));
+}
+
+#bookmarks-module .bookmark-entry.search-match:focus::before {
+    border-inline-start: 3px solid var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .search-match:focus {
+        animation: search-highlight 1.1s ease-out;
+    }
+
+    @keyframes search-highlight {
+        from {
+            background-color: color-mix(in srgb, var(--focus-ring) 30%, var(--panel-base));
+        }
+    }
+}
+
 #bookmarks-module button.bookmark-entry {
     --folder-arrow-width: 12px;
-    /* The arrow image has 4 px of transparency at its right edge. */
+    /* The arrow image has 4 px of transparency past its tip. */
     --folder-arrow-inset: calc(var(--bookmark-row-inset) - 4px);
-    padding-right: calc(var(--folder-arrow-inset) + var(--folder-arrow-width) + 4px);
+    padding-inline-end: calc(var(--folder-arrow-inset) + var(--folder-arrow-width) + 4px);
     font-weight: 700;
 }
 
-#bookmarks-module .bookmark-entry:not([inert]):hover {
-    padding-left: calc(var(--bookmark-row-inset) + 12px);
+#bookmarks-module .bookmark-entry:hover {
+    padding-inline-start: calc(var(--bookmark-row-inset) + 12px);
     color: var(--bookmark-hover-text);
 }
 
 #bookmarks-module .favicon {
-    margin: 0 3px 0 0;
+    margin-inline-end: var(--favicon-gap);
 }
 
 .folder-icon {
@@ -689,16 +933,11 @@ a.dropdown-item {
 #bookmarks-module button.bookmark-entry::after {
     content: "";
     position: absolute;
-    top: 4px;
-    right: var(--folder-arrow-inset);
+    inset-block: 0;
+    inset-inline-end: var(--folder-arrow-inset);
     width: var(--folder-arrow-width);
-    height: 13px;
-    background: url(../img/bm_arrow_r.png) center / contain no-repeat;
-    transition: right var(--motion-slow) ease-out;
-}
-
-#bookmarks-module button.bookmark-entry:not([inert]):hover::after {
-    right: 7px;
+    background-color: color-mix(in srgb, var(--bookmark-text) 72%, var(--panel-base));
+    mask: url(../img/bm_arrow_r.png) center no-repeat;
 }
 
 .group-control {
@@ -712,28 +951,26 @@ a.dropdown-item {
     color: var(--header-control-text);
     background-color: var(--header-control-bg);
     cursor: pointer;
-    scroll-margin-top: 4px;
-    transition: opacity var(--motion-normal) ease-out;
 }
 
 .group-control[hidden] {
     display: none;
 }
 
-.group-control:not(:disabled):is(:hover, :focus-visible) {
-    color: var(--text);
+.card-actions .group-control {
+    border-color: color-mix(in srgb, var(--header-control-border), var(--header-control-bg));
+    opacity: 0;
+    transition: none;
+}
+
+.group-control:is(:hover, :focus-visible) {
+    color: var(--control-accent, var(--text));
     border-color: var(--header-control-hover-border);
     background-color: var(--header-control-hover-bg);
 }
 
-.group-control:not(:disabled):active {
+.group-control:active {
     background-color: var(--header-control-active-bg);
-}
-
-.group-control:disabled {
-    color: color-mix(in srgb, var(--header-control-text) 46%, transparent);
-    background-color: color-mix(in srgb, var(--header-control-bg) 60%, var(--header-control-hover-bg));
-    cursor: default;
 }
 
 .group-control:not(.group-pin)::before {
@@ -750,30 +987,48 @@ a.dropdown-item {
 
 .group_back {
     --control-icon: url(../img/back.svg);
+    --group-control-size: var(--header-button-size);
     position: absolute;
-    top: calc((var(--group-header-height) - var(--group-control-size)) / 2);
-    left: 1px;
-    transition: none;
+    top: var(--header-button-inset);
+    inset-inline-start: var(--header-button-inset);
+}
+
+/* Keep the compact control as easy to hit as the opposite drop target. */
+.group_back::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(-1px - var(--header-button-inset));
+    width: var(--header-target-width);
+    height: var(--group-header-height);
 }
 
 .card-actions {
+    --actions-gap: calc(var(--card-actions-width) - var(--group-control-size));
     position: absolute;
-    inset: -1px auto -1px calc(100% + 1px);
+    display: none;
+    inset-block: -1px;
+    inset-inline-start: calc(100% + 1px);
     width: var(--card-actions-width);
     pointer-events: none;
+    transition: none;
 }
 
-.card-actions:not(:has(.group-control:not([hidden], .confirm-split))) {
-    display: none;
+.actions-start .card-actions {
+    inset-inline: auto calc(100% + 1px);
+
+    & .action-buttons {
+        padding-inline: 0 var(--actions-gap);
+    }
 }
 
-.action-buttons,
-.link-actions {
-    display: grid;
-    gap: 2px;
+.card-actions:has(.group-pin:not([hidden]), [data-action]:not([hidden])),
+:root[data-editing] .card-actions:has(.folder-menu:not([hidden])) {
+    display: block;
 }
 
 .action-buttons {
+    display: grid;
+    gap: 2px;
     position: sticky;
     /* Paint the controls after card text so scrolling keeps the text in its opaque layer. */
     z-index: 1;
@@ -782,44 +1037,56 @@ a.dropdown-item {
     grid-auto-rows: max-content;
     max-height: max(var(--group-control-size), calc(100dvh - var(--controls-clearance)));
     padding-top: calc((var(--group-header-height) - var(--group-control-size)) / 2 + 1px);
-    padding-inline-start: calc(var(--card-actions-width) - var(--group-control-size));
+    padding-inline-start: var(--actions-gap);
     overflow: hidden auto;
     scrollbar-width: none;
 }
 
-.link-actions {
-    position: relative;
-}
+/* Cancel the previous card's hold as soon as another card takes over. */
+[data-actions="pointer"] .card-actions {
+    transition: pointer-events 0s calc(var(--actions-hold) + var(--motion-normal)) allow-discrete;
 
-.cont:not(.choosing-split) .link-actions:not(:has([data-action]:not([hidden]))) {
-    display: none;
-}
-
-.choosing-split .link-actions {
-    min-height: var(--group-control-size);
-}
-
-.card-actions .group-control {
-    opacity: 0;
-}
-
-.cont:hover .card-actions,
-.cont:is(:has(:focus-visible), .choosing-split) .action-buttons {
-    pointer-events: auto;
-}
-
-.cont:is(:hover, :has(:focus-visible), .choosing-split) .card-actions .group-control:not([inert]) {
-    opacity: 1;
-}
-
-@starting-style {
-    .cont.choosing-split .card-actions .confirm-split:not([inert]) {
-        opacity: 0;
+    & .group-control {
+        transition: opacity var(--motion-normal) ease-out var(--actions-hold);
     }
 }
 
-#bookmarks-module:has(.drag-source) .card-actions {
+/* On a touchscreen with a mouse, :hover can stay at the mouse position after a tap. */
+:is([data-actions="pointer"]:hover, [data-actions="touch"]:focus-within, [data-actions="pending"]) .card-actions {
+    pointer-events: auto;
+    transition-delay: 0s;
+
+    & .group-control {
+        opacity: 1;
+        transition: opacity var(--motion-fast) ease-out;
+    }
+}
+
+.action-buttons:focus-within,
+:is([data-actions="keyboard"]:focus-within,
+    [data-actions]:has(.folder-menu[aria-expanded="true"])) .action-buttons {
+    pointer-events: auto;
+
+    & .group-control {
+        opacity: 1;
+        transition: none;
+    }
+}
+
+.board-dragging .card-actions {
     visibility: hidden;
+    pointer-events: none;
+    transition: none;
+}
+
+.board-dragging .action-buttons {
+    pointer-events: none !important;
+}
+
+.group_back:dir(rtl)::before,
+.nest-drop:dir(rtl) svg,
+#bookmarks-module button.bookmark-entry:dir(rtl)::after {
+    transform: scaleX(-1);
 }
 
 .group-pin svg {
@@ -833,105 +1100,525 @@ a.dropdown-item {
     transform: rotate(0);
 }
 
-[data-action="split"] {
-    --control-icon: url(../img/open-split.svg);
-}
-
-.card-actions [data-action="split"][aria-pressed="true"] {
-    color: var(--text);
-    border-color: var(--accent);
-    background-color: color-mix(in srgb, var(--text) 17%, var(--header-control-bg));
-}
-
 [data-action="group"] {
     --control-icon: url(../img/open-group.svg);
-}
-
-.confirm-split {
-    --control-icon: url(../img/confirm.svg);
-    position: absolute;
-    inset: 0 auto auto 0;
 }
 
 [data-action="links"] {
     --control-icon: url(../img/open-links.svg);
 }
 
-#bookmarks-module .choosing-split {
-    --split-choice-size: 15px;
-    --split-choice-inset: 8px;
-}
-
-#bookmarks-module .choosing-split .group-header {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    background-color: var(--split-header-bg);
-}
-
-#bookmarks-module .choosing-split li:not(.indicator) {
-    position: relative;
-}
-
-#bookmarks-module .choosing-split .bookmark-entry {
-    padding-right: calc(var(--split-choice-inset) + var(--split-choice-size) + 8px);
-}
-
-#bookmarks-module .choosing-split li:has(.split-choice:checked) {
-    background-color: color-mix(in srgb, var(--text) 9%, transparent);
-}
-
-#bookmarks-module .split-unavailable {
-    opacity: .45;
-}
-
-#bookmarks-module .split-choice {
-    position: absolute;
-    top: calc((var(--bookmark-row-height) - var(--split-choice-size)) / 2);
-    right: var(--split-choice-inset);
-    width: var(--split-choice-size);
-    height: var(--split-choice-size);
-    margin: 0;
-    cursor: pointer;
-}
-
-#bookmarks-module .split-choice:disabled {
-    cursor: default;
-}
-
 .card-grip,
+.entry-grip,
 .section-handle {
     touch-action: none;
 }
 
-.drag-cursor-move {
-    cursor: grabbing !important;
+.entry-grip {
+    display: none;
 }
 
-.drag-cursor-invalid {
-    cursor: not-allowed !important;
+@media (any-pointer: coarse) {
+    :root[data-editing] #bookmarks-module .cont {
+        --entry-grip-width: var(--bookmark-row-height);
+
+        & .entry-grip {
+            position: absolute;
+            inset-block: 0;
+            inset-inline-end: 0;
+            display: grid;
+            width: var(--entry-grip-width);
+            place-items: center;
+            color: var(--text-muted);
+            font-size: 15px;
+            cursor: grab;
+        }
+
+        & a.bookmark-entry:has(+ .entry-grip) {
+            padding-inline-end: calc(var(--entry-grip-width) + 2px);
+        }
+
+        & button.bookmark-entry:has(+ .entry-grip) {
+            --folder-arrow-inset: calc(var(--entry-grip-width) + 5px);
+        }
+    }
+}
+
+.board-dragging .entry-grip {
+    pointer-events: none;
+}
+
+.edit-button {
+    padding: 3px 8px;
+    border: 1px solid var(--edit-outline);
+    border-radius: 5px;
+    color: var(--text);
+    background-color: var(--header-control-bg);
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+.edit-button:is(:hover, :focus-visible) {
+    background-color: var(--header-control-hover-bg);
+}
+
+.folder-menu {
+    --control-icon: url(../img/add.svg);
+}
+
+.heading-edit {
+    --control-icon: url(../img/edit.svg);
+}
+
+.folder-menu[aria-expanded="true"] {
+    background-color: var(--header-control-active-bg);
+}
+
+:root:not([data-editing]) :is(.folder-menu, .heading-edit, .entry-edit),
+:root:not([data-editing]) #empty-create,
+#empty-create[hidden],
+#bookmarks-module:not(:empty) + #empty-create,
+.readonly-card .entry-edit {
+    display: none;
+}
+
+#empty-create {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 20px auto;
+}
+
+#empty-create::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    mask: var(--control-icon) center / contain no-repeat;
+}
+
+.board-dragging :is(.entry-edit, .card-grip) {
+    visibility: hidden;
+}
+
+:root[data-editing] .card-rows li:has(> .entry-edit) {
+    position: relative;
+}
+
+.entry-edit {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--bookmark-row-inset) - 4px);
+    display: grid;
+    place-items: center;
+    width: var(--bookmark-row-height);
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    color: var(--text);
+    background: none;
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+}
+
+.entry-edit:not(:focus-visible) {
+    transition: opacity var(--motion-fast) ease;
+}
+
+.entry-edit::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background-color: currentColor;
+    mask: url(../img/edit.svg) center / contain no-repeat;
+}
+
+.card-rows li:is(:hover, :has(> :focus-visible)) > .entry-edit {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+:root[data-editing] #bookmarks-module .cont:not(.readonly-card) li:has(> .entry-edit) {
+    & > .bookmark-entry {
+        padding-inline-start: var(--bookmark-row-inset);
+        transition: none;
+    }
+
+    & > a:not(:has(> .favicon)) {
+        padding-inline-start: calc(var(--bookmark-row-inset) + var(--favicon-size) + var(--favicon-gap));
+    }
+
+    & > .bookmark-entry > .favicon {
+        opacity: var(--row-favicon-opacity, 1);
+        transition: opacity var(--motion-fast) ease;
+    }
+
+    &:is(:hover, :has(> :focus-visible)):not(.board-dragging *) {
+        --row-favicon-opacity: .18;
+    }
+
+    @media (any-pointer: coarse) {
+        &:not(.board-dragging *) {
+            --row-favicon-opacity: .18;
+        }
+    }
+}
+
+@media (any-pointer: coarse) {
+    .entry-edit {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+#card-edit-menu {
+    position: fixed;
+    inset: auto;
+    position-area: block-end span-inline-start;
+    align-self: start;
+    justify-self: end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    width: max-content;
+    max-width: calc(100vw - 12px);
+    max-height: calc(100dvh - 12px);
+    margin: 4px 0;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    color: var(--text);
+}
+
+#card-edit-menu .dropdown-item {
+    width: 100%;
+    min-height: 38px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#card-edit-menu .dropdown-item:is(:hover, :focus-visible) {
+    background: var(--header-control-hover-bg);
+}
+
+:is(#bookmark-editor > *, #bookmark-editor label, .dialog-delete)[hidden] {
+    display: none;
+}
+
+dialog {
+    --dialog-danger: light-dark(#b3261e, #ffb4ab);
+    --dialog-warning: light-dark(#fff2ef, #3e2a2a);
+    --dialog-surface: var(--preset-dialog-surface, var(--dialog-raised-surface, var(--header-control-bg)));
+    --dialog-accent: var(--focus-ring);
+    --dialog-field-surface: var(--preset-dialog-field, color-mix(in srgb, var(--text) 13%, var(--dialog-surface)));
+    width: min(456px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--text) 13%, var(--dialog-surface));
+    border-radius: 12px;
+    color: var(--text);
+    background: var(--dialog-surface);
+    box-shadow: var(--dropdown-shadow);
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-muted) var(--dialog-surface);
+    font: 13px/20px "Segoe UI", system-ui, sans-serif;
+}
+
+dialog::backdrop {
+    /* Keep the viewport backdrop static to avoid display flicker. */
+    background: rgb(0 0 0 / 55%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog[open] {
+        transition: background-color var(--motion-fast) ease-out;
+    }
+
+    @starting-style {
+        dialog[open] {
+            background-color: color-mix(in srgb, var(--dialog-surface) 72%, var(--page-bg));
+        }
+    }
+}
+
+:root:not(:has(.edit-menu-anchor)) #card-edit-menu,
+:root:has(dialog[open]) :is(#options-module, #card-edit-menu) {
+    transition: none;
+}
+
+dialog > :is(form, section) {
+    display: grid;
+    gap: 14px;
+    padding: clamp(14px, 4vw, 22px);
+}
+
+dialog h2 {
+    margin: 0 0 2px;
+    overflow-wrap: anywhere;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+#bookmark-editor label {
+    display: grid;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+}
+
+#bookmark-editor :is(input, select) {
+    --field-mark: var(--dialog-accent);
+    min-width: 0;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-block-end-color: var(--text-muted);
+    border-radius: 7px 7px 2px 2px;
+    color: var(--text);
+    background-color: var(--dialog-field-surface);
+    font: 13px/20px "Segoe UI", system-ui, sans-serif;
+}
+
+#bookmark-editor :is(input, select):focus {
+    outline: none;
+    border-block-end-color: var(--field-mark);
+    box-shadow: inset 0 -1px var(--field-mark);
+}
+
+#bookmark-editor :is(input, select):focus-visible {
+    outline: 2px solid var(--field-mark);
+    outline-offset: 0;
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #bookmark-editor :is(input, select) {
+        transition: border-block-end-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    @starting-style {
+        #bookmark-editor[open] :is(input, select):focus {
+            border-block-end-color: var(--text-muted);
+            box-shadow: none;
+        }
+    }
+}
+
+#bookmark-editor [aria-invalid="true"] {
+    --field-mark: var(--error-text);
+    border-block-end-color: var(--field-mark);
+}
+
+#bookmark-editor [role="alert"] {
+    margin: 0;
+    padding: 5px 7px;
+    border-radius: 4px;
+    color: var(--error-text);
+    background: var(--error-bg);
+}
+
+dialog footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-block-start: 7px;
+}
+
+dialog button {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.dialog-delete {
+    min-height: 36px;
+    margin-inline-end: auto;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 4px;
+    color: var(--text-muted);
+    background: transparent;
+    cursor: pointer;
+}
+
+.dialog-delete:is(:hover, :focus-visible) {
+    color: var(--dialog-danger);
+    background: var(--dialog-warning);
+}
+
+#bookmark-delete p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#bookmark-delete-contents:not([hidden]) {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 14px;
+    border-radius: 8px;
+    background: var(--dialog-warning);
+    text-wrap: balance;
+}
+
+#bookmark-delete-contents svg {
+    flex: none;
+    color: var(--dialog-danger);
+}
+
+#bookmark-delete-contents strong {
+    font-weight: 600;
+}
+
+#address-changes {
+    max-height: 48dvh;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+#address-changes section {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--dialog-field-surface);
+}
+
+#address-changes section + section {
+    margin-block-start: 10px;
+}
+
+#address-changes dl {
+    display: grid;
+    grid-template-columns: fit-content(36%) 1fr;
+    gap: 4px 12px;
+    margin: 10px 0 0;
+}
+
+#address-changes dd {
+    margin: 0;
+    text-align: match-parent;
+}
+
+#address-changes button:not([hidden]) {
+    display: block;
+    margin-block-start: 12px;
+    margin-inline: auto 0;
+    border-color: currentColor;
+}
+
+.dialog-button {
+    --button-fill: var(--dialog-surface);
+    --button-ink: var(--dialog-accent);
+    min-height: 36px;
+    padding: 6px 16px;
+    border: 1px solid var(--preset-dialog-outline, var(--dialog-accent));
+    border-radius: 100px;
+    color: var(--button-ink);
+    background-color: var(--button-fill);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dialog-button.primary {
+    --button-fill: var(--dialog-accent);
+    --button-ink: var(--preset-dialog-on-primary, var(--dialog-surface));
+    --button-native-hover: var(--preset-hover-primary);
+    border-color: var(--button-fill);
+}
+
+.dialog-button[data-confirm-delete] {
+    --button-ink: var(--dialog-danger);
+    --button-native-hover: transparent;
+    border-color: var(--dialog-danger);
+}
+
+.dialog-button[data-confirm-delete]:not(:disabled):is(:hover, :focus-visible) {
+    --button-fill: var(--dialog-danger);
+    --button-ink: light-dark(white, #520505);
+}
+
+.dialog-button:not(:disabled):hover {
+    --button-hover: var(
+            --button-native-hover, var(--preset-hover-secondary, color-mix(in srgb, var(--button-ink) 7%, transparent))
+    );
+    background-image: linear-gradient(var(--button-hover), var(--button-hover));
+}
+
+.dialog-button:not(:disabled):active {
+    background-color: color-mix(in srgb, var(--button-ink) 11%, var(--button-fill));
+    background-image: none;
+}
+
+.dialog-button:focus-visible {
+    outline: 2px solid var(--dialog-accent);
+    outline-offset: 2px;
+}
+
+.dialog-button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.board-dragging,
+.board-dragging * {
+    cursor: grabbing !important;
 }
 
 .drag-preview {
     position: fixed;
     inset: 0 auto auto 0;
     visibility: hidden;
-    max-width: min(212px, 100%);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 30px;
+    max-width: min(240px, 100%);
     margin: 0;
     overflow: hidden;
     border: 0;
-    border-radius: 3px;
-    color: var(--folder-title-text);
-    background: var(--dropdown-bg);
-    box-shadow: 0 0 0 1px var(--header-control-border), var(--header-control-shadow);
-    padding: 0 5px;
+    border-radius: 999px;
+    color: var(--on-accent);
+    background: var(--focus-ring);
+    opacity: var(--drag-opacity);
+    box-shadow: var(--header-control-shadow);
+    padding: 0 9px;
     pointer-events: none;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 700;
-    line-height: 24px;
-    text-align: center;
-    text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.drag-preview-link {
+    font-weight: 500;
+}
+
+.drag-preview:has(> .favicon) {
+    padding-inline-start: 7px;
+
+    &:has(> .marquee:empty) {
+        gap: 0;
+        padding-inline-end: 7px;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 4px;
+        inset-block: 4px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: currentColor;
+    }
+}
+
+.drag-preview > .favicon {
+    position: relative;
 }
 
 .drag-source {
@@ -950,13 +1637,6 @@ a.dropdown-item {
     display: none;
 }
 
-@container (width <= 464px) {
-    #drop-roots {
-        position: absolute;
-        inset: var(--controls-clearance) 0 auto;
-    }
-}
-
 #drop-roots span {
     max-width: 100%;
     padding: 4px 8px;
@@ -972,10 +1652,92 @@ a.dropdown-item {
     outline: 1px solid var(--accent);
 }
 
-.cont.drop-target,
-.section-row.drop-target {
-    outline: 2px dashed var(--accent-hover);
-    outline-offset: -2px;
+.section-row.drop-target,
+.card-rows li:is(.drop-target, .drop-before, .drop-after) {
+    position: relative;
+}
+
+.nest-open:has(> .group-header > .nest-drop.drop-target)::after,
+:is(.cont:is(.drop-target, .drop-before, .drop-after), .section-row.drop-target,
+    .card-rows li.drop-target, .group-header.drop-target)::after,
+#bookmarks-module :is(li, .group-header):is(.drop-before, .drop-after)::after {
+    /* A small repeated tile avoids a cold rasterization stall. */
+    --drop-dash-step: 8px;
+    --drop-radius: 3px;
+    --drop-dashes-inline: linear-gradient(to right, var(--focus-ring) 5px, transparent 5px);
+    --drop-dashes-block: linear-gradient(to bottom, var(--focus-ring) 5px, transparent 5px);
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 2px;
+    border-radius: var(--drop-radius);
+    background: var(--drop-dashes-inline) left top / var(--drop-dash-step) 1px repeat-x,
+    var(--drop-dashes-inline) left bottom / var(--drop-dash-step) 1px repeat-x,
+    var(--drop-dashes-block) left top / 1px var(--drop-dash-step) repeat-y,
+    var(--drop-dashes-block) right top / 1px var(--drop-dash-step) repeat-y;
+    pointer-events: none;
+    forced-color-adjust: none;
+}
+
+#bookmarks-module :is(li, .group-header):is(.drop-before, .drop-after)::after {
+    /* Keep the same rounded clipping at the ends as the outline. */
+    height: calc(var(--drop-radius) * 2);
+    background: var(--drop-dashes-inline) left top / var(--drop-dash-step) 1px repeat-x;
+}
+
+#bookmarks-module :is(li, .group-header).drop-before::after {
+    inset-block-start: 0;
+    inset-block-end: auto;
+}
+
+#bookmarks-module :is(li, .group-header).drop-after::after {
+    inset-block-start: auto;
+    inset-block-end: 0;
+    background-position-y: bottom;
+}
+
+.group-control.group_back.drop-target {
+    border-style: dashed;
+    border-color: var(--focus-ring);
+    background-color: var(--header-control-hover-bg);
+}
+
+.nest-drop {
+    display: none;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: var(--header-target-width);
+    padding-inline-end: var(--header-button-inset);
+    color: var(--text-muted);
+}
+
+.show-nest-drop .nest-drop {
+    display: grid;
+    place-items: center end;
+}
+
+.nest-drop svg {
+    width: var(--header-button-size);
+    height: var(--header-button-size);
+    padding: 2px;
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.show-nest-drop .group_title {
+    /* A masked title paints above Back. Leave both header targets clickable. */
+    pointer-events: none;
+    mask-image: linear-gradient(to var(--nest-edge, left), transparent 28px, black 40px);
+}
+
+.show-nest-drop .group_title:dir(rtl) {
+    --nest-edge: right;
+}
+
+.nest-open .nest-drop svg {
+    color: var(--on-accent);
+    background: var(--focus-ring);
 }
 
 #options-module {
@@ -983,27 +1745,24 @@ a.dropdown-item {
     --dropdown-slide: 8px;
     position: fixed;
     position-anchor: --settings-button;
-    inset-inline: var(--header-inset) anchor(right);
+    inset-inline: var(--header-inset) anchor(end);
     bottom: auto;
     width: max-content;
     min-width: min(290px, 100cqw);
     max-width: min(340px, 100cqw);
-    margin: 0 0 0 auto;
+    margin: 0;
+    margin-inline-start: auto;
     padding: 0;
     overflow: visible;
     border: 0;
     color: inherit;
 }
 
-#options-module:not(:popover-open) {
-    pointer-events: none;
-}
-
 #options-module::before {
     content: "";
     position: absolute;
     top: -4px;
-    right: calc(var(--settings-button-width) / 2 - 4px);
+    inset-inline-end: calc(var(--settings-button-width) / 2 - 4px);
     width: 8px;
     height: 8px;
     background: var(--dropdown-bg);
@@ -1019,6 +1778,7 @@ a.dropdown-item {
     max-height: calc(100dvh - var(--dropdown-top) - 10px);
     padding: var(--dropdown-padding-block) 0;
     overflow: hidden auto;
+    scrollbar-gutter: stable;
     border-radius: inherit;
 }
 
@@ -1032,6 +1792,7 @@ a.dropdown-item {
     padding-block: 2px;
 }
 
+.options-scroll > label,
 .settings-group > * {
     grid-column: 1 / -1;
 }
@@ -1105,13 +1866,47 @@ a.dropdown-item {
 #options-module select {
     grid-column: -2;
     width: 100%;
-    min-width: 132px;
-    padding: 3px 2px 3px 4px;
+    min-width: 140px;
+    padding-block: 3px;
+    padding-inline: 4px 8px;
     border: 1px solid var(--field-border);
     border-radius: 4px;
     color: var(--text);
     background: var(--field-bg);
     font-size: 12px;
+    line-height: 17px;
+
+    @media (forced-colors: none) {
+        &, &::picker(select) {
+            appearance: base-select;
+        }
+
+        &::picker(select) {
+            position-try-order: normal;
+            max-block-size: none;
+            border: 1px solid var(--dropdown-border);
+            border-radius: 4px;
+            color: var(--text);
+            background: var(--dropdown-bg);
+            box-shadow: var(--dropdown-shadow);
+        }
+
+        option {
+            padding: 4px 6px;
+        }
+
+        option:hover,
+        &:not(:has(option:hover)) option:focus {
+            color: var(--on-accent);
+            background: var(--focus-ring);
+        }
+    }
+}
+
+#options-module select:is(:focus, :open),
+#options-module option:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
 }
 
 @container (width < 256px) {
@@ -1139,17 +1934,312 @@ a.dropdown-item {
 }
 
 #options-module .dropdown-item > input {
-    flex: 0 0 auto;
-    width: 18px;
-    height: 18px;
+    display: grid;
+    place-items: center;
+    place-content: center;
+    flex: none;
     margin: 0;
     cursor: pointer;
 }
 
+#options-module input[role="switch"] {
+    --travel: 7px;
+    --switch-line: var(--preset-dialog-outline, var(--text-muted));
+    --switch-fill: var(--preset-dialog-field, color-mix(in srgb, var(--text-muted) 10%, var(--dropdown-bg)));
+    appearance: none;
+    width: 32px;
+    height: 18px;
+    margin-inline-start: auto;
+    border: 1px solid var(--switch-line);
+    border-radius: 9px;
+    background-color: light-dark(var(--switch-fill), color-mix(in srgb, var(--switch-fill) 90%, var(--dropdown-bg)));
+    transition: background-color var(--switch-transition), border-color var(--switch-transition);
+
+    &:dir(rtl) {
+        --travel: -7px;
+    }
+
+    &::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        translate: calc(-1 * var(--travel));
+        background-color: var(--switch-line);
+        transition: translate var(--switch-transition), background-color var(--switch-transition),
+        width var(--switch-transition), height var(--switch-transition);
+    }
+
+    &:checked {
+        border-color: var(--accent-hover);
+        background-color: var(--accent-hover);
+    }
+
+    &:checked::before {
+        width: 14px;
+        height: 14px;
+        translate: var(--travel);
+        background-color: var(--preset-dialog-on-primary, var(--dropdown-bg));
+    }
+}
+
+#options-module .dropdown-item:has(> input[type="radio"]) {
+    --dropdown-hover: transparent;
+    min-height: 32px;
+}
+
 #options-module .dropdown-item > input[type="radio"] {
-    width: 17px;
-    height: 17px;
-    margin-inline: .5px;
+    width: 16px;
+    height: 16px;
+    margin-inline-start: 1px;
+    border-radius: 50%;
+
+    &:focus-visible {
+        outline-offset: 6px;
+    }
+
+    @media (forced-colors: none) {
+        appearance: none;
+        border: 2px solid var(--preset-dialog-outline, var(--custom-outline, var(--text-muted)));
+
+        &::before {
+            content: "";
+            grid-area: 1 / 1;
+            width: 8px;
+            height: 8px;
+            border-radius: inherit;
+            scale: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            &::before {
+                transition: scale 200ms;
+            }
+        }
+
+        &:checked {
+            border-color: var(--focus-ring);
+        }
+
+        &:checked::before {
+            background-color: var(--focus-ring);
+            scale: 1;
+        }
+
+        &:hover::after {
+            content: "";
+            grid-area: 1 / 1;
+            width: 32px;
+            height: 32px;
+            border-radius: inherit;
+            background-color: light-dark(rgba(31, 31, 31, .08), rgba(227, 227, 227, .08));
+            pointer-events: none;
+        }
+    }
+}
+
+#palette-toggle {
+    anchor-name: --palette-toggle;
+    interest-delay: 150ms 250ms;
+    gap: 7px;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+}
+
+#palette-toggle:is(:hover, :focus-visible, :has(+ #palette-picker:popover-open)) {
+    background-color: var(--header-control-hover-bg);
+}
+
+#palette-picker {
+    --dropdown-slide: 4px;
+    position: fixed;
+    inset: auto;
+    position-anchor: --palette-toggle;
+    position-area: inline-start span-block-end;
+    align-self: start;
+    justify-self: end;
+    width: min(288px, calc(100dvw - 16px));
+    max-height: calc(100dvh - 16px);
+    margin: 4px;
+    padding: 6px 9px 9px;
+    overflow: auto;
+    border: 0;
+    color: var(--text);
+}
+
+@media (width < 660px), (height < 420px) {
+    #palette-picker {
+        position-area: none;
+        inset: 0;
+        margin: auto;
+        align-self: center;
+        justify-self: center;
+    }
+}
+
+#palette-picker .palette-original {
+    padding-inline: 5px;
+}
+
+#palette-current {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 22px;
+    margin-inline-start: auto;
+    border: 1px solid var(--field-border);
+    border-radius: 5px;
+    background: var(--dropdown-bg);
+}
+
+#palette-toggle:is(:hover, :focus, :has(+ #palette-picker:popover-open)) #palette-current {
+    border-color: var(--focus-ring);
+}
+
+#palette-current::before {
+    content: "";
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--edit-outline);
+    border-radius: 50%;
+    forced-color-adjust: none;
+}
+
+.palette-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 5px;
+    margin: 6px 4px;
+}
+
+.palette-grid :is(label, button) {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--edit-outline);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.palette-grid label::before {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    inset: 0;
+    forced-color-adjust: none;
+}
+
+#palette-current::before,
+.palette-grid label::before {
+    background: conic-gradient(
+            from 90deg,
+            var(--swatch-base, var(--palette-accent)) 0% 25%,
+            var(--swatch-background, var(--palette-page)) 25% 50%,
+            var(--swatch-foreground, var(--palette-surface)) 50%
+    );
+}
+
+#palette-current[data-swatch=""] {
+    --swatch-background: light-dark(#eee, #171717);
+    --swatch-foreground: light-dark(#fff, #1c1c1c);
+    --swatch-base: light-dark(#707070, #666);
+}
+
+.palette-grid input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.palette-grid label:has(input:checked),
+#custom-hue[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px var(--dropdown-bg), 0 0 0 4px var(--focus-ring);
+}
+
+#custom-hue {
+    display: grid;
+    place-items: center;
+}
+
+#custom-hue[data-swatch^="h"] {
+    color: var(--palette-surface);
+    background-color: var(--palette-accent);
+}
+
+.palette-grid label:has(input:focus-visible) {
+    outline: 2px dashed var(--focus-ring);
+    outline-offset: 3px;
+}
+
+#custom-hue svg {
+    width: 14px;
+    height: 14px;
+}
+
+#hue-panel:not([hidden]) {
+    display: grid;
+    gap: 5px;
+    padding-block-start: 9px;
+}
+
+#hue-panel label {
+    padding: 0;
+    color: var(--text-muted);
+}
+
+#palette-hue {
+    --hue-gradient: linear-gradient(90deg, red, yellow, lime, cyan, blue, magenta, red);
+    width: 100%;
+    margin: 0;
+    min-height: 24px;
+    background: transparent;
+    accent-color: var(--accent);
+}
+
+#palette-hue:dir(rtl) {
+    --hue-gradient: linear-gradient(270deg, red, yellow, lime, cyan, blue, magenta, red);
+}
+
+@media (forced-colors: none) {
+    #palette-hue {
+        appearance: none;
+    }
+
+    #palette-hue::-webkit-slider-runnable-track {
+        height: 8px;
+        border-radius: 4px;
+        background: var(--hue-gradient);
+    }
+
+    #palette-hue::-webkit-slider-thumb {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        margin-block-start: -4px;
+        border: 2px solid var(--focus-ring);
+        border-radius: 50%;
+        background: var(--header-control-bg);
+    }
+}
+
+@media (forced-colors: active) {
+    .palette-grid label:has(input:checked),
+    #custom-hue[aria-pressed="true"] {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
 }
 
 #notifications {
@@ -1182,7 +2272,7 @@ a.dropdown-item {
 }
 
 #bookmark-error[hidden],
-#error-toast:not([data-visible]) {
+#error-toast[hidden] {
     display: none;
     opacity: 0;
 }
@@ -1191,21 +2281,34 @@ a.dropdown-item {
     transition: opacity var(--motion-normal) ease, display var(--motion-normal) allow-discrete;
 }
 
-#error-toast[data-visible] {
-    opacity: 1;
+#error-toast[data-kind="bookmarkMoved"] {
+    align-items: center;
+    color: var(--text);
+    background: var(--dropdown-bg);
+    box-shadow: var(--header-control-shadow);
+}
+
+#error-toast[data-kind="bookmarkMoved"] > svg,
+.error-toast span:empty {
+    display: none;
 }
 
 @starting-style {
-    #error-toast[data-visible] {
+    #error-toast:not([hidden]) {
         opacity: 0;
     }
 }
 
+.error-toast svg,
+#bookmark-error button {
+    flex: none;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    margin-block: calc((1lh - var(--icon-size)) / 2);
+}
+
 .error-toast svg {
-    flex: 0 0 15px;
-    width: 15px;
-    height: 15px;
-    margin-top: 1px;
+    --icon-size: 16px;
 }
 
 .error-toast span:not(:empty) {
@@ -1214,16 +2317,9 @@ a.dropdown-item {
 }
 
 #bookmark-error button {
-    flex: 0 0 22px;
-    min-height: 22px;
-    padding: 0;
-    border: 0;
+    --icon-size: 22px;
+    display: flex;
     border-radius: 4px;
-    color: inherit;
-    background: transparent;
-    font-size: 16px;
-    line-height: 1;
-    cursor: pointer;
     pointer-events: auto;
 }
 
@@ -1239,9 +2335,11 @@ a.dropdown-item {
     margin: 0;
     padding: 3px 7px 4px;
     overflow: clip;
-    border: 1px solid currentColor;
+    border: 1px solid color-mix(in srgb, currentColor 27%, var(--tooltip-bg));
+    border-radius: 5px;
     color: var(--tooltip-text);
     background: var(--tooltip-bg);
+    box-shadow: 0 2px 6px light-dark(#0000001e, #00000029);
     font: 12px/16px "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -1250,19 +2348,60 @@ a.dropdown-item {
 }
 
 @media (forced-colors: active) {
+
+    #options-module input[role="switch"] {
+        forced-color-adjust: none;
+        --switch-line: ButtonText;
+        --accent-hover: Highlight;
+        --preset-dialog-on-primary: HighlightText;
+        background-color: ButtonFace;
+    }
+
     :root {
         --focus-ring: Highlight;
     }
 
+    #drop-roots .drop-target {
+        outline-color: Highlight;
+    }
+
+    .group-control.group_back.drop-target {
+        forced-color-adjust: none;
+        background-color: ButtonFace;
+    }
+
+    #bookmarks-module button.bookmark-entry::after,
     .group-control:not(.group-pin)::before,
-    .search-clear::before,
-    .search-clear::after {
+    .entry-edit::before,
+    .close-icon::before,
+    .close-icon::after {
         forced-color-adjust: none;
         background-color: ButtonText;
     }
 
-    .group-control:disabled::before {
-        background-color: GrayText;
+    .drag-preview {
+        /* Use the system color pair without an automatic text backplate. */
+        forced-color-adjust: none;
+        opacity: 1;
+        color: HighlightText;
+        background: Highlight;
+    }
+
+    .nest-open .nest-drop svg {
+        forced-color-adjust: none;
+        color: HighlightText;
+        background: Highlight;
+    }
+
+    #bookmark-editor {
+        border-color: CanvasText;
+    }
+
+    .dialog-button.primary:not(:disabled) {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        color: HighlightText;
+        background-color: Highlight;
     }
 
     .search-clear:hover:not(:focus-visible) {
@@ -1270,7 +2409,7 @@ a.dropdown-item {
         outline-offset: -1px;
     }
 
-    :is(.group-control, .search-clear):active:not(:disabled) {
+    :is(.group-control, .search-clear):active {
         outline: 2px solid Highlight;
         outline-offset: -3px;
     }

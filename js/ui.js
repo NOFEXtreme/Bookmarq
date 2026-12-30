@@ -1,55 +1,5 @@
 "use strict";
 
-function i18n(key) {
-    return chrome.i18n.getMessage(key) || key;
-}
-
-function createIcon(className) {
-    const icon = document.createElement("span");
-    icon.className = `favicon ${className}`;
-    icon.setAttribute("aria-hidden", "true");
-    return icon;
-}
-
-function createFavicon(pageUrl) {
-    if (!pageUrl) return createIcon("folder-icon");
-    if (settings?.faviconDisplayed === "0") return null;
-    const url = new URL(chrome.runtime.getURL("_favicon/"));
-    url.searchParams.set("pageUrl", pageUrl);
-    url.searchParams.set("size", "16");
-    const icon = document.createElement("img");
-    icon.className = "favicon";
-    icon.alt = "";
-    icon.src = url.href;
-    return icon;
-}
-
-// Image errors reach the document only during capture.
-document.addEventListener("error", ({target}) => {
-    if (target instanceof HTMLImageElement && target.classList.contains("favicon")) {
-        target.replaceWith(createIcon("link-icon"));
-    }
-}, true);
-
-function bookmarkTitle(node) {
-    if (node.title || !node.url) return (node.title || "").trimStart();
-    return URL.parse(node.url)?.hostname.replace(/^www\./, "") || node.url;
-}
-
-function setEntryTitle(entry, title) {
-    entry.dataset.tooltip = title;
-    const label = entry.lastElementChild;
-    if (Marquee.label === label) Marquee.stop(true);
-    label.textContent = title;
-    label.classList.remove("scrolling-text");
-}
-
-function createMarquee() {
-    const label = document.createElement("span");
-    label.className = "marquee";
-    return label;
-}
-
 const Tooltip = {
     show(target, pointer) {
         if (pointer && target === this.target) {
@@ -66,13 +16,23 @@ const Tooltip = {
             if (!text || target.closest("[inert]") || !target.getClientRects().length ||
                 !target.matches(pointer ? ":hover" : ":focus-visible")) return this.hide();
             const tip = this.element;
-            tip.textContent = text;
+            tip.replaceChildren();
+            const lines = text.split("\n");
+            for (const [index, line] of lines.entries()) {
+                if (index) tip.append("\n");
+                const part = document.createElement("bdi");
+                if (line === target.dataset.tooltipAddress) part.dir = "ltr";
+                part.textContent = line;
+                tip.append(part);
+            }
             const maxWidth = Math.min(800, Math.ceil(screen.width / 2)) + 16;
             tip.style.maxWidth = `${Math.min(innerWidth, maxWidth)}px`;
             tip.showPopover();
             const {width, height} = tip.getBoundingClientRect();
             const rect = target.getBoundingClientRect();
-            const x = pointer ? pointer.clientX + 10 : rect.left + (rect.width - width) / 2;
+            const x = pointer
+                ? pointer.clientX + (inlineSign < 0 ? -width - 10 : 10)
+                : rect.left + (rect.width - width) / 2;
             const below = pointer ? pointer.clientY + 15 : rect.bottom;
             const above = (pointer ? pointer.clientY : rect.top) - height;
             tip.style.left = `${Math.max(0, Math.min(x, innerWidth - width))}px`;
@@ -82,9 +42,9 @@ const Tooltip = {
     },
 
     hide() {
-        clearTimeout(this.timer);
         const {target, element} = this;
         if (!target) return;
+        clearTimeout(this.timer);
         if (target.getAttribute("aria-describedby") === element.id) target.removeAttribute("aria-describedby");
         element.hidePopover();
         this.target = this.pointer = null;
@@ -107,8 +67,10 @@ const Tooltip = {
         document.addEventListener("focusout", ({target}) => {
             if (target === this.target) this.hide();
         });
-        for (const event of ["wheel", "scroll", "resize", "blur", "pointerdown", "keydown"]) {
-            window.addEventListener(event, () => this.hide(), {capture: true, passive: true});
+        const hide = () => this.hide();
+        window.addEventListener("blur", hide);
+        for (const event of ["wheel", "scroll", "resize", "pointerdown", "keydown"]) {
+            window.addEventListener(event, hide, {capture: true, passive: true});
         }
     }
 };
@@ -127,8 +89,9 @@ const Marquee = {
             text.append(...label.childNodes);
             label.append(text);
             label.classList.add("scrolling-text");
+            const offset = getComputedStyle(label).direction === "rtl" ? distance : -distance;
             this.motion = text.animate(
-                [{transform: "none"}, {transform: `translateX(${-distance}px)`}],
+                [{transform: "none"}, {transform: `translateX(${offset}px)`}],
                 {duration: distance * 1000 / 36, fill: "forwards"}
             );
         }, 500);
@@ -181,3 +144,70 @@ const Marquee = {
         reducedMotion.addEventListener("change", () => this.stop(true));
     }
 };
+
+function focusInView(target, block) {
+    // Register before focusin so keyboard navigation keeps the requested alignment.
+    BookmarksModule.rememberFocus(target.closest(".cont"), target, block);
+    target.focus({preventScroll: true});
+    BookmarksModule.finishFocusScroll();
+}
+
+function i18n(key) {
+    return chrome.i18n.getMessage(key) || key;
+}
+
+function isolateText(text) {
+    return "\u2068" + text + "\u2069";
+}
+
+function createIcon(className) {
+    const icon = document.createElement("span");
+    icon.className = `favicon ${className}`;
+    icon.setAttribute("aria-hidden", "true");
+    return icon;
+}
+
+function createFavicon(pageUrl) {
+    if (!pageUrl) return createIcon("folder-icon");
+    if (settings.faviconDisplayed === "0") return null;
+    const url = new URL(chrome.runtime.getURL("_favicon/"));
+    url.searchParams.set("pageUrl", pageUrl);
+    url.searchParams.set("size", "16");
+    const icon = document.createElement("img");
+    icon.className = "favicon";
+    icon.alt = "";
+    icon.src = url.href;
+    return icon;
+}
+
+function bookmarkTitle(node) {
+    if (node.title || !node.url) return (node.title || "").trimStart();
+    return URL.parse(node.url)?.hostname.replace(/^www\./, "") || node.url;
+}
+
+function setEditLabel(button, title) {
+    button.ariaLabel = chrome.i18n.getMessage("editNamedEntry", [button.dataset.tooltip, isolateText(title)]);
+}
+
+function setEntryTitle(entry, title, edit) {
+    entry.dataset.tooltip = title;
+    const label = entry.lastElementChild;
+    if (Marquee.label === label) Marquee.stop(true);
+    label.textContent = title;
+    label.classList.remove("scrolling-text");
+    if (edit) setEditLabel(edit, title);
+}
+
+function createMarquee() {
+    const label = document.createElement("span");
+    label.className = "marquee";
+    label.dir = "auto";
+    return label;
+}
+
+// Image errors reach the document only during capture.
+document.addEventListener("error", ({target}) => {
+    if (target instanceof HTMLImageElement && target.classList.contains("favicon")) {
+        target.replaceWith(createIcon("link-icon"));
+    }
+}, true);

@@ -1,0 +1,431 @@
+{
+  "appName": {
+    "message": "Bookmarq"
+  },
+  "appDescription": {
+    "message": "גישה מהירה לסימניות בכל כרטיסייה חדשה."
+  },
+  "documentLanguage": {
+    "message": "he"
+  },
+  "settingsLabel": {
+    "message": "הגדרות"
+  },
+  "allowBookmarkEditing": {
+    "message": "עריכת סימניות"
+  },
+  "appearanceLabel": {
+    "message": "מראה"
+  },
+  "themeLabel": {
+    "message": "עיצוב"
+  },
+  "themeAuto": {
+    "message": "לפי Chrome"
+  },
+  "themeLight": {
+    "message": "בהיר"
+  },
+  "themeDark": {
+    "message": "כהה"
+  },
+  "paletteLabel": {
+    "message": "צבעים"
+  },
+  "bookmarqPalette": {
+    "message": "הצבעים המקוריים של Bookmarq"
+  },
+  "paletteChromeDefault": {
+    "message": "צבע ברירת המחדל"
+  },
+  "paletteChromeGreyDefault": {
+    "message": "הצבע האפור בברירת המחדל"
+  },
+  "paletteBlue": {
+    "message": "כחול"
+  },
+  "paletteCoolGrey": {
+    "message": "אפור קריר"
+  },
+  "paletteGrey": {
+    "message": "אפור"
+  },
+  "paletteAqua": {
+    "message": "טורקיז"
+  },
+  "paletteGreen": {
+    "message": "ירוק"
+  },
+  "paletteViridian": {
+    "message": "וירידיאן"
+  },
+  "paletteCitron": {
+    "message": "אתרוג"
+  },
+  "paletteOrange": {
+    "message": "כתום"
+  },
+  "paletteApricot": {
+    "message": "משמש"
+  },
+  "paletteRose": {
+    "message": "ורוד"
+  },
+  "palettePink": {
+    "message": "ורוד"
+  },
+  "paletteFuchsia": {
+    "message": "פוקסיה"
+  },
+  "paletteViolet": {
+    "message": "סגול סיגלית"
+  },
+  "customColor": {
+    "message": "צבע מותאם אישית"
+  },
+  "customHue": {
+    "message": "גוון מותאם אישית"
+  },
+  "bookmarksSearchEnabledLabel": {
+    "message": "חיפוש בסימניות"
+  },
+  "faviconDisplayedLabel": {
+    "message": "סמלי אתרים"
+  },
+  "openBookmarksLabel": {
+    "message": "פתיחת סימניות"
+  },
+  "currentTabLabel": {
+    "message": "בכרטיסייה הזו"
+  },
+  "newTabLabel": {
+    "message": "בכרטיסייה חדשה"
+  },
+  "cardActionsLabel": {
+    "message": "פעולות בכרטיס"
+  },
+  "enablePinningLabel": {
+    "message": "הצמדת כרטיסים"
+  },
+  "showTabGroupButton": {
+    "message": "פתיחה בקבוצת כרטיסיות"
+  },
+  "showOpenLinksButton": {
+    "message": "פתיחת כל הקישורים"
+  },
+  "sectionsLabel": {
+    "message": "מקטעי סימניות"
+  },
+  "bmBarTitle": {
+    "message": "סרגל סימניות"
+  },
+  "obmTitle": {
+    "message": "סימניות אחרות"
+  },
+  "mobileBookmarksLabel": {
+    "message": "סימניות לנייד"
+  },
+  "storageLocal": {
+    "message": "במכשיר הזה"
+  },
+  "moveSectionLabel": {
+    "message": "העברת $SECTION$ בגרירה או באמצעות חץ למעלה או למטה",
+    "placeholders": {
+      "section": {
+        "content": "$1"
+      }
+    }
+  },
+  "modeSingle": {
+    "message": "כרטיס אחד"
+  },
+  "modeSeparate": {
+    "message": "כרטיס נפרד לכל תיקייה"
+  },
+  "modeHide": {
+    "message": "הסתרה"
+  },
+  "settingsReadFailed": {
+    "message": "לא ניתן לקרוא חלק מההגדרות"
+  },
+  "settingsSaveFailed": {
+    "message": "לא ניתן לשמור את ההגדרה"
+  },
+  "bookmarkSearchPlaceholder": {
+    "message": "חיפוש סימניות"
+  },
+  "clearSearchLabel": {
+    "message": "ניקוי חיפוש"
+  },
+  "search_suggestions_no_result": {
+    "message": "אין תוצאות"
+  },
+  "showInFolder": {
+    "message": "הצגה בתיקייה"
+  },
+  "searchFailed": {
+    "message": "לא ניתן להשלים את החיפוש"
+  },
+  "bookmarkLoadError": {
+    "message": "לא ניתן לטעון את הסימניות"
+  },
+  "cachedBookmarksLabel": {
+    "message": "מוצגות הסימניות מהטעינה האחרונה."
+  },
+  "dismissNoticeLabel": {
+    "message": "סגירת ההודעה"
+  },
+  "backLabel": {
+    "message": "חזרה"
+  },
+  "pinLabel": {
+    "message": "הצמדה לראש הדף"
+  },
+  "unpinLabel": {
+    "message": "ביטול ההצמדה"
+  },
+  "openGroupLabel": {
+    "message": "פתיחה בקבוצת כרטיסיות חדשה"
+  },
+  "openFolderLinksLabel": {
+    "message": "פתיחת כל קישורי האינטרנט"
+  },
+  "openFolderLinksHelp": {
+    "message": "פתיחת כל קישורי האינטרנט בתיקייה בכרטיסיות חדשות, בלי לפתוח קישורים מתיקיות משנה."
+  },
+  "openLinksConfirm": {
+    "message": "לפתוח $COUNT$ קישורי אינטרנט בכרטיסיות חדשות?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "openLinkFailed": {
+    "message": "לא ניתן לפתוח את הקישור"
+  },
+  "folderLinksFailed": {
+    "message": "לא ניתן לפתוח את הקישורים שבתיקייה"
+  },
+  "folderLinksPartial": {
+    "message": "חלק מהקישורים לא נפתחו"
+  },
+  "tabGroupFailed": {
+    "message": "לא ניתן ליצור קבוצת כרטיסיות"
+  },
+  "tabGroupNameFailed": {
+    "message": "לא ניתן לתת שם לקבוצת הכרטיסיות"
+  },
+  "activateTabFailed": {
+    "message": "לא ניתן לעבור לכרטיסייה החדשה"
+  },
+  "folderMenu": {
+    "message": "הוספת סימנייה או תיקייה"
+  },
+  "addNewFolder": {
+    "message": "הוספת תיקייה חדשה"
+  },
+  "addNewBookmark": {
+    "message": "הוספת סימנייה חדשה"
+  },
+  "newFolder": {
+    "message": "תיקייה חדשה"
+  },
+  "addFolder": {
+    "message": "הוספת תיקייה"
+  },
+  "addBookmark": {
+    "message": "הוספת סימנייה"
+  },
+  "renameFolder": {
+    "message": "שינוי שם התיקייה"
+  },
+  "renameFolderTitle": {
+    "message": "שינוי שם התיקייה"
+  },
+  "editBookmark": {
+    "message": "עריכת סימנייה"
+  },
+  "editNamedEntry": {
+    "message": "$ACTION$ — $NAME$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarkLocation": {
+    "message": "תיקייה"
+  },
+  "boardFolders": {
+    "message": "תיקיות בלוח"
+  },
+  "chooseSection": {
+    "message": "בחירת מקטע"
+  },
+  "bookmarkName": {
+    "message": "שם"
+  },
+  "bookmarkAddress": {
+    "message": "כתובת אתר"
+  },
+  "invalidBookmarkUrl": {
+    "message": "כתובת אתר לא חוקית"
+  },
+  "cancelEdit": {
+    "message": "ביטול"
+  },
+  "saveEdit": {
+    "message": "שמירה"
+  },
+  "bookmarkChanged": {
+    "message": "הסימניות השתנו. כדאי לנסות שוב."
+  },
+  "bookmarkEditConflict": {
+    "message": "הסימנייה השתנתה. יש לפתוח מחדש את חלון העריכה."
+  },
+  "folderEditConflict": {
+    "message": "התיקייה השתנתה. יש לפתוח מחדש את חלון העריכה."
+  },
+  "editUnavailable": {
+    "message": "אי אפשר יותר לערוך את הפריט הזה."
+  },
+  "folderUnavailable": {
+    "message": "התיקייה כבר לא זמינה. יש לבחור תיקייה אחרת."
+  },
+  "bookmarkSaveFailed": {
+    "message": "לא ניתן לשמור את השינויים"
+  },
+  "deleteBookmark": {
+    "message": "מחיקה"
+  },
+  "deleteFolder": {
+    "message": "מחיקת התיקייה"
+  },
+  "deleteBookmarkTitle": {
+    "message": "למחוק את הסימנייה ״$NAME$״?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderTitle": {
+    "message": "למחוק את התיקייה ״$NAME$״?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderContents": {
+    "message": "המחיקה כוללת גם"
+  },
+  "deleteBookmarks_one": {
+    "message": "סימנייה אחת"
+  },
+  "deleteBookmarks_other": {
+    "message": "$COUNT$ סימניות",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_one": {
+    "message": "תיקיית משנה אחת"
+  },
+  "deleteSubfolders_other": {
+    "message": "$COUNT$ תיקיות משנה",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteTargetChanged": {
+    "message": "הסימניות השתנו. כדאי לבדוק מה יימחק."
+  },
+  "bookmarkDeleteFailed": {
+    "message": "לא ניתן למחוק את הסימנייה או את התיקייה."
+  },
+  "dropIntoFolder": {
+    "message": "לתוך התיקייה"
+  },
+  "hiddenSection": {
+    "message": "מוסתר"
+  },
+  "moveToAccountConfirm": {
+    "message": "להעביר את ״$FOLDER$״ מהמכשיר הזה לחשבון Google שלך?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "moveToLocalConfirm": {
+    "message": "להעביר את ״$FOLDER$״ מחשבון Google שלך למכשיר הזה?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarkMoved": {
+    "message": "הפריט הועבר"
+  },
+  "moveHidden": {
+    "message": "המקטע שאליו הועבר הפריט מוסתר."
+  },
+  "moveFolderFailed": {
+    "message": "לא ניתן להעביר את הפריט"
+  },
+  "folderRestored": {
+    "message": "התיקייה שוחזרה"
+  },
+  "bookmarkRestored": {
+    "message": "הסימנייה שוחזרה"
+  },
+  "bookmarkSaved": {
+    "message": "הסימנייה נשמרה"
+  },
+  "addressChanged": {
+    "message": "הכתובת של הסימנייה הזו שונתה על ידי Chrome."
+  },
+  "addressesChanged": {
+    "message": "הכתובות של הסימניות האלה שונו על ידי Chrome."
+  },
+  "previousAddress": {
+    "message": "לפני"
+  },
+  "savedAddress": {
+    "message": "אחרי"
+  },
+  "showBookmark": {
+    "message": "הצגת הסימנייה"
+  },
+  "addressOK": {
+    "message": "אישור"
+  },
+  "bookmarkHistoryChanged": {
+    "message": "לא ניתן לבטל את הפעולה או לבצע אותה מחדש כי הסימניות השתנו."
+  },
+  "bookmarkHistoryFailed": {
+    "message": "לא ניתן לבטל את הפעולה או לבצע אותה מחדש."
+  },
+  "bookmarkHistoryStoreFailed": {
+    "message": "השינוי נשמר. לא ניתן לשמור את היסטוריית השינויים."
+  },
+  "bookmarkHistoryTooLarge": {
+    "message": "השינוי גדול מדי לשמירה בהיסטוריית הביטול."
+  },
+  "bookmarkHistoryEditing": {
+    "message": "צריך להפעיל את עריכת הסימניות כדי לבטל את הפעולה או לבצע אותה מחדש."
+  },
+  "bookmarkHistoryPartial": {
+    "message": "רק חלק מהסימניות שוחזרו. כדאי לבדוק את התיקייה."
+  }
+}

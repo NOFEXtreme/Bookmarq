@@ -2,59 +2,20 @@
   "appName": {
     "message": "Bookmarq"
   },
-  "documentLanguage": {
-    "message": "uk"
-  },
   "appDescription": {
     "message": "Швидкий доступ до закладок на новій вкладці."
   },
-  "bmBarTitle": {
-    "message": "Панель закладок"
-  },
-  "currentTabLabel": {
-    "message": "Відкривати посилання в цій вкладці"
-  },
-  "faviconDisplayedLabel": {
-    "message": "Показувати значки сайтів"
-  },
-  "enablePinningLabel": {
-    "message": "Увімкнути закріплення"
-  },
-  "showSplitViewButton": {
-    "message": "Показувати кнопку паралельного перегляду"
-  },
-  "showTabGroupButton": {
-    "message": "Показувати кнопку групи вкладок"
-  },
-  "showOpenLinksButton": {
-    "message": "Показувати кнопку відкриття посилань"
-  },
-  "newTabLabel": {
-    "message": "Відкривати посилання в новій вкладці"
-  },
-  "obmTitle": {
-    "message": "Інші закладки"
-  },
-  "openFolderLinksLabel": {
-    "message": "Відкрити всі вебпосилання"
-  },
-  "openFolderLinksHelp": {
-    "message": "Відкриває всі вебпосилання з цієї папки в нових вкладках (без посилань із підпапок)."
+  "documentLanguage": {
+    "message": "uk"
   },
   "settingsLabel": {
     "message": "Налаштування"
   },
+  "allowBookmarkEditing": {
+    "message": "Редагування закладок"
+  },
   "appearanceLabel": {
-    "message": "Вигляд"
-  },
-  "cardActionsLabel": {
-    "message": "Дії з картками"
-  },
-  "sectionsLabel": {
-    "message": "Розділи закладок"
-  },
-  "openBookmarksLabel": {
-    "message": "Відкриття закладок"
+    "message": "Стиль і тема"
   },
   "themeLabel": {
     "message": "Тема"
@@ -68,43 +29,104 @@
   "themeDark": {
     "message": "Темна"
   },
-  "backLabel": {
-    "message": "Назад"
+  "paletteLabel": {
+    "message": "Кольори"
   },
-  "bookmarkLoadError": {
-    "message": "Не вдалося завантажити закладки"
+  "bookmarqPalette": {
+    "message": "Початкові кольори Bookmarq"
   },
-  "cachedBookmarksLabel": {
-    "message": "Показано закладки, завантажені минулого разу."
+  "paletteChromeDefault": {
+    "message": "Колір за умовчанням"
   },
-  "dismissNoticeLabel": {
-    "message": "Закрити сповіщення"
+  "paletteChromeGreyDefault": {
+    "message": "Сірий колір за умовчанням"
   },
-  "bookmarkSearchPlaceholder": {
-    "message": "Пошук у закладках"
+  "paletteBlue": {
+    "message": "Синій"
+  },
+  "paletteCoolGrey": {
+    "message": "Холодний сірий"
+  },
+  "paletteGrey": {
+    "message": "Сірий"
+  },
+  "paletteAqua": {
+    "message": "Аквамарин"
+  },
+  "paletteGreen": {
+    "message": "Зелений"
+  },
+  "paletteViridian": {
+    "message": "Смарагдово-зелений"
+  },
+  "paletteCitron": {
+    "message": "Цитрон"
+  },
+  "paletteOrange": {
+    "message": "Оранжевий"
+  },
+  "paletteApricot": {
+    "message": "Абрикос"
+  },
+  "paletteRose": {
+    "message": "Рожевий"
+  },
+  "palettePink": {
+    "message": "Рожевий"
+  },
+  "paletteFuchsia": {
+    "message": "Фуксія"
+  },
+  "paletteViolet": {
+    "message": "Фіолетовий"
+  },
+  "customColor": {
+    "message": "Спеціальний колір"
+  },
+  "customHue": {
+    "message": "Власний відтінок"
   },
   "bookmarksSearchEnabledLabel": {
-    "message": "Показувати пошук у закладках"
+    "message": "Пошук у закладках"
   },
-  "search_suggestions_no_result": {
-    "message": "Нічого не знайдено"
+  "faviconDisplayedLabel": {
+    "message": "Значки сайтів"
   },
-  "clearSearchLabel": {
-    "message": "Очистити пошук"
+  "openBookmarksLabel": {
+    "message": "Відкриття закладок"
+  },
+  "currentTabLabel": {
+    "message": "У цій вкладці"
+  },
+  "newTabLabel": {
+    "message": "У новій вкладці"
+  },
+  "cardActionsLabel": {
+    "message": "Дії з картками"
+  },
+  "enablePinningLabel": {
+    "message": "Закріплення карток"
+  },
+  "showTabGroupButton": {
+    "message": "Відкрити в групі вкладок"
+  },
+  "showOpenLinksButton": {
+    "message": "Відкрити всі посилання"
+  },
+  "sectionsLabel": {
+    "message": "Розділи закладок"
+  },
+  "bmBarTitle": {
+    "message": "Панель закладок"
+  },
+  "obmTitle": {
+    "message": "Інші закладки"
+  },
+  "mobileBookmarksLabel": {
+    "message": "Закладки на мобільному"
   },
   "storageLocal": {
     "message": "Локально"
-  },
-  "openLinksConfirm": {
-    "message": "Відкрити вебпосилання в нових вкладках ($COUNT$)?",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "mobileBookmarksLabel": {
-    "message": "Мобільні закладки"
   },
   "moveSectionLabel": {
     "message": "Перемістити розділ «$SECTION$» (перетягнути або натиснути ↑/↓)",
@@ -123,35 +145,64 @@
   "modeHide": {
     "message": "Сховати"
   },
-  "pinLabel": {
-    "message": "Закріпити вгорі"
+  "settingsReadFailed": {
+    "message": "Не вдалося прочитати деякі налаштування"
   },
-  "openGroupLabel": {
-    "message": "Відкрити в групі вкладок"
+  "settingsSaveFailed": {
+    "message": "Не вдалося зберегти налаштування"
   },
-  "openSplitLabel": {
-    "message": "Відкрити в паралельному перегляді"
+  "bookmarkSearchPlaceholder": {
+    "message": "Пошук закладок"
   },
-  "cancelSplitLabel": {
-    "message": "Скасувати вибір"
+  "clearSearchLabel": {
+    "message": "Очистити поле пошуку"
   },
-  "splitLeft": {
-    "message": "Ліворуч"
+  "search_suggestions_no_result": {
+    "message": "Не знайдено жодного результату"
   },
-  "splitRight": {
-    "message": "Праворуч"
-  },
-  "confirmSplitLabel": {
-    "message": "Відкрити вибрані посилання в паралельному перегляді"
-  },
-  "moveFolderFailed": {
-    "message": "Не вдалося перемістити папку"
-  },
-  "openLinkFailed": {
-    "message": "Не вдалося відкрити посилання"
+  "showInFolder": {
+    "message": "Показати в папці"
   },
   "searchFailed": {
     "message": "Не вдалося виконати пошук"
+  },
+  "bookmarkLoadError": {
+    "message": "Не вдалося завантажити закладки"
+  },
+  "cachedBookmarksLabel": {
+    "message": "Показано закладки, завантажені минулого разу."
+  },
+  "dismissNoticeLabel": {
+    "message": "Закрити сповіщення"
+  },
+  "backLabel": {
+    "message": "Назад"
+  },
+  "pinLabel": {
+    "message": "Закріпити вгорі"
+  },
+  "unpinLabel": {
+    "message": "Відкріпити"
+  },
+  "openGroupLabel": {
+    "message": "Відкрити в новій групі вкладок"
+  },
+  "openFolderLinksLabel": {
+    "message": "Відкрити всі вебпосилання"
+  },
+  "openFolderLinksHelp": {
+    "message": "Відкриває всі вебпосилання з цієї папки в нових вкладках (без посилань із підпапок)."
+  },
+  "openLinksConfirm": {
+    "message": "Відкрити вебпосилання в нових вкладках ($COUNT$)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "openLinkFailed": {
+    "message": "Не вдалося відкрити посилання"
   },
   "folderLinksFailed": {
     "message": "Не вдалося відкрити посилання з папки"
@@ -165,23 +216,176 @@
   "tabGroupNameFailed": {
     "message": "Не вдалося задати назву групи вкладок"
   },
-  "splitViewFailed": {
-    "message": "Не вдалося відкрити паралельний перегляд"
-  },
   "activateTabFailed": {
     "message": "Не вдалося перейти до нової вкладки"
   },
-  "settingsReadFailed": {
-    "message": "Не вдалося прочитати деякі налаштування"
+  "folderMenu": {
+    "message": "Додати закладку або папку"
   },
-  "settingsSaveFailed": {
-    "message": "Не вдалося зберегти налаштування"
+  "addNewFolder": {
+    "message": "Додати нову папку"
   },
-  "unpinLabel": {
-    "message": "Відкріпити"
+  "addNewBookmark": {
+    "message": "Додати нову закладку"
+  },
+  "newFolder": {
+    "message": "Нова папка"
+  },
+  "addFolder": {
+    "message": "Додати папку"
+  },
+  "addBookmark": {
+    "message": "Додати закладку"
+  },
+  "renameFolder": {
+    "message": "Перейменувати папку"
+  },
+  "renameFolderTitle": {
+    "message": "Перейменувати папку"
+  },
+  "editBookmark": {
+    "message": "Редагувати закладку"
+  },
+  "editNamedEntry": {
+    "message": "$ACTION$ — $NAME$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarkLocation": {
+    "message": "Папка"
+  },
+  "boardFolders": {
+    "message": "Папки на дошці"
+  },
+  "chooseSection": {
+    "message": "Виберіть розділ"
+  },
+  "bookmarkName": {
+    "message": "Назва"
+  },
+  "bookmarkAddress": {
+    "message": "URL-адреса"
+  },
+  "invalidBookmarkUrl": {
+    "message": "Недійсна URL-адреса"
+  },
+  "cancelEdit": {
+    "message": "Скасувати"
+  },
+  "saveEdit": {
+    "message": "Зберегти"
+  },
+  "bookmarkChanged": {
+    "message": "Закладки змінилися. Повторіть спробу."
+  },
+  "bookmarkEditConflict": {
+    "message": "Закладка змінилася. Відкрийте редактор знову."
+  },
+  "folderEditConflict": {
+    "message": "Папка змінилася. Відкрийте редактор знову."
+  },
+  "editUnavailable": {
+    "message": "Цей елемент більше не можна редагувати."
+  },
+  "folderUnavailable": {
+    "message": "Ця папка більше недоступна. Виберіть іншу."
+  },
+  "bookmarkSaveFailed": {
+    "message": "Не вдалося зберегти зміни"
+  },
+  "deleteBookmark": {
+    "message": "Видалити"
+  },
+  "deleteFolder": {
+    "message": "Видалити папку"
+  },
+  "deleteBookmarkTitle": {
+    "message": "Видалити закладку «$NAME$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderTitle": {
+    "message": "Видалити папку «$NAME$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderContents": {
+    "message": "Разом із папкою ви видалите"
+  },
+  "deleteBookmarks_one": {
+    "message": "$COUNT$ закладку",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteBookmarks_few": {
+    "message": "$COUNT$ закладки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteBookmarks_many": {
+    "message": "$COUNT$ закладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_one": {
+    "message": "$COUNT$ вкладену папку",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_few": {
+    "message": "$COUNT$ вкладені папки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_many": {
+    "message": "$COUNT$ вкладених папок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteTargetChanged": {
+    "message": "Закладки змінилися. Перевірте, що буде видалено."
+  },
+  "bookmarkDeleteFailed": {
+    "message": "Не вдалося видалити закладку або папку."
+  },
+  "dropIntoFolder": {
+    "message": "У папку"
+  },
+  "hiddenSection": {
+    "message": "приховано"
   },
   "moveToAccountConfirm": {
-    "message": "Перемістити папку «$FOLDER$» із цього пристрою в обліковий запис Google?",
+    "message": "Перемістити «$FOLDER$» із цього пристрою в обліковий запис Google?",
     "placeholders": {
       "folder": {
         "content": "$1"
@@ -189,11 +393,65 @@
     }
   },
   "moveToLocalConfirm": {
-    "message": "Перемістити папку «$FOLDER$» з облікового запису Google на цей пристрій?",
+    "message": "Перемістити «$FOLDER$» з облікового запису Google на цей пристрій?",
     "placeholders": {
       "folder": {
         "content": "$1"
       }
     }
+  },
+  "bookmarkMoved": {
+    "message": "Переміщено"
+  },
+  "moveHidden": {
+    "message": "Цільовий розділ приховано."
+  },
+  "moveFolderFailed": {
+    "message": "Не вдалося перемістити елемент"
+  },
+  "folderRestored": {
+    "message": "Папку відновлено"
+  },
+  "bookmarkRestored": {
+    "message": "Закладку відновлено"
+  },
+  "bookmarkSaved": {
+    "message": "Закладку збережено"
+  },
+  "addressChanged": {
+    "message": "Chrome змінив адресу цієї закладки."
+  },
+  "addressesChanged": {
+    "message": "Chrome змінив адреси цих закладок."
+  },
+  "previousAddress": {
+    "message": "Було"
+  },
+  "savedAddress": {
+    "message": "Стало"
+  },
+  "showBookmark": {
+    "message": "Показати закладку"
+  },
+  "addressOK": {
+    "message": "OK"
+  },
+  "bookmarkHistoryChanged": {
+    "message": "Закладки змінилися. Не вдалося скасувати або повторити дію."
+  },
+  "bookmarkHistoryFailed": {
+    "message": "Не вдалося скасувати або повторити дію."
+  },
+  "bookmarkHistoryStoreFailed": {
+    "message": "Зміну збережено. Не вдалося зберегти історію скасування."
+  },
+  "bookmarkHistoryTooLarge": {
+    "message": "Ця зміна завелика для історії скасування."
+  },
+  "bookmarkHistoryEditing": {
+    "message": "Щоб скасувати або повторити дію, увімкніть редагування закладок."
+  },
+  "bookmarkHistoryPartial": {
+    "message": "Закладки відновлено не повністю. Перевірте папку."
   }
 }

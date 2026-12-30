@@ -4,7 +4,7 @@ Bookmarq works locally in Chrome without advertising, analytics or tracking. It 
 
 ## Data use
 
-Bookmarq accesses your bookmarks to display, search and organize them. Folders can be moved or reordered at your request. Moving folders between local and account bookmark storage requires confirmation. Bookmarq does not create or delete bookmarks.
+Bookmarq accesses your bookmarks to display, search and organize them. You can create, edit, move, reorder and delete bookmarks and folders. Moving between local and account bookmark storage requires confirmation.
 
 Chrome provides website icons and opens the links you select. New tab groups are named after their bookmark folders. Bookmark and tab group synchronization is managed by Chrome according to your browser settings.
 
@@ -16,7 +16,9 @@ Bookmark data and search queries are processed in memory. Bookmarq does not keep
 
 Preferences and bookmark identifiers used for section settings and pinned cards are stored locally in your Chrome profile.
 
-You can reset your preferences by clearing Bookmarq's local storage in Chrome DevTools. Removing the extension does not delete your bookmarks or undo previous folder moves.
+Changes made in Bookmarq are kept in memory for undo and redo. This history can include bookmark titles, URLs and the contents of deleted folders. It is cleared when Chrome or the extension restarts.
+
+You can reset your preferences by clearing Bookmarq's local extension storage in Chrome DevTools. Removing the extension does not delete your bookmarks or undo changes already saved in Chrome.
 
 ## Limited Use and contact
 

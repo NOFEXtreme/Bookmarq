@@ -1,15 +1,5 @@
 "use strict";
 
-function appendMatch(element, text, range, address) {
-    const [start, end] = range;
-    const highlight = document.createElement("strong");
-    highlight.textContent = text.slice(start, end);
-    const scheme = address ? text.match(/^[a-z][a-z\d+.-]*:\/\//i)?.[0].length || 0 : 0;
-    let prefix = text.slice(scheme <= start ? scheme : 0, start);
-    if (address && prefix.length > 12) prefix = `…${prefix.slice(-8).replace(/^[\uDC00-\uDFFF]/, "")}`;
-    element.append(prefix, highlight, text.slice(end));
-}
-
 const SearchModule = {
     query: "",
 
@@ -18,20 +8,30 @@ const SearchModule = {
         this.button = this.element.querySelector(".search-toggle");
         this.input = document.getElementById("searchInput");
         this.list = document.getElementById("searchSuggestions");
+        this.folderButton = document.getElementById("search-folder-template").content.firstElementChild;
         this.bindEvents();
-        this.setEnabled(settings?.useBookmarksSearch !== "false");
+        this.setEnabled(settings.useBookmarksSearch !== "false");
     },
 
     setEnabled(enabled) {
         if (this.element.hidden === !enabled) return;
+        const focused = this.element.contains(document.activeElement);
         this.element.hidden = !enabled;
-        if (!enabled) this.close(false, true);
+        if (!enabled) {
+            this.close(false, true);
+            if (focused) document.getElementById("options_button").focus({preventScroll: true});
+        }
+    },
+
+    isOpen() {
+        return this.element.hasAttribute("data-open");
     },
 
     open() {
         if (this.element.hidden) return false;
         OptionsModule.close();
-        this.element.setAttribute("data-open", "");
+        this.element.dataset.open = this.input.value.trim() ? "filled" : "";
+        document.addEventListener("mousedown", this.closeOutside);
         this.button.setAttribute("aria-expanded", "true");
         this.input.focus({preventScroll: true});
         return true;
@@ -41,9 +41,10 @@ const SearchModule = {
         if (!clear && !this.isOpen()) return;
         if (clear) this.input.value = "";
         this.element.removeAttribute("data-open");
+        document.removeEventListener("mousedown", this.closeOutside);
         this.button.setAttribute("aria-expanded", "false");
         this.hide(clear);
-        this.input.blur();
+        this.element.querySelector(":focus")?.blur();
         if (focus) this.button.focus({preventScroll: true});
     },
 
@@ -54,6 +55,7 @@ const SearchModule = {
         if (query === this.query) return;
         this.invalidate();
         this.query = query;
+        if (this.results?.query === query) return this.render();
         const timer = this.timer = setTimeout(async () => {
             const revision = bookmarkRevision;
             const current = () => this.timer === timer && this.isOpen() &&
@@ -64,7 +66,9 @@ const SearchModule = {
                 const results = await searchBookmarks(BookmarksModule.tree, query, current);
                 if (!results || !current()) return;
                 this.bookmarkVersion = revision;
-                this.render(query, results);
+                this.results = {query, items: results};
+                this.render();
+                this.list.scrollTop = 0;
             } catch (error) {
                 if (current()) {
                     this.hide(true);
@@ -75,13 +79,16 @@ const SearchModule = {
     },
 
     invalidate() {
+        if (this.isOpen() && this.list.contains(document.activeElement)) this.input.focus({preventScroll: true});
         clearTimeout(this.timer);
         this.timer = 0;
+        // A closed search can reuse its ten matches until Chrome changes the bookmark tree.
+        if (this.bookmarkVersion !== bookmarkRevision) this.results = null;
         this.query = "";
         if (!this.list.dataset.query) return;
         delete this.list.dataset.query;
         this.setActive(null);
-        for (const link of this.list.getElementsByTagName("a")) link.inert = true;
+        for (const item of this.list.children) item.inert = true;
         if (this.list.contains(Tooltip.target)) Tooltip.hide();
         if (this.list.contains(Marquee.label)) Marquee.stop(true);
     },
@@ -93,6 +100,15 @@ const SearchModule = {
         this.schedule(this.input.value, 0);
     },
 
+    hasCurrentResults() {
+        return this.isOpen() && this.bookmarkVersion === bookmarkRevision &&
+            this.input.getAttribute("aria-expanded") === "true" && this.list.dataset.query === this.input.value.trim();
+    },
+
+    refreshLocations() {
+        if (this.hasCurrentResults()) this.render();
+    },
+
     setActive(item) {
         this.list.querySelector('[aria-selected="true"]')?.setAttribute("aria-selected", "false");
         if (item) {
@@ -102,7 +118,7 @@ const SearchModule = {
     },
 
     move(step) {
-        const items = [...this.list.querySelectorAll("[role=option]")];
+        const items = [...this.list.getElementsByTagName("a")];
         const index = items.findIndex(item => item.ariaSelected === "true");
         const next = items[index < 0 ? (step > 0 ? 0 : items.length - 1) : index + step];
         this.setActive(next);
@@ -112,31 +128,50 @@ const SearchModule = {
             if (row.top < list.top) this.list.scrollTop += row.top - list.top;
             else if (row.bottom > list.bottom) this.list.scrollTop += row.bottom - list.bottom;
         }
-        this.keyboardScroll = this.list.scrollTop;
         Marquee.stop();
         Marquee.show(next);
     },
 
-    hasCurrentResults() {
-        return this.isOpen() && this.bookmarkVersion === bookmarkRevision &&
-            this.input.getAttribute("aria-expanded") === "true" && this.list.dataset.query === this.input.value.trim();
+    addLocation(item, link, node, label) {
+        const {path, branch} = folderLocation(BookmarkChanges.node(node.parentId));
+        const lines = document.createElement("span");
+        lines.className = "search-label";
+        const trail = document.createElement("small");
+        trail.className = "search-path";
+        // Clip the start of long paths while preserving the reading order of mixed titles.
+        trail.dir = page.dir === "rtl" ? "ltr" : "rtl";
+        const text = document.createElement("bdi");
+        text.dir = page.dir;
+        text.textContent = path;
+        trail.append(text);
+        lines.append(label, trail);
+        link.append(lines);
+        link.dataset.tooltip += "\n" + path;
+        if (link.ariaLabel) link.ariaLabel += ", " + path;
+        if (!branch.length) return;
+        const button = this.folderButton.cloneNode(true);
+        button.dataset.nodeId = node.id;
+        button.dataset.tooltip = i18n("showInFolder") + "\n" + path;
+        button.setAttribute("aria-label", button.dataset.tooltip);
+        item.append(button);
     },
 
-    isOpen() {
-        return this.element.hasAttribute("data-open");
-    },
-
-    render(query, results) {
+    render() {
+        if (this.list.contains(document.activeElement)) this.input.focus({preventScroll: true});
         if (this.list.contains(Tooltip.target)) Tooltip.hide();
         if (this.list.contains(Marquee.label)) Marquee.stop(true);
+        const {query, items} = this.results;
+        const editing = bookmarkEditingEnabled();
+        this.input.setAttribute("aria-haspopup", editing ? "grid" : "listbox");
+        this.list.setAttribute("role", editing ? "grid" : "listbox");
         const fragment = document.createDocumentFragment();
-        for (const {node, text, range, address} of results) {
+        for (const {node, text, range, address} of items) {
             const item = document.createElement("li");
-            item.setAttribute("role", "presentation");
+            item.setAttribute("role", editing ? "row" : "presentation");
             const link = document.createElement("a");
             link.id = `search-result-${fragment.childElementCount}`;
             link.tabIndex = -1;
-            link.setAttribute("role", "option");
+            link.setAttribute("role", editing ? "gridcell" : "option");
             link.setAttribute("aria-selected", "false");
             link.className = "dropdown-item";
             link.href = node.url;
@@ -145,20 +180,21 @@ const SearchModule = {
             const icon = createFavicon(node.url);
             if (icon) link.append(icon);
             const title = createMarquee();
+            let label = title;
             if (address) {
                 title.textContent = name;
+                link.dataset.tooltipAddress = node.url;
                 const url = document.createElement("small");
+                url.dir = "ltr";
                 appendMatch(url, text, range, true);
-                const label = document.createElement("span");
+                label = document.createElement("span");
                 label.className = "search-address-label";
                 label.append(title, url);
                 link.setAttribute("aria-label", `${name}, ${text}`);
-                link.append(label);
-            } else {
-                appendMatch(title, text, range, false);
-                link.append(title);
-            }
+            } else appendMatch(title, text, range, false);
             item.append(link);
+            if (editing) this.addLocation(item, link, node, label);
+            else link.append(label);
             fragment.append(item);
         }
         if (!fragment.childElementCount) {
@@ -170,8 +206,6 @@ const SearchModule = {
         }
         this.input.removeAttribute("aria-activedescendant");
         this.list.replaceChildren(fragment);
-        this.list.scrollTop = 0;
-        this.keyboardScroll = null;
         this.list.dataset.query = query;
         this.list.inert = false;
         this.input.setAttribute("aria-expanded", "true");
@@ -182,7 +216,10 @@ const SearchModule = {
         clearSearchCache();
         this.list.inert = true;
         this.input.setAttribute("aria-expanded", "false");
-        if (clear) this.list.replaceChildren();
+        if (clear) {
+            this.results = null;
+            this.list.replaceChildren();
+        }
     },
 
     bindEvents() {
@@ -194,6 +231,9 @@ const SearchModule = {
             if (event.key === "Escape" && !event.isComposing && this.isOpen()) {
                 this.close(true);
                 event.preventDefault();
+            } else if (event.key === "Tab" && event.shiftKey && this.list.contains(event.target)) {
+                event.preventDefault();
+                this.input.focus({preventScroll: true});
             }
         });
         this.input.addEventListener("focus", () => {
@@ -214,6 +254,11 @@ const SearchModule = {
             if (["ArrowDown", "ArrowUp"].includes(event.key)) {
                 event.preventDefault();
                 this.move(event.key === "ArrowDown" ? 1 : -1);
+            } else if (event.key === "Tab" && !event.shiftKey) {
+                const button = this.list.querySelector('[aria-selected="true"] + .search-folder');
+                if (!button) return;
+                event.preventDefault();
+                button.focus();
             } else if (event.key === "Enter") {
                 const link = this.list.querySelector('[aria-selected="true"]');
                 if (!link) return;
@@ -223,20 +268,17 @@ const SearchModule = {
                 if (disposition !== "background") this.close();
             }
         });
-        const hover = event => {
-            // A keyboard scroll can fire mouseover under a stationary pointer.
-            if (event.type === "mouseover" && this.keyboardScroll === this.list.scrollTop) return;
-            this.keyboardScroll = null;
-            const item = event.target.closest("[role=option]");
-            if (item?.ariaSelected === "false" && this.hasCurrentResults()) this.setActive(item);
-        };
-        this.list.addEventListener("mouseover", hover);
-        this.list.addEventListener("mousemove", hover);
         this.list.addEventListener("mousedown", event => {
             if (event.target.closest("li")) event.preventDefault();
         });
         for (const name of ["click", "auxclick"]) {
             this.list.addEventListener(name, event => {
+                const button = event.target.closest(".search-folder");
+                if (button && name === "click" && this.hasCurrentResults() && bookmarkEditingEnabled()) {
+                    this.close();
+                    BookmarksModule.showBookmark(button.dataset.nodeId);
+                    return;
+                }
                 const link = event.target.closest("a");
                 if (!link || event.button !== (name === "click" ? 0 : 1)) return;
                 if (!this.hasCurrentResults()) {
@@ -246,13 +288,24 @@ const SearchModule = {
                 const disposition = followLink(event, link);
                 if (name === "click" && disposition !== "background") this.close();
             });
-            this.element.addEventListener(name, event => event.stopPropagation());
         }
-        this.element.addEventListener("mousedown", event => event.stopPropagation());
+        this.closeOutside = ({target}) => {
+            if (!this.element.contains(target)) this.close();
+        };
         this.element.addEventListener("focusout", event => {
+            if (!event.relatedTarget && !document.hasFocus() && this.input.value.trim()) return;
             if (!this.element.contains(event.relatedTarget)) this.close();
-            else if (event.target === this.input) this.hide();
+            else if (event.target === this.input && !this.list.contains(event.relatedTarget)) this.hide();
         });
-        document.addEventListener("mousedown", () => this.close());
     }
 };
+
+function appendMatch(element, text, range, address) {
+    const [start, end] = range;
+    const highlight = document.createElement("strong");
+    highlight.textContent = text.slice(start, end);
+    const scheme = address ? text.match(/^[a-z][a-z\d+.-]*:\/\//i)?.[0].length || 0 : 0;
+    let prefix = text.slice(scheme <= start ? scheme : 0, start);
+    if (address && prefix.length > 12) prefix = `…${prefix.slice(-8).replace(/^[\uDC00-\uDFFF]/, "")}`;
+    element.append(prefix, highlight, text.slice(end));
+}

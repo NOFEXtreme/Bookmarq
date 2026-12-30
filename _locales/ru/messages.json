@@ -2,59 +2,20 @@
   "appName": {
     "message": "Bookmarq"
   },
-  "documentLanguage": {
-    "message": "ru"
-  },
   "appDescription": {
     "message": "Быстрый доступ к закладкам на новой вкладке."
   },
-  "bmBarTitle": {
-    "message": "Панель закладок"
-  },
-  "currentTabLabel": {
-    "message": "Открывать ссылки в этой вкладке"
-  },
-  "faviconDisplayedLabel": {
-    "message": "Показывать значки сайтов"
-  },
-  "enablePinningLabel": {
-    "message": "Включить закрепление"
-  },
-  "showSplitViewButton": {
-    "message": "Показывать кнопку параллельного просмотра"
-  },
-  "showTabGroupButton": {
-    "message": "Показывать кнопку группы вкладок"
-  },
-  "showOpenLinksButton": {
-    "message": "Показывать кнопку открытия ссылок"
-  },
-  "newTabLabel": {
-    "message": "Открывать ссылки в новой вкладке"
-  },
-  "obmTitle": {
-    "message": "Другие закладки"
-  },
-  "openFolderLinksLabel": {
-    "message": "Открыть все веб-ссылки"
-  },
-  "openFolderLinksHelp": {
-    "message": "Открывает все веб-ссылки из этой папки в новых вкладках (без ссылок из подпапок)."
+  "documentLanguage": {
+    "message": "ru"
   },
   "settingsLabel": {
     "message": "Настройки"
   },
+  "allowBookmarkEditing": {
+    "message": "Редактирование закладок"
+  },
   "appearanceLabel": {
     "message": "Внешний вид"
-  },
-  "cardActionsLabel": {
-    "message": "Действия с карточками"
-  },
-  "sectionsLabel": {
-    "message": "Разделы закладок"
-  },
-  "openBookmarksLabel": {
-    "message": "Открытие закладок"
   },
   "themeLabel": {
     "message": "Тема"
@@ -68,43 +29,104 @@
   "themeDark": {
     "message": "Тёмная"
   },
-  "backLabel": {
-    "message": "Назад"
+  "paletteLabel": {
+    "message": "Цвета"
   },
-  "bookmarkLoadError": {
-    "message": "Не удалось загрузить закладки"
+  "bookmarqPalette": {
+    "message": "Исходные цвета Bookmarq"
   },
-  "cachedBookmarksLabel": {
-    "message": "Показаны закладки, загруженные в последний раз."
+  "paletteChromeDefault": {
+    "message": "Цвет по умолчанию"
   },
-  "dismissNoticeLabel": {
-    "message": "Закрыть уведомление"
+  "paletteChromeGreyDefault": {
+    "message": "Серый цвет по умолчанию"
   },
-  "bookmarkSearchPlaceholder": {
-    "message": "Поиск по закладкам"
+  "paletteBlue": {
+    "message": "Синий"
+  },
+  "paletteCoolGrey": {
+    "message": "Светло-серый"
+  },
+  "paletteGrey": {
+    "message": "Серый"
+  },
+  "paletteAqua": {
+    "message": "Аквамарин"
+  },
+  "paletteGreen": {
+    "message": "Зеленый"
+  },
+  "paletteViridian": {
+    "message": "Вер-гинье"
+  },
+  "paletteCitron": {
+    "message": "Лимон"
+  },
+  "paletteOrange": {
+    "message": "Оранжевый"
+  },
+  "paletteApricot": {
+    "message": "Абрикос"
+  },
+  "paletteRose": {
+    "message": "Роза"
+  },
+  "palettePink": {
+    "message": "Розовый"
+  },
+  "paletteFuchsia": {
+    "message": "Фуксия"
+  },
+  "paletteViolet": {
+    "message": "Фиолетовый"
+  },
+  "customColor": {
+    "message": "Свои цвета"
+  },
+  "customHue": {
+    "message": "Свой оттенок"
   },
   "bookmarksSearchEnabledLabel": {
-    "message": "Показывать поиск по закладкам"
+    "message": "Поиск по закладкам"
   },
-  "search_suggestions_no_result": {
-    "message": "Ничего не найдено"
+  "faviconDisplayedLabel": {
+    "message": "Значки сайтов"
   },
-  "clearSearchLabel": {
-    "message": "Очистить поиск"
+  "openBookmarksLabel": {
+    "message": "Открытие закладок"
   },
-  "storageLocal": {
-    "message": "Локально"
+  "currentTabLabel": {
+    "message": "В этой вкладке"
   },
-  "openLinksConfirm": {
-    "message": "Открыть веб-ссылки в новых вкладках ($COUNT$)?",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "newTabLabel": {
+    "message": "В новой вкладке"
+  },
+  "cardActionsLabel": {
+    "message": "Действия с карточками"
+  },
+  "enablePinningLabel": {
+    "message": "Закрепление карточек"
+  },
+  "showTabGroupButton": {
+    "message": "Открыть в группе вкладок"
+  },
+  "showOpenLinksButton": {
+    "message": "Открыть все ссылки"
+  },
+  "sectionsLabel": {
+    "message": "Разделы закладок"
+  },
+  "bmBarTitle": {
+    "message": "Панель закладок"
+  },
+  "obmTitle": {
+    "message": "Другие закладки"
   },
   "mobileBookmarksLabel": {
     "message": "Мобильные закладки"
+  },
+  "storageLocal": {
+    "message": "Локально"
   },
   "moveSectionLabel": {
     "message": "Переместить раздел «$SECTION$» (перетащить или нажать ↑/↓)",
@@ -123,35 +145,64 @@
   "modeHide": {
     "message": "Скрыть"
   },
-  "pinLabel": {
-    "message": "Закрепить вверху"
+  "settingsReadFailed": {
+    "message": "Не удалось прочитать некоторые настройки"
   },
-  "openGroupLabel": {
-    "message": "Открыть в группе вкладок"
+  "settingsSaveFailed": {
+    "message": "Не удалось сохранить настройку"
   },
-  "openSplitLabel": {
-    "message": "Открыть в параллельном просмотре"
+  "bookmarkSearchPlaceholder": {
+    "message": "Искать в закладках"
   },
-  "cancelSplitLabel": {
-    "message": "Отменить выбор"
+  "clearSearchLabel": {
+    "message": "Удалить условия поиска"
   },
-  "splitLeft": {
-    "message": "Слева"
+  "search_suggestions_no_result": {
+    "message": "Нет результатов"
   },
-  "splitRight": {
-    "message": "Справа"
-  },
-  "confirmSplitLabel": {
-    "message": "Открыть выбранные ссылки в параллельном просмотре"
-  },
-  "moveFolderFailed": {
-    "message": "Не удалось переместить папку"
-  },
-  "openLinkFailed": {
-    "message": "Не удалось открыть ссылку"
+  "showInFolder": {
+    "message": "Показать в папке"
   },
   "searchFailed": {
     "message": "Не удалось выполнить поиск"
+  },
+  "bookmarkLoadError": {
+    "message": "Не удалось загрузить закладки"
+  },
+  "cachedBookmarksLabel": {
+    "message": "Показаны закладки, загруженные в последний раз."
+  },
+  "dismissNoticeLabel": {
+    "message": "Закрыть уведомление"
+  },
+  "backLabel": {
+    "message": "Назад"
+  },
+  "pinLabel": {
+    "message": "Закрепить вверху"
+  },
+  "unpinLabel": {
+    "message": "Открепить"
+  },
+  "openGroupLabel": {
+    "message": "Открыть в новой группе вкладок"
+  },
+  "openFolderLinksLabel": {
+    "message": "Открыть все веб-ссылки"
+  },
+  "openFolderLinksHelp": {
+    "message": "Открывает все веб-ссылки из этой папки в новых вкладках (без ссылок из подпапок)."
+  },
+  "openLinksConfirm": {
+    "message": "Открыть веб-ссылки в новых вкладках ($COUNT$)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "openLinkFailed": {
+    "message": "Не удалось открыть ссылку"
   },
   "folderLinksFailed": {
     "message": "Не удалось открыть ссылки из папки"
@@ -165,23 +216,176 @@
   "tabGroupNameFailed": {
     "message": "Не удалось задать имя группы вкладок"
   },
-  "splitViewFailed": {
-    "message": "Не удалось открыть параллельный просмотр"
-  },
   "activateTabFailed": {
     "message": "Не удалось переключиться на новую вкладку"
   },
-  "settingsReadFailed": {
-    "message": "Не удалось прочитать некоторые настройки"
+  "folderMenu": {
+    "message": "Добавить закладку или папку"
   },
-  "settingsSaveFailed": {
-    "message": "Не удалось сохранить настройку"
+  "addNewFolder": {
+    "message": "Новая папка"
   },
-  "unpinLabel": {
-    "message": "Открепить"
+  "addNewBookmark": {
+    "message": "Новая закладка"
+  },
+  "newFolder": {
+    "message": "Новая папка"
+  },
+  "addFolder": {
+    "message": "Добавление папки"
+  },
+  "addBookmark": {
+    "message": "Добавить закладку"
+  },
+  "renameFolder": {
+    "message": "Переименовать папку"
+  },
+  "renameFolderTitle": {
+    "message": "Переименование папки"
+  },
+  "editBookmark": {
+    "message": "Изменить закладку"
+  },
+  "editNamedEntry": {
+    "message": "$ACTION$ — $NAME$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarkLocation": {
+    "message": "Папка"
+  },
+  "boardFolders": {
+    "message": "Папки на доске"
+  },
+  "chooseSection": {
+    "message": "Выберите раздел"
+  },
+  "bookmarkName": {
+    "message": "Название"
+  },
+  "bookmarkAddress": {
+    "message": "URL"
+  },
+  "invalidBookmarkUrl": {
+    "message": "Недействительный URL"
+  },
+  "cancelEdit": {
+    "message": "Отмена"
+  },
+  "saveEdit": {
+    "message": "Сохранить"
+  },
+  "bookmarkChanged": {
+    "message": "Закладки изменились. Повторите попытку."
+  },
+  "bookmarkEditConflict": {
+    "message": "Закладка изменилась. Откройте редактор заново."
+  },
+  "folderEditConflict": {
+    "message": "Папка изменилась. Откройте редактор заново."
+  },
+  "editUnavailable": {
+    "message": "Этот элемент больше недоступен для редактирования."
+  },
+  "folderUnavailable": {
+    "message": "Папка недоступна. Выберите другую."
+  },
+  "bookmarkSaveFailed": {
+    "message": "Не удалось сохранить изменения"
+  },
+  "deleteBookmark": {
+    "message": "Удалить"
+  },
+  "deleteFolder": {
+    "message": "Удалить папку"
+  },
+  "deleteBookmarkTitle": {
+    "message": "Удалить закладку «$NAME$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderTitle": {
+    "message": "Удалить папку «$NAME$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteFolderContents": {
+    "message": "Вместе с папкой вы удалите"
+  },
+  "deleteBookmarks_one": {
+    "message": "$COUNT$ закладку",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteBookmarks_few": {
+    "message": "$COUNT$ закладки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteBookmarks_many": {
+    "message": "$COUNT$ закладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_one": {
+    "message": "$COUNT$ вложенную папку",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_few": {
+    "message": "$COUNT$ вложенные папки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSubfolders_many": {
+    "message": "$COUNT$ вложенных папок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteTargetChanged": {
+    "message": "Закладки изменились. Проверьте, что будет удалено."
+  },
+  "bookmarkDeleteFailed": {
+    "message": "Не удалось удалить закладку или папку."
+  },
+  "dropIntoFolder": {
+    "message": "В папку"
+  },
+  "hiddenSection": {
+    "message": "скрыт"
   },
   "moveToAccountConfirm": {
-    "message": "Переместить папку «$FOLDER$» с этого устройства в аккаунт Google?",
+    "message": "Переместить «$FOLDER$» с этого устройства в аккаунт Google?",
     "placeholders": {
       "folder": {
         "content": "$1"
@@ -189,11 +393,65 @@
     }
   },
   "moveToLocalConfirm": {
-    "message": "Переместить папку «$FOLDER$» из аккаунта Google на это устройство?",
+    "message": "Переместить «$FOLDER$» из аккаунта Google на это устройство?",
     "placeholders": {
       "folder": {
         "content": "$1"
       }
     }
+  },
+  "bookmarkMoved": {
+    "message": "Перемещено"
+  },
+  "moveHidden": {
+    "message": "Раздел назначения скрыт."
+  },
+  "moveFolderFailed": {
+    "message": "Не удалось переместить элемент"
+  },
+  "folderRestored": {
+    "message": "Папка восстановлена"
+  },
+  "bookmarkRestored": {
+    "message": "Закладка восстановлена"
+  },
+  "bookmarkSaved": {
+    "message": "Закладка сохранена"
+  },
+  "addressChanged": {
+    "message": "Chrome изменил адрес этой закладки."
+  },
+  "addressesChanged": {
+    "message": "Chrome изменил адреса этих закладок."
+  },
+  "previousAddress": {
+    "message": "Было"
+  },
+  "savedAddress": {
+    "message": "Стало"
+  },
+  "showBookmark": {
+    "message": "Показать закладку"
+  },
+  "addressOK": {
+    "message": "ОК"
+  },
+  "bookmarkHistoryChanged": {
+    "message": "Закладки изменились. Не удалось отменить или повторить действие."
+  },
+  "bookmarkHistoryFailed": {
+    "message": "Не удалось отменить или повторить действие."
+  },
+  "bookmarkHistoryStoreFailed": {
+    "message": "Изменение сохранено. Не удалось сохранить историю отмены."
+  },
+  "bookmarkHistoryTooLarge": {
+    "message": "Изменение слишком большое для истории отмены."
+  },
+  "bookmarkHistoryEditing": {
+    "message": "Чтобы отменить или повторить действие, включите редактирование закладок."
+  },
+  "bookmarkHistoryPartial": {
+    "message": "Закладки восстановлены не полностью. Проверьте папку."
   }
 }
